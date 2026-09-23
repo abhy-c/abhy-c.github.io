@@ -5,7 +5,7 @@ import { absoluteUrl } from "@/lib/site-config";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/about", "/blog", "/consulting", "/projects", "/resume"].map(
+  const staticRoutes = ["", "/about", "/applydesk", "/blog", "/consulting", "/projects", "/resume"].map(
     (route) => ({
       url: absoluteUrl(route || "/"),
       lastModified: new Date(),

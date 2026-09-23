@@ -27,10 +27,10 @@ const timeline = [
 
 export default function AboutPage() {
   return (
-    <div className="space-y-8">
-      <section className="shell-card rounded-[2.5rem] px-6 py-10 sm:px-8 sm:py-12 lg:px-12">
+    <div>
+      <section className="border-b border-border py-12 sm:py-20">
         <div className="relative grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-          <div className="mx-auto w-full max-w-sm overflow-hidden rounded-[2rem] border border-border bg-white/70 shadow-[0_30px_60px_-40px_rgba(15,23,42,0.4)]">
+          <div className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-border bg-white">
             <Image
               src={siteConfig.assets.headshot}
               alt="Professional headshot of Abhyudai Chauhan"
@@ -43,10 +43,10 @@ export default function AboutPage() {
           </div>
           <div>
             <p className="eyebrow">About</p>
-            <h1 className="mt-4 max-w-4xl text-5xl font-semibold tracking-[-0.06em] text-foreground sm:text-6xl">
-              Product leadership with an operator’s bias toward clarity and follow-through.
+            <h1 className="mt-5 max-w-4xl text-5xl font-semibold leading-[1.02] tracking-[-0.06em] text-foreground sm:text-7xl">
+              Legal rigor. Product judgment. Data close at hand.
             </h1>
-            <p className="kicker-serif mt-6 max-w-3xl text-2xl leading-9 text-muted">
+            <p className="mt-7 max-w-3xl text-lg leading-8 text-muted sm:text-xl sm:leading-9">
               {siteConfig.author.bio}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -106,7 +106,7 @@ export default function AboutPage() {
       <Section
         eyebrow="Next step"
         title="If the fit looks promising, the first step is a free consult."
-        description="The website is intentionally simple at launch. No accounts are required to review the work locally, and the booking connection can be activated once the site is ready to deploy."
+        description="Bring a real product question. We can use the first conversation to clarify the decision, the evidence that matters, and whether I can help."
       >
         <div className="flex flex-wrap gap-3">
           <Link

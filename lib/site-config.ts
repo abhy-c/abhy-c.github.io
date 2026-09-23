@@ -3,7 +3,7 @@ const fallbackSiteUrl = "http://localhost:3000";
 export const siteConfig = {
   title: "Abhyudai Chauhan",
   description:
-    "Product manager, NYU MBA (STEM), and ex-attorney building B2B and fintech products through user-centric, data-informed execution.",
+    "Product manager, NYU MBA (STEM), and ex-attorney turning complex product questions into clear, evidence-backed decisions.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? fallbackSiteUrl,
   assets: {
     headshot: "/images/headshot/abhyudai-portrait.jpg",

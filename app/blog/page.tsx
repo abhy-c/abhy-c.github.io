@@ -13,22 +13,22 @@ export default function BlogPage() {
   const posts = getAllBlogPosts();
 
   return (
-    <div className="space-y-8">
-      <section className="shell-card rounded-[2.5rem] px-6 py-10 sm:px-8 sm:py-12 lg:px-12">
+    <div>
+      <section className="max-w-4xl border-b border-border pb-16 pt-12 sm:pb-20 sm:pt-20">
         <p className="eyebrow">Writing</p>
-        <h1 className="mt-4 max-w-4xl text-5xl font-semibold tracking-[-0.06em] text-foreground sm:text-6xl">
-          Essays on product, AI, analytics, and the discipline behind better decisions.
+        <h1 className="mt-5 text-5xl font-semibold leading-[1.02] tracking-[-0.06em] text-foreground sm:text-7xl">
+          Thinking in public about better product decisions.
         </h1>
-        <p className="mt-6 max-w-3xl text-lg leading-8 text-muted">
-          The writing side of the portfolio is designed to scale. Posts are stored locally, rendered
-          through MDX, and organized for a long-term publishing cadence rather than a launch-only splash.
+        <p className="mt-7 max-w-3xl text-lg leading-8 text-muted sm:text-xl sm:leading-9">
+          Essays on product strategy, AI, analytics, regulated systems, and the operating
+          discipline that turns evidence into action.
         </p>
       </section>
 
       <Section
         eyebrow="Archive"
         title="Recent posts"
-        description="A long-form index optimized for credibility and readability rather than growth hacks."
+        description="Practical notes on how teams frame problems, earn trust, and make decisions under constraint."
       >
         <div className="grid gap-5 lg:grid-cols-2">
           {posts.map((post) => (

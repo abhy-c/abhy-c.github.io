@@ -90,7 +90,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 href={project.liveUrl}
                 className="rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background"
               >
-                Live link
+                {project.liveUrl.startsWith("/") ? "Open interactive demo" : "Live link"}
               </a>
             ) : null}
             {project.repoUrl ? (

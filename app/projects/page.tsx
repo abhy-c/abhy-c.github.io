@@ -13,22 +13,22 @@ export default function ProjectsPage() {
   const projects = getAllProjects();
 
   return (
-    <div className="space-y-8">
-      <section className="shell-card rounded-[2.5rem] px-6 py-10 sm:px-8 sm:py-12 lg:px-12">
+    <div>
+      <section className="max-w-4xl border-b border-border pb-16 pt-12 sm:pb-20 sm:pt-20">
         <p className="eyebrow">Projects</p>
-        <h1 className="mt-4 max-w-4xl text-5xl font-semibold tracking-[-0.06em] text-foreground sm:text-6xl">
-          Select independent builds that show how strategy becomes execution.
+        <h1 className="mt-5 text-5xl font-semibold leading-[1.02] tracking-[-0.06em] text-foreground sm:text-7xl">
+          Product thinking, made tangible.
         </h1>
-        <p className="mt-6 max-w-3xl text-lg leading-8 text-muted">
-          This gallery stays intentionally focused. Each entry is designed as a high-signal case study
-          rather than a large inventory of side projects.
+        <p className="mt-7 max-w-3xl text-lg leading-8 text-muted sm:text-xl sm:leading-9">
+          Independent case studies exploring how clearer framing, better evidence, and thoughtful
+          system design can improve product decisions.
         </p>
       </section>
 
       <Section
-        eyebrow="Gallery"
-        title="Curated work"
-        description="Project entries emphasize framing, operating model, and outcomes so visitors can quickly understand the thinking behind each build."
+        eyebrow="Selected case studies"
+        title="From ambiguity to an executable product shape."
+        description="Each project starts with a messy operating problem and works toward a clearer decision, workflow, or team ritual."
       >
         <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
           {projects.map((project) => (

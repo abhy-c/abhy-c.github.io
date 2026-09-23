@@ -1,0 +1,41 @@
+---
+title: Apply Desk
+date: 2026-09-23
+summary: A private, human-controlled operating system for discovering, ranking, preparing, and tracking job applications.
+category: AI workflow
+status: Working product
+stack:
+  - Python
+  - JavaScript
+  - Workflow design
+  - Document automation
+role: Product designer and builder
+problem: A serious job search scatters judgment across job boards, spreadsheets, documents, contacts, and application portals, making it easy to spend time on low-value work or lose the reasoning behind a decision.
+approach: Build one local operating surface that ranks fresh roles, preserves explicit decision states, prepares evidence-backed materials, and keeps consequential actions under human review.
+outcome: A working decision system that concentrates attention on the best next application while keeping private career data local and every external action human-controlled.
+liveUrl: /applydesk
+---
+
+Apply Desk started with a product question: what would a job-search tool look like if it optimized for judgment rather than application volume?
+
+## The operating model
+
+The system brings the core workflow into one place:
+
+- discover and rank fresh roles
+- separate promising leads from application-ready work
+- preserve the next decision for each opportunity
+- prepare role-specific materials from approved evidence
+- track applications without pretending that preparation equals submission
+
+The state model is deliberately precise. A role can be discovered, shortlisted, prepared, referred, submitted, active, or closed. Those words describe different evidence and should never collapse into a generic “in progress.”
+
+## Where AI belongs
+
+AI assists with low-risk synthesis: comparing role requirements, surfacing relevant evidence, and drafting material for review. Deterministic rules handle freshness, eligibility, data structure, and document constraints. A person remains responsible for final wording, outreach, and every application submission.
+
+## Privacy as a product constraint
+
+The production system runs locally because it contains a candidate profile, private contacts, application records, and resume artifacts. The portfolio demo is not connected to that system. It is a separate static replica built from synthetic fixtures, with no API calls or persistence.
+
+That separation is part of the product design: the public artifact demonstrates the workflow without turning private operating data into marketing collateral.

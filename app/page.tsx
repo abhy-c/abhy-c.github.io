@@ -1,235 +1,190 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArticleCard } from "@/components/article-card";
-import { ProjectCard } from "@/components/project-card";
-import { Section } from "@/components/section";
 import { getAllBlogPosts, getAllProjects } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 
-const credibility = ["NYU MBA (STEM)", "Ex-attorney", "B2B & fintech", "AI / SQL / Blockchain"];
+const operatingPrinciples = [
+  {
+    number: "01",
+    title: "Frame the real decision",
+    body: "Separate the product question from the noise around it: user need, business constraint, risk, and evidence.",
+  },
+  {
+    number: "02",
+    title: "Make assumptions testable",
+    body: "Use research, SQL, and operating metrics early enough to change the plan—not merely justify it later.",
+  },
+  {
+    number: "03",
+    title: "Turn judgment into motion",
+    body: "Translate the decision into a roadmap, clear ownership, and a next step the team can actually execute.",
+  },
+];
 
 export default function Home() {
   const featuredPosts = getAllBlogPosts().slice(0, 3);
   const featuredProjects = getAllProjects().slice(0, 3);
 
   return (
-    <div className="space-y-8">
-      <section className="shell-card overflow-hidden rounded-[2.5rem] px-6 py-10 sm:px-8 sm:py-12 lg:px-12">
-        <div className="relative grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
-          <div>
-            <p className="eyebrow">Product strategy and execution</p>
-            <h1 className="mt-4 max-w-4xl text-5xl font-semibold tracking-[-0.06em] text-black sm:text-6xl lg:text-7xl">
-              Building clear product strategy for AI, fintech, and regulated systems.
-            </h1>
-            <p className="kicker-serif mt-6 max-w-3xl text-2xl leading-9 text-slate-900">
-              {siteConfig.author.summary}
-            </p>
-            <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-900">
-              I help teams make sharper product decisions, turn messy inputs into executable roadmaps,
-              and build operating rhythms that hold up in complex environments.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/consulting"
-                className="rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-transform duration-200 hover:-translate-y-0.5"
-              >
-                {siteConfig.consulting.primaryCtaLabel}
-              </Link>
-              <Link
-                href="/blog"
-                className="rounded-full border px-6 py-3 text-sm font-semibold text-black transition-transform duration-200 hover:-translate-y-0.5"
-                style={{
-                  borderColor: "#9a8454",
-                  backgroundColor: "#d6efef",
-                }}
-              >
-                Read the writing
-              </Link>
-            </div>
-          </div>
-          <div className="grid gap-4 rounded-[2rem] border border-border/80 bg-[linear-gradient(180deg,rgba(15,139,141,0.08),rgba(15,23,42,0.02))] p-6">
-            <div className="stat-label rounded-[1.5rem] p-5">
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
-                Positioning
-              </p>
-              <p className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-black">
-                {siteConfig.author.role}
-              </p>
-            </div>
-            <div className="stat-label rounded-[1.5rem] p-5">
-              <p className="text-sm text-slate-900">
-                Strategy, analysis, and execution for product teams that need both structure and
-                judgment.
-              </p>
-            </div>
-            <div className="stat-label rounded-[1.5rem] p-5">
-              <div className="flex items-center gap-4">
-                <div className="relative h-20 w-20 overflow-hidden rounded-[1.25rem] border border-border">
-                  <Image
-                    src={siteConfig.assets.headshot}
-                    alt="Professional headshot of Abhyudai Chauhan"
-                    width={160}
-                    height={160}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[color:var(--accent-secondary)]">
-                    Credential panel
-                  </p>
-                  <p className="mt-2 text-lg font-semibold tracking-[-0.03em] text-black">
-                    NYU MBA (STEM), ex-attorney, product operator
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+    <div>
+      <section className="max-w-4xl pb-20 pt-10 sm:pb-28 sm:pt-20">
+        <p className="eyebrow">Product manager · NYU MBA (STEM) · Ex-attorney</p>
+        <h1 className="mt-6 text-[3.25rem] font-semibold leading-[0.98] tracking-[-0.065em] text-foreground sm:text-7xl lg:text-[5.6rem]">
+          Complex products need clear decisions.
+        </h1>
+        <div className="mt-8 max-w-3xl space-y-4 text-lg leading-8 text-muted sm:text-xl sm:leading-9">
+          <p>
+            Products in AI, fintech, and regulated systems rarely suffer from a lack of ideas. They
+            suffer from unclear tradeoffs.
+          </p>
+          <p>
+            I turn ambiguous problems into decision paths teams can explain, measure, and execute—
+            combining product strategy, legal reasoning, and hands-on analytics.
+          </p>
         </div>
-        <div className="relative mt-10 flex flex-wrap gap-3">
-          {credibility.map((item) => (
-            <span
-              key={item}
-              className="rounded-full border px-4 py-2 text-sm font-medium text-black"
-              style={{
-                borderColor: "#9a8454",
-                backgroundColor: "#d6efef",
-              }}
-            >
-              {item}
-            </span>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <Link href="/projects" className="button-primary">
+            See my work
+          </Link>
+          <a href={siteConfig.assets.resume} className="button-secondary">
+            Download resume
+          </a>
+        </div>
+      </section>
+
+      <section className="border-t border-border py-16 sm:py-20" aria-labelledby="selected-work">
+        <div className="mb-9 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="eyebrow">Selected work</p>
+            <h2 id="selected-work" className="section-title mt-3 font-semibold text-foreground">
+              Case studies in clearer product judgment.
+            </h2>
+          </div>
+          <Link href="/projects" className="text-link shrink-0">
+            See all projects <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+
+        <div className="grid gap-4 lg:grid-cols-3">
+          {featuredProjects.map((project) => (
+            <article key={project.slug} className="case-card group">
+              <Link href={`/projects/${project.slug}`} className="flex h-full flex-col">
+                <p className="eyebrow">{project.category}</p>
+                <h3 className="mt-5 text-2xl font-semibold leading-tight tracking-[-0.045em] text-foreground">
+                  {project.title}
+                </h3>
+                <p className="mt-4 flex-1 text-base leading-7 text-muted">{project.outcome}</p>
+                <div className="mt-8 flex items-center justify-between border-t border-border pt-4 text-sm font-semibold text-foreground">
+                  <span>{project.status}</span>
+                  <span
+                    aria-hidden="true"
+                    className="text-accent transition-transform duration-200 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </div>
+              </Link>
+            </article>
           ))}
         </div>
       </section>
 
-      <section className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="shell-card rounded-[2rem] p-6">
-          <p className="eyebrow">Focus areas</p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            {siteConfig.focusAreas.map((item) => (
-              <span
-                key={item}
-                className="rounded-full border px-4 py-2 text-sm font-semibold text-black"
-                style={{
-                  borderColor: "#9a8454",
-                  backgroundColor: "#d6efef",
-                }}
-              >
-                {item}
-              </span>
+      <section className="grid gap-10 border-t border-border py-16 sm:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div>
+          <p className="eyebrow">Why this perspective</p>
+          <h2 className="section-title mt-3 font-semibold text-foreground">
+            Built from both sides of the decision.
+          </h2>
+        </div>
+        <div className="space-y-5 text-lg leading-8 text-muted">
+          <p>
+            Legal training taught me to isolate the real question, work within constraints, and
+            make assumptions explicit. Product work taught me to prioritize, learn quickly, and
+            move a team from debate to delivery.
+          </p>
+          <p>
+            SQL and analytics keep both disciplines honest. Together, they create a practical way
+            to lead high-context work without mistaking complexity for rigor.
+          </p>
+          <Link href="/about" className="text-link inline-flex">
+            More about my background <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
+
+      <section className="border-t border-border py-16 sm:py-24" aria-labelledby="working-style">
+        <div className="max-w-3xl">
+          <p className="eyebrow">How I work</p>
+          <h2 id="working-style" className="section-title mt-3 font-semibold text-foreground">
+            Clarity before velocity.
+          </h2>
+          <p className="mt-5 text-lg leading-8 text-muted">
+            Speed matters after the team agrees on what it is trying to learn, change, or decide.
+          </p>
+        </div>
+        <div className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
+          {operatingPrinciples.map((principle) => (
+            <div key={principle.number} className="bg-surface p-6 sm:p-8">
+              <p className="text-sm font-semibold text-accent">{principle.number}</p>
+              <h3 className="mt-8 text-xl font-semibold tracking-[-0.035em] text-foreground">
+                {principle.title}
+              </h3>
+              <p className="mt-3 text-base leading-7 text-muted">{principle.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="border-t border-border py-16 sm:py-24" aria-labelledby="selected-writing">
+        <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-20">
+          <div>
+            <p className="eyebrow">Selected writing</p>
+            <h2 id="selected-writing" className="section-title mt-3 font-semibold text-foreground">
+              Notes on product, evidence, and trust.
+            </h2>
+            <Link href="/blog" className="text-link mt-6 inline-flex">
+              Browse all writing <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <div className="divide-y divide-border border-y border-border">
+            {featuredPosts.map((post) => (
+              <article key={post.slug}>
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="group grid gap-3 py-6 sm:grid-cols-[1fr_auto] sm:items-center"
+                >
+                  <div>
+                    <h3 className="text-xl font-semibold tracking-[-0.035em] text-foreground transition-colors group-hover:text-accent">
+                      {post.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-muted">{post.excerpt}</p>
+                  </div>
+                  <span className="text-accent transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              </article>
             ))}
           </div>
         </div>
-        <div className="shell-card rounded-[2rem] p-6">
-          <p className="eyebrow-secondary">Featured insight</p>
-          <blockquote className="mt-4 kicker-serif text-2xl leading-9 text-foreground">
-            “{siteConfig.featuredInsight.quote}”
-          </blockquote>
-          <p className="mt-4 text-sm font-semibold uppercase tracking-[0.16em] text-muted">
-            {siteConfig.featuredInsight.attribution}
-          </p>
-        </div>
       </section>
 
-      <Section
-        eyebrow="Approach"
-        title="A portfolio built around insight, operating discipline, and decision quality."
-        description="The site is structured to do three things well: explain the work clearly, surface original writing, and make it easy to start a conversation."
-      >
-        <div className="grid gap-5 md:grid-cols-3">
-          {[
-            {
-              title: "User-centric product thinking",
-              body: "Every recommendation starts with the user problem, the business context, and the evidence needed to make the next decision confidently.",
-            },
-            {
-              title: "Data-informed execution",
-              body: "SQL, metrics, and experimentation are treated as working tools for prioritization rather than after-the-fact reporting.",
-            },
-            {
-              title: "Comfort in complexity",
-              body: "Regulated environments, cross-functional tradeoffs, and ambiguous initiatives all benefit from a calmer operating model.",
-            },
-          ].map((item) => (
-            <div key={item.title} className="shell-card rounded-[1.75rem] p-6">
-              <h2 className="text-xl font-semibold tracking-[-0.04em] text-foreground">
-                {item.title}
-              </h2>
-              <p className="mt-3 text-base leading-7 text-muted">{item.body}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section
-        eyebrow="Selected writing"
-        title="Writing that translates strategy into decisions teams can use."
-        description="Long-form posts are the primary knowledge surface of the site, designed to carry a thoughtful editorial voice rather than short social fragments."
-      >
-        <div className="grid gap-5 lg:grid-cols-3">
-          {featuredPosts.map((post) => (
-            <ArticleCard key={post.slug} post={post} />
-          ))}
-        </div>
-        <div className="mt-6">
-          <Link
-            href="/blog"
-            className="text-sm font-semibold uppercase tracking-[0.16em] text-foreground underline"
-          >
-            Browse all writing
+      <section className="border-t border-border py-16 sm:py-24">
+        <div className="rounded-3xl bg-foreground px-6 py-10 text-white sm:px-10 sm:py-14 lg:flex lg:items-end lg:justify-between lg:gap-12">
+          <div className="max-w-3xl">
+            <p className="eyebrow eyebrow-on-dark">Start a conversation</p>
+            <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.05em] text-white sm:text-5xl">
+              Bring the messy product question.
+            </h2>
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-white/70">
+              I’m interested in the point where product strategy, AI, data, and regulated systems
+              meet—and where better framing can unlock the next move.
+            </p>
+          </div>
+          <Link href="/consulting" className="mt-8 inline-flex shrink-0 rounded-full bg-white px-6 py-3 text-sm font-semibold text-foreground lg:mt-0">
+            Get in touch
           </Link>
         </div>
-      </Section>
-
-      <Section
-        eyebrow="Project gallery"
-        title="A curated set of independent projects and concept builds."
-        description="Projects stay selective and high-signal. The emphasis is on framing, reasoning, and outcomes rather than volume."
-      >
-        <div className="grid gap-5 lg:grid-cols-3">
-          {featuredProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
-      </Section>
-
-      <Section
-        eyebrow="Consulting"
-        title="A low-friction path to a first conversation."
-        description="The launch offer keeps booking intentionally simple: one free consult, one clear CTA, and no heavyweight operational setup until the site is fully ready to deploy."
-      >
-        <div className="shell-card grid gap-6 rounded-[2rem] p-6 lg:grid-cols-[1fr_0.75fr] lg:items-center">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
-              Free consult
-            </p>
-            <h3 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-foreground">
-              A focused intro call for product, AI, data, and fintech questions.
-            </h3>
-            <p className="mt-4 max-w-2xl text-lg leading-8 text-muted">
-              Use the call to talk through product direction, prioritization, stakeholder alignment,
-              regulated product questions, or where analytics should shape the next decision.
-            </p>
-          </div>
-          <div className="rounded-[1.75rem] border border-border bg-white/80 p-6">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent">
-              Launch offer
-            </p>
-            <p className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-foreground">
-              {siteConfig.consulting.activeOffer.name}
-            </p>
-            <p className="mt-2 text-sm text-muted">{siteConfig.consulting.activeOffer.duration}</p>
-            <p className="mt-4 text-base leading-7 text-muted">
-              {siteConfig.consulting.activeOffer.description}
-            </p>
-            <Link
-              href="/consulting"
-              className="mt-6 inline-flex rounded-full bg-foreground px-5 py-3 text-sm font-semibold text-background transition-transform duration-200 hover:-translate-y-0.5"
-            >
-              Open booking details
-            </Link>
-          </div>
-        </div>
-      </Section>
+      </section>
     </div>
   );
 }

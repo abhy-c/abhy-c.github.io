@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f3ee;
-  --foreground: #000000;
+  --background: #fbfbfa;
+  --foreground: #111116;
   --surface: #ffffff;
-  --surface-strong: #f8fbfb;
-  --muted: #1f2937;
-  --border: #c7d4d8;
-  --accent: #0f8b8d;
-  --accent-soft: #d6efef;
-  --accent-secondary: #b08a3e;
-  --accent-secondary-soft: #efe5cf;
+  --surface-strong: #f5f5f7;
+  --muted: #5d5e66;
+  --border: #dedee5;
+  --accent: #5147c8;
+  --accent-strong: #4037aa;
+  --accent-soft: #efedff;
+  --accent-secondary: #5147c8;
+  --accent-secondary-soft: #efedff;
   --success: #42785f;
   --font-sans-local: "Avenir Next", "Avenir", "Helvetica Neue", sans-serif;
   --font-serif-local: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
@@ -24,6 +25,7 @@
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
   --color-accent-secondary: var(--accent-secondary);
   --color-accent-secondary-soft: var(--accent-secondary-soft);
@@ -42,6 +44,8 @@ html {
 
 body {
   font-family: var(--font-sans-local);
+  overflow-x: hidden;
+  background: var(--background);
 }
 
 a {
@@ -49,35 +53,122 @@ a {
 }
 
 ::selection {
-  background: rgba(15, 139, 141, 0.18);
+  background: rgba(81, 71, 200, 0.18);
 }
 
 .shell-card {
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(252, 254, 254, 0.98));
-  box-shadow: 0 18px 50px -42px rgba(15, 23, 42, 0.35);
+  background: var(--surface);
+}
+
+.quiet-card {
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.ink-panel {
+  border: 1px solid var(--foreground);
+  background: var(--foreground);
+}
+
+.fine-rule {
+  background: var(--border);
 }
 
 .eyebrow {
   color: var(--accent);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
 }
 
 .eyebrow-secondary {
-  color: var(--accent-secondary);
-  letter-spacing: 0.16em;
+  color: var(--accent);
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   font-size: 0.74rem;
   font-weight: 700;
 }
 
+.eyebrow-on-dark {
+  color: #aaa3ff;
+}
+
 .section-title {
-  font-size: clamp(1.8rem, 1.1rem + 2vw, 3rem);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-size: clamp(2rem, 1.25rem + 2.4vw, 3.65rem);
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+}
+
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.8rem 1.35rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+  transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.button-primary {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: white;
+}
+
+.button-secondary {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--foreground);
+}
+
+.button-primary:hover,
+.button-secondary:hover {
+  transform: translateY(-2px);
+}
+
+.button-primary:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+.button-secondary:hover {
+  border-color: #b8b8c3;
+}
+
+.text-link {
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3rem;
+}
+
+.text-link:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.case-card {
+  min-height: 22rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  padding: 1.5rem;
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.case-card:hover {
+  transform: translateY(-3px);
+  border-color: #c5c3e6;
+  box-shadow: 0 18px 44px -34px rgba(43, 38, 114, 0.36);
 }
 
 .kicker-serif {
@@ -104,6 +195,18 @@ a {
   border: 1px solid rgba(15, 139, 141, 0.2);
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(14px);
+}
+
+.chip {
+  border: 1px solid var(--border);
+  background: var(--accent-soft);
+  color: var(--foreground);
+}
+
+.chip-muted {
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  color: var(--muted);
 }
 
 .article {
@@ -177,11 +280,11 @@ a {
 }
 
 .progress-track {
-  background: rgba(15, 23, 42, 0.08);
+  background: rgba(17, 17, 22, 0.08);
 }
 
 .progress-fill {
-  background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+  background: var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
