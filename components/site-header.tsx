@@ -16,29 +16,49 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="border-b border-border py-5 sm:py-6">
-      <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-        <Link href="/" className="shrink-0 text-base font-semibold tracking-[-0.03em] text-foreground sm:text-lg">
-          {siteConfig.author.name}
-        </Link>
-        <nav aria-label="Primary" className="flex w-full items-center justify-between gap-0 sm:w-auto sm:justify-start sm:gap-2">
-            {siteConfig.nav.filter((item) => item.href !== "/").map((item) => (
+    <header className="py-4 sm:py-8">
+      <div className="shell-card rounded-[2rem] px-5 py-4 sm:px-7">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <Link href="/" className="min-w-0 max-w-xl lg:flex-1">
+            <p className="hidden text-sm font-semibold uppercase tracking-[0.2em] text-accent sm:block">
+              Portfolio
+            </p>
+            <p className="mt-1 text-lg font-semibold tracking-[-0.03em] text-foreground">
+              {siteConfig.author.name}
+            </p>
+            <p className="mt-1 hidden text-sm text-muted sm:block">{siteConfig.author.role}</p>
+          </Link>
+          <nav aria-label="Primary" className="flex flex-wrap items-center gap-2 lg:shrink-0 lg:flex-nowrap">
+            {siteConfig.nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors sm:px-4 ${
-                  item.href === "/consulting"
-                    ? "ml-1 bg-accent text-white hover:bg-accent-strong"
-                    : isActive(item.href)
-                      ? "text-accent"
-                      : "text-muted hover:text-foreground"
-                }`}
+                className="rounded-full border px-3 py-2 text-sm font-medium text-black transition-transform hover:-translate-y-0.5 sm:px-4"
+                style={
+                  isActive(item.href)
+                    ? {
+                        borderColor: "#7f6b45",
+                        backgroundColor: "#c6e7e7",
+                        boxShadow: "inset 0 0 0 1px rgba(127, 107, 69, 0.2)",
+                      }
+                    : {
+                        borderColor: "#9a8454",
+                        backgroundColor: "#d6efef",
+                      }
+                }
               >
-                {item.label}
+                <span className={isActive(item.href) ? "underline underline-offset-4" : undefined}>{item.label}</span>
               </Link>
             ))}
-        </nav>
+            <Link
+              href="/projects"
+              className="button-primary"
+            >
+              See my work
+            </Link>
+          </nav>
+        </div>
       </div>
     </header>
   );

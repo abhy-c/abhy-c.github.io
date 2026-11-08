@@ -69,10 +69,18 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <div className="min-h-full">
-          <div className="mx-auto flex min-h-full max-w-[1180px] flex-col px-5 sm:px-8 lg:px-10">
+        <div className="relative min-h-full overflow-hidden">
+          <div className="pointer-events-none absolute inset-0">
+            <div
+              className="absolute inset-0 scale-[1.03] bg-cover bg-center opacity-[0.06] blur-[2px]"
+              style={{ backgroundImage: `url(${siteConfig.assets.skyline})` }}
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(246,243,238,0.82),rgba(246,243,238,0.94)_32%,rgba(246,243,238,0.98)_56%,rgba(246,243,238,1))]" />
+          </div>
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-[radial-gradient(circle_at_top_left,_rgba(15,139,141,0.22),_transparent_42%),radial-gradient(circle_at_top_right,_rgba(176,138,62,0.08),_transparent_28%),radial-gradient(circle_at_top,_rgba(15,23,42,0.06),_transparent_45%)]" />
+          <div className="relative mx-auto flex min-h-full max-w-7xl flex-col px-4 sm:px-6 lg:px-8">
             <SiteHeader />
-            <main id="main-content" className="flex-1">
+            <main id="main-content" className="flex-1 pb-20 pt-4 sm:pt-8">
               {children}
             </main>
             <SiteFooter />

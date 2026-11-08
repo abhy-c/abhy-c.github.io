@@ -9,21 +9,46 @@ const socialEntries = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border py-8">
-      <div className="flex flex-col gap-5 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          <span className="font-semibold text-foreground">{siteConfig.author.name}</span>
-          <span className="mx-2 text-border" aria-hidden="true">·</span>
-          Product manager
-        </p>
-        <div className="flex flex-wrap items-center gap-5">
-          {socialEntries.filter((entry) => entry.href).map((entry) => (
-            <a key={entry.label} href={entry.href} className="hover:text-foreground">
-              {entry.label}
-            </a>
-          ))}
-          <Link href="/resume" className="hover:text-foreground">Resume</Link>
-          <Link href="/consulting" className="hover:text-foreground">Contact</Link>
+    <footer className="pb-8">
+      <div className="shell-card rounded-[2rem] px-5 py-8 sm:px-7">
+        <div className="relative flex flex-col gap-8 border-b border-border/70 pb-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="eyebrow-secondary">Built for clarity</p>
+            <h2 className="mt-3 text-2xl font-semibold tracking-[-0.04em] text-foreground sm:text-3xl">
+              See how I turn a product question into a working system.
+            </h2>
+          </div>
+          <Link
+            href="/projects"
+            className="button-primary w-fit"
+          >
+            See my work
+          </Link>
+        </div>
+        <div className="relative mt-8 flex flex-col gap-6 text-sm text-slate-900 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="font-semibold text-foreground">{siteConfig.author.name}</p>
+            <p className="mt-1 max-w-xl">
+              Product, AI, SQL, and fintech strategy with a calm, execution-first lens.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            {socialEntries.filter((entry) => entry.href).map((entry) => (
+                <a
+                  key={entry.label}
+                  href={entry.href}
+                  className="rounded-full border px-4 py-2 font-medium text-black"
+                  style={{
+                    borderColor: "#9a8454",
+                    backgroundColor: "#d6efef",
+                  }}
+                >
+                  {entry.label}
+                </a>
+              ))}
+            <Link href="/resume" className="button-secondary">Resume</Link>
+            <Link href="/consulting" className="button-secondary">Explore consulting</Link>
+          </div>
         </div>
       </div>
     </footer>
