@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArticleCard } from "@/components/article-card";
 import { ProjectCard } from "@/components/project-card";
@@ -7,6 +8,8 @@ import { getAllBlogPosts, getAllProjects } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 
 const credibility = ["NYU MBA (STEM)", "Ex-attorney", "B2B & fintech", "AI / SQL"];
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   const featuredPosts = getAllBlogPosts().slice(0, 3);

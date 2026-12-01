@@ -4,6 +4,7 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Consulting",
+  alternates: { canonical: "/consulting" },
   description:
     "Free introductory consulting conversations around product strategy, AI opportunities, SQL-backed decision making, and fintech execution.",
 };
@@ -58,7 +59,7 @@ export default function ConsultingPage() {
                   href={calendlyUrl}
                   className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-foreground"
                 >
-                  Book the free consult
+                  {siteConfig.consulting.primaryCtaLabel}
                 </a>
               ) : (
                 <span className="rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white/72">

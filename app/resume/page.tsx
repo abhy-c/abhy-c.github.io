@@ -3,6 +3,7 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Resume",
+  alternates: { canonical: "/resume" },
   description: "Resume download and profile summary for Abhyudai Chauhan.",
 };
 

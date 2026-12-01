@@ -5,6 +5,7 @@ import { getAllBlogPosts } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Writing",
+  alternates: { canonical: "/blog" },
   description:
     "Essays and notes on product strategy, AI, data-informed execution, regulated systems, and fintech decision making.",
 };

@@ -4,6 +4,7 @@ import { ApplyDeskDemo } from "@/components/applydesk-demo";
 
 export const metadata: Metadata = {
   title: "Apply Desk Demo",
+  alternates: { canonical: "/applydesk" },
   description:
     "A privacy-safe, interactive demonstration of Apply Desk, a human-controlled operating system for job-search decisions.",
 };

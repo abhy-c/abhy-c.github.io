@@ -7,9 +7,6 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  alternates: {
-    canonical: "/",
-  },
   icons: {
     icon: "/icon.png",
     apple: "/apple-icon.png",

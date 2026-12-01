@@ -36,11 +36,11 @@ export const siteConfig = {
     github: "",
   },
   consulting: {
-    primaryCtaLabel: "Book a Free Consult",
-    calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL ?? "",
+    primaryCtaLabel: "Book a 25-minute chat",
+    calendlyUrl: process.env.NEXT_PUBLIC_CALENDLY_URL?.trim() || "https://calendly.com/abhyudai_chat/30min",
     activeOffer: {
       name: "Free Consult",
-      duration: "20 minutes",
+      duration: "25 minutes",
       description:
         "A focused introductory conversation for teams evaluating product strategy, AI opportunities, SQL-backed decision making, or regulated product questions.",
     },

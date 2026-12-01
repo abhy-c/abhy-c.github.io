@@ -6,6 +6,7 @@ import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "About",
+  alternates: { canonical: "/about" },
   description:
     "Background, working style, and operating principles behind the portfolio and consulting practice.",
 };
@@ -56,12 +57,12 @@ export default function AboutPage() {
               >
                 Download resume
               </a>
-              <Link
-                href="/consulting"
-                className="rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background"
+              <a
+                href={siteConfig.consulting.calendlyUrl}
+                className="button-secondary"
               >
-                Book the free consult
-              </Link>
+                {siteConfig.consulting.primaryCtaLabel}
+              </a>
             </div>
           </div>
         </div>

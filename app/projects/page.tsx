@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ProjectCard } from "@/components/project-card";
 import { Section } from "@/components/section";
 import { getAllProjects } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Projects",
+  alternates: { canonical: "/projects" },
   description:
     "A curated gallery of selected independent projects and concept builds focused on product strategy, analytics, and fintech workflows.",
 };
@@ -31,6 +33,12 @@ export default function ProjectsPage() {
         description="Each project starts with a messy operating problem and works toward a clearer decision, workflow, or team ritual."
       >
         <div className="grid gap-5 lg:grid-cols-2 xl:grid-cols-3">
+          <article className="rounded-2xl border border-border bg-surface p-6">
+            <p className="eyebrow">Interactive case study</p>
+            <h3 className="mt-3 text-xl font-semibold text-foreground">Adobe Firefly credit recovery</h3>
+            <p className="mt-3 text-sm leading-6 text-muted">A prototype and pilot plan for helping creators finish a clip when they run short of credits.</p>
+            <Link href="/adobe-ai" className="text-link mt-5 inline-flex">Try the Firefly prototype <span aria-hidden="true"> →</span></Link>
+          </article>
           {projects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
