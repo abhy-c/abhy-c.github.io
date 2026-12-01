@@ -23,7 +23,7 @@ export default function Home() {
   return (
     <div className="editorial-page">
       <section aria-labelledby="home-heading">
-        <div className="flex items-start justify-between gap-6">
+        <div className="flex items-start justify-between gap-3 sm:gap-6">
           <div>
             <h1 id="home-heading">Abhyudai Chauhan</h1>
             <p className="mt-3 text-xl font-medium leading-snug">Senior product manager, AI and data</p>
@@ -34,13 +34,13 @@ export default function Home() {
             width={104}
             height={104}
             priority
-            className="hidden h-26 w-26 shrink-0 rounded-lg object-cover object-top sm:block"
+            className="h-18 w-18 shrink-0 rounded-lg object-cover object-top sm:h-26 sm:w-26"
           />
         </div>
         <p className="reading-copy mt-5">
           I’ve led product work in enterprise learning, B2B workflows, and fintech. I use customer research and SQL to decide what to build and measure whether it helped. I’m based in New York, earned my MBA at NYU Stern, and practiced law before moving into product.
         </p>
-        <Link href="/resume" className="reading-link mt-4 inline-block">View my résumé</Link>
+        <Link href="/resume" className="button-secondary mt-4">View my résumé</Link>
       </section>
 
       <section className="editorial-section" aria-labelledby="work-heading">
@@ -54,7 +54,7 @@ export default function Home() {
           </li>
           {applyDesk && <li><ProjectCard project={applyDesk} /></li>}
         </ul>
-        <Link href="/projects" className="reading-link mt-5 inline-block">All projects</Link>
+        <Link href="/projects" className="button-secondary mt-5">All projects</Link>
       </section>
 
       <section className="editorial-section" aria-labelledby="writing-heading">
@@ -67,7 +67,7 @@ export default function Home() {
       <section className="editorial-section" aria-labelledby="consulting-heading">
         <h2 id="consulting-heading">Consulting</h2>
         <p className="reading-copy mt-3">I help founders and product teams work through questions about what to build, where AI fits, and how to measure whether a change helped.</p>
-        <Link href="/consulting" className="reading-link mt-4 inline-block">What I can help with and how to book</Link>
+        <Link href="/consulting" className="button-secondary mt-4">What I can help with and how to book</Link>
       </section>
     </div>
   );
