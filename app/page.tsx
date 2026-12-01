@@ -18,7 +18,9 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const applyDesk = getAllProjects().find((project) => project.slug === "applydesk");
+  const projects = getAllProjects();
+  const ibmLearning = projects.find((project) => project.slug === "ibm-enterprise-learning");
+  const applyDesk = projects.find((project) => project.slug === "applydesk");
 
   return (
     <div className="editorial-page">
@@ -38,14 +40,23 @@ export default function Home() {
           />
         </div>
         <p className="reading-copy mt-5">
-          I’ve led product work in enterprise learning, B2B workflows, and fintech. I use customer research and SQL to decide what to build and measure whether it helped. I’m based in New York, earned my MBA at NYU Stern, and practiced law before moving into product.
+          At IBM, I owned the roadmap and delivery for an AI-enabled learning portfolio serving more than 40,000 users. I built the SQL-backed business case for the Coursera and edX launches, which supported $2.5 million in multiyear contract value.
         </p>
-        <Link href="/resume" className="button-secondary mt-4">View my résumé</Link>
+        <p className="reading-copy mt-3">
+          I’m based in New York, earned my MBA at NYU Stern, and practiced law before moving into product.
+        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          {ibmLearning && (
+            <Link href={`/projects/${ibmLearning.slug}`} className="button-primary">Read the IBM case study</Link>
+          )}
+          <Link href="/resume" className="button-secondary">View my résumé</Link>
+        </div>
       </section>
 
       <section className="editorial-section" aria-labelledby="work-heading">
         <h2 id="work-heading">Selected work</h2>
         <ul className="editorial-list">
+          {ibmLearning && <li><ProjectCard project={ibmLearning} /></li>}
           <li>
             <article className="editorial-entry">
               <h3><Link href="/adobe-ai" className="reading-link">Adobe Firefly: running short on video credits</Link></h3>
