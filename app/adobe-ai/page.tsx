@@ -9,10 +9,10 @@ const communityReport = "https://community.adobe.com/questions-404/you-do-not-ha
 const shareTitle = "Adobe Firefly case study: 300 credits left";
 const shareDescription = "A five-second clip costs 500 credits at 1080p or 250 at 720p. Try the prototype and see how I’d test whether it helps creators finish a clip.";
 const shareImage = {
-  url: absoluteUrl("/og/firefly-300-credits-v2.jpg"),
+  url: absoluteUrl("/og/firefly-300-credits-card.png"),
   width: 1200,
   height: 630,
-  type: "image/jpeg",
+  type: "image/png",
   alt: "300 credits left: switch to 720p or keep 1080p. The Firefly prototype screenshot shows a 200-credit shortfall at 1080p.",
 };
 
