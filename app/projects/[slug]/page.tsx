@@ -55,20 +55,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           {project.title}
         </h1>
         <p className="mt-6 max-w-3xl text-xl leading-9 text-muted">{project.summary}</p>
-        <div className="mt-6 flex flex-wrap gap-2">
-          {project.stack.map((item) => (
-            <span
-              key={item}
-              className="rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-black"
-              style={{
-                borderColor: "#9a8454",
-                backgroundColor: "#d6efef",
-              }}
-            >
-              {item}
-            </span>
-          ))}
-        </div>
+        {project.stack.length > 0 && (
+          <p className="mt-4 text-sm leading-6 text-muted">Tools and methods: {project.stack.join(", ")}</p>
+        )}
       </div>
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">

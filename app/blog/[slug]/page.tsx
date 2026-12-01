@@ -56,20 +56,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           {post.title}
         </h1>
         <p className="mt-6 max-w-3xl text-xl leading-9 text-muted">{post.excerpt}</p>
-        <div className="mt-6 flex flex-wrap gap-2">
-          {post.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-black"
-              style={{
-                borderColor: "#9a8454",
-                backgroundColor: "#d6efef",
-              }}
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
+        {post.tags.length > 0 && (
+          <p className="mt-4 text-sm leading-6 text-muted">Topics: {post.tags.join(", ")}</p>
+        )}
       </div>
 
       <div className="article mx-auto mt-10 max-w-3xl">{post.content}</div>
