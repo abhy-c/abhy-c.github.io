@@ -85,22 +85,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {project.repoUrl ? (
               <a
                 href={project.repoUrl}
-                className="rounded-full border px-5 py-3 text-sm font-semibold text-black"
-                style={{
-                  borderColor: "#9a8454",
-                  backgroundColor: "#d6efef",
-                }}
+                className="button-secondary"
               >
                 Repository
               </a>
             ) : null}
             <Link
               href="/consulting"
-              className="rounded-full border px-5 py-3 text-sm font-semibold text-black"
-              style={{
-                borderColor: "#9a8454",
-                backgroundColor: "#d6efef",
-              }}
+              className="button-secondary"
             >
               Discuss the work
             </Link>

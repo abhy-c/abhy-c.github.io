@@ -19,21 +19,13 @@ export default function NotFound() {
         </Link>
         <Link
           href="/projects"
-          className="rounded-full border px-6 py-3 text-sm font-semibold text-black"
-          style={{
-            borderColor: "#9a8454",
-            backgroundColor: "#d6efef",
-          }}
+          className="button-secondary"
         >
           Projects
         </Link>
         <Link
           href="/blog"
-          className="rounded-full border px-6 py-3 text-sm font-semibold text-black"
-          style={{
-            borderColor: "#9a8454",
-            backgroundColor: "#d6efef",
-          }}
+          className="button-secondary"
         >
           Writing
         </Link>

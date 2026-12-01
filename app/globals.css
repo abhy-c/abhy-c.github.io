@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f3ee;
-  --foreground: #000000;
-  --surface: #ffffff;
-  --surface-strong: #f8fbfb;
-  --muted: #1f2937;
-  --border: #c7d4d8;
-  --accent: #0b6f71;
-  --accent-strong: #08595b;
-  --accent-soft: #d6efef;
-  --accent-secondary: #80632c;
-  --accent-secondary-soft: #efe5cf;
-  --success: #42785f;
+  color-scheme: dark;
+  --background: #000000;
+  --foreground: #f5f5f5;
+  --surface: #111416;
+  --surface-strong: #191e21;
+  --muted: #c0c8ce;
+  --border: #414d55;
+  --accent: #137579;
+  --accent-strong: #8ee1d8;
+  --accent-soft: #14302f;
+  --accent-secondary: #e9c781;
+  --accent-secondary-soft: #32291a;
+  --success: #8ad4a9;
   --font-sans-local: "Avenir Next", "Avenir", "Helvetica Neue", sans-serif;
   --font-serif-local: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
 }
@@ -145,7 +146,7 @@ a {
   border-radius: 0.375rem;
   padding: 0.5rem 1rem;
   background: var(--accent-strong);
-  color: white;
+  color: var(--background);
   font-weight: 650;
 }
 
@@ -154,7 +155,7 @@ a {
 }
 
 :where(a, button, input, select, textarea, summary):focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--accent-strong);
   outline-offset: 4px;
 }
 
@@ -169,13 +170,13 @@ p {
 }
 
 ::selection {
-  background: rgba(15, 139, 141, 0.18);
+  background: var(--accent-strong);
+  color: var(--background);
 }
 
 .shell-card {
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(252, 254, 254, 0.98));
-  box-shadow: 0 18px 50px -42px rgba(15, 23, 42, 0.35);
+  background: var(--surface);
 }
 
 .quiet-card {
@@ -184,8 +185,8 @@ p {
 }
 
 .ink-panel {
-  border: 1px solid var(--foreground);
-  background: var(--foreground);
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
 }
 
 .fine-rule {
@@ -193,7 +194,7 @@ p {
 }
 
 .eyebrow {
-  color: var(--accent);
+  color: var(--accent-strong);
   letter-spacing: 0.13em;
   text-transform: uppercase;
   font-size: 0.72rem;
@@ -233,11 +234,11 @@ p {
 .button-primary {
   border: 1px solid var(--foreground);
   background: var(--foreground);
-  color: white;
+  color: var(--background);
 }
 
 .button-secondary {
-  border: 1px solid #9a8454;
+  border: 1px solid var(--border);
   background: var(--accent-soft);
   color: var(--foreground);
 }
@@ -253,8 +254,8 @@ p {
 }
 
 .button-secondary:hover {
-  border-color: #7f6b45;
-  background: #c6e7e7;
+  border-color: var(--accent-strong);
+  background: var(--surface-strong);
 }
 
 .shell-card.transition-transform,
@@ -285,8 +286,8 @@ nav a:active {
 }
 
 .text-link:hover {
-  color: var(--accent);
-  text-decoration-color: var(--accent);
+  color: var(--accent-strong);
+  text-decoration-color: var(--accent-strong);
 }
 
 .case-card {
@@ -300,8 +301,7 @@ nav a:active {
 
 .case-card:hover {
   transform: translateY(-3px);
-  border-color: #c5c3e6;
-  box-shadow: 0 18px 44px -34px rgba(43, 38, 114, 0.36);
+  border-color: var(--accent-strong);
 }
 
 .kicker-serif {
@@ -318,15 +318,14 @@ nav a:active {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(246, 243, 238, 0.72), rgba(246, 243, 238, 0.96)),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.28) 52%, transparent 78%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.96)),
     linear-gradient(135deg, rgba(15, 139, 141, 0.08), transparent 45%);
   pointer-events: none;
 }
 
 .stat-label {
-  border: 1px solid rgba(15, 139, 141, 0.2);
-  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border);
+  background: var(--surface);
   backdrop-filter: blur(14px);
 }
 
@@ -399,8 +398,8 @@ nav a:active {
 }
 
 .article code {
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  background: rgba(15, 23, 42, 0.04);
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
   border-radius: 0.45rem;
   padding: 0.1rem 0.35rem;
   font-size: 0.92em;
@@ -413,7 +412,7 @@ nav a:active {
 }
 
 .progress-track {
-  background: rgba(17, 17, 22, 0.08);
+  background: var(--surface-strong);
 }
 
 .progress-fill {
