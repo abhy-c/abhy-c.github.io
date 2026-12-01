@@ -9,7 +9,16 @@ import { siteConfig } from "@/lib/site-config";
 
 const credibility = ["NYU MBA (STEM)", "Ex-attorney", "B2B & fintech", "AI / SQL"];
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+const homeTitle = "Abhyudai Chauhan | Senior Product Manager, AI & Data";
+const homeDescription = "New York product manager and NYU Stern MBA. Explore my work in AI, B2B SaaS, fintech, and product analytics, including an interactive Adobe Firefly case study.";
+
+export const metadata: Metadata = {
+  title: { absolute: homeTitle },
+  description: homeDescription,
+  alternates: { canonical: "/" },
+  openGraph: { title: homeTitle, description: homeDescription, url: siteConfig.siteUrl, siteName: siteConfig.title, type: "website", images: ["/og/default.svg"] },
+  twitter: { card: "summary_large_image", title: homeTitle, description: homeDescription, images: ["/og/default.svg"] },
+};
 
 export default function Home() {
   const featuredPosts = getAllBlogPosts().slice(0, 3);
@@ -21,16 +30,15 @@ export default function Home() {
       <section className="shell-card overflow-hidden rounded-[2.5rem] px-6 py-8 sm:px-8 sm:py-12 lg:px-12" aria-labelledby="home-heading">
         <div className="relative grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-center">
           <div>
-            <p className="eyebrow">Product strategy and execution</p>
+            <p className="eyebrow">Abhyudai Chauhan · New York</p>
             <h1 id="home-heading" className="mt-4 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-[-0.06em] text-black sm:text-6xl lg:text-7xl">
-              Complex products need clear decisions.
+              Senior product manager for AI and data.
             </h1>
             <p className="kicker-serif mt-5 max-w-3xl text-xl leading-7 text-slate-900 sm:text-2xl sm:leading-9">
-              Product manager. NYU MBA. Ex-attorney.
+              NYU Stern MBA and former attorney.
             </p>
             <p className="mt-4 max-w-3xl text-base leading-7 text-slate-900 sm:mt-6 sm:text-lg sm:leading-8">
-              I’m Abhyudai. I combine legal reasoning and SQL analytics to help teams turn complex
-              questions in AI, fintech, and regulated systems into working products.
+              I’ve led product work in enterprise learning, B2B workflows, and fintech. I use customer research and SQL to decide what to build and how to tell if it worked.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -39,10 +47,9 @@ export default function Home() {
               >
                 See my work
               </Link>
-              <a href={siteConfig.assets.resume} className="button-secondary">
-                Download resume
-              </a>
+              <Link href="/resume" className="button-secondary">View résumé</Link>
             </div>
+            <Link href="/adobe-ai" className="text-link mt-5 inline-flex">Try the Adobe Firefly case study</Link>
           </div>
           <div className="grid gap-4 rounded-[2rem] border border-border/80 bg-[linear-gradient(180deg,rgba(15,139,141,0.08),rgba(15,23,42,0.02))] p-6">
             <div className="stat-label rounded-[1.5rem] p-5">

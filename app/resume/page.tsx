@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
-  title: "Resume",
+  title: "Senior Product Manager Résumé",
   alternates: { canonical: "/resume" },
-  description: "Resume download and profile summary for Abhyudai Chauhan.",
+  description: "Abhyudai Chauhan’s product management experience across AI, B2B workflows, and fintech, with highlights from IBM and Blackbird Labs and a downloadable résumé.",
 };
 
 export default function ResumePage() {
   return (
     <div className="max-w-3xl py-12 sm:py-20">
-      <p className="eyebrow">Resume</p>
+      <p className="eyebrow">Résumé · New York, NY</p>
       <h1 className="mt-5 text-5xl font-semibold leading-[1.02] tracking-[-0.06em] text-foreground sm:text-7xl">
-        The short version of the work behind the work.
+        Abhyudai Chauhan
       </h1>
       <p className="mt-6 text-lg leading-8 text-muted">
-        Download my current resume for the concise version of my background across product,
-        regulated systems, legal work, and data-informed execution.
+        Senior product manager with experience in AI, B2B workflows, and fintech. I earned my MBA at NYU Stern and practiced law before moving into product.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <a
@@ -25,15 +25,21 @@ export default function ResumePage() {
         >
           Download PDF
         </a>
-        <a
-          href={siteConfig.assets.resume}
-          target="_blank"
-          rel="noreferrer"
-          className="button-secondary"
-        >
-          Open in new tab
-        </a>
+        <Link href="/projects" className="button-secondary">See product case studies</Link>
       </div>
+      <section aria-labelledby="resume-highlights" className="mt-12 border-t border-border pt-7 sm:mt-16">
+        <h2 id="resume-highlights" className="text-2xl font-semibold tracking-tight sm:text-3xl">Selected work</h2>
+        <div className="mt-5 space-y-6 text-base leading-7 text-muted sm:text-lg sm:leading-8">
+          <div>
+            <h3 className="font-semibold text-foreground">IBM · Enterprise learning</h3>
+            <p className="mt-1">I owned the roadmap and delivery for an AI-enabled learning portfolio serving more than 40,000 users. I built the SQL-backed business case that secured CFO approval for Coursera and edX launches, supporting $2.5 million in multiyear contract value.</p>
+          </div>
+          <div>
+            <h3 className="font-semibold text-foreground">Blackbird Labs · Check-in experience</h3>
+            <p className="mt-1">I used funnel data, user interviews, and support tickets to understand why people stopped during check-in. The team redesigned the flow and shipped an MVP in six weeks.</p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

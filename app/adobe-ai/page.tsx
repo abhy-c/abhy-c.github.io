@@ -6,18 +6,29 @@ import { absoluteUrl, siteConfig } from "@/lib/site-config";
 const videoGuide = "https://helpx.adobe.com/firefly/web/work-with-audio-and-video/work-with-video/use-video-as-composition-reference.html";
 const creditGuide = "https://helpx.adobe.com/creative-cloud/apps/generative-ai/generative-credits-access-and-use.html";
 const communityReport = "https://community.adobe.com/questions-404/you-do-not-have-enough-credits-for-this-generative-action-should-indicate-how-many-are-missing-1479235";
+const shareTitle = "Adobe Firefly case study: 300 credits left";
+const shareDescription = "A five-second clip costs 500 credits at 1080p or 250 at 720p. Try the prototype and see how I’d test whether it helps creators finish a clip.";
+const shareImage = {
+  url: absoluteUrl("/og/firefly-300-credits.jpg"),
+  width: 1200,
+  height: 630,
+  type: "image/jpeg",
+  alt: "Firefly case study prototype with 300 credits and options to switch to 720p for 250 credits or keep 1080p.",
+};
 
 export const metadata: Metadata = {
   title: "Adobe Firefly Credit Recovery",
   description: "What could Adobe Firefly show a creator who doesn’t have enough credits for their next video?",
   alternates: { canonical: "/adobe-ai" },
   openGraph: {
-    title: "Adobe Firefly Credit Recovery | Abhyudai Chauhan",
-    description: "A prototype for showing what a creator can do when their next video costs more credits than they have.",
+    title: shareTitle,
+    description: shareDescription,
     url: absoluteUrl("/adobe-ai"),
     siteName: siteConfig.title,
     type: "website",
+    images: [shareImage],
   },
+  twitter: { card: "summary_large_image", title: shareTitle, description: shareDescription, images: [shareImage] },
 };
 
 const sectionClass = "space-y-4 border-t border-border pt-7 text-base leading-7 text-muted sm:text-lg sm:leading-8";
