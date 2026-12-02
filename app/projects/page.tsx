@@ -17,9 +17,9 @@ export default function ProjectsPage() {
       <ul className="editorial-list mt-6">
         <li>
           <article className="editorial-entry">
-            <h2><Link href="/adobe-ai" className="reading-link">Adobe Firefly: running short on video credits</Link></h2>
+            <h2><Link href="/adobe-ai" className="reading-link">Adobe Firefly: video attempt planner</Link></h2>
             <p className="text-sm text-muted">Interactive case study</p>
-            <p className="reading-copy">A prototype and pilot plan for helping creators finish a clip when they run short of credits.</p>
+            <p className="reading-copy">A prototype and research plan for helping creators budget video drafts and a final attempt before spending credits.</p>
           </article>
         </li>
         {getAllProjects().map((project) => <li key={project.slug}><ProjectCard project={project} headingLevel="h2" /></li>)}

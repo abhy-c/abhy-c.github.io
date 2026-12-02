@@ -59,8 +59,8 @@ export default function Home() {
           {ibmLearning && <li><ProjectCard project={ibmLearning} /></li>}
           <li>
             <article className="editorial-entry">
-              <h3><Link href="/adobe-ai" className="reading-link">Adobe Firefly: running short on video credits</Link></h3>
-              <p className="reading-copy">An independent prototype and experiment plan for helping creators finish a clip when they run short of credits.</p>
+              <h3><Link href="/adobe-ai" className="reading-link">Adobe Firefly: video attempt planner</Link></h3>
+              <p className="reading-copy">An independent prototype for budgeting video drafts and a final attempt before spending credits.</p>
             </article>
           </li>
           {applyDesk && <li><ProjectCard project={applyDesk} /></li>}
