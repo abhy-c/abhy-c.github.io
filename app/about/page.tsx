@@ -23,13 +23,10 @@ export default function AboutPage() {
         />
         <div className="sm:col-start-1 sm:row-start-1">
           <p className="reading-copy">
-            I’m a senior product manager based in New York. I started in law, moved into business development, and then took on product work at IBM. I earned my MBA at NYU Stern.
+            I’m a senior product manager. I started in law, moved into business development, and then took on product work at IBM. I earned my MBA at NYU Stern.
           </p>
           <p className="reading-copy mt-4">
-            At IBM, I led an enterprise learning portfolio and built the business case for partnerships with Coursera and edX. Later, at Blackbird Labs, I used interviews, support tickets, and funnel data to help redesign a check-in experience.
-          </p>
-          <p className="reading-copy mt-4">
-            I still use what I learned in law: be clear about the options and what could go wrong. In product, I also have to help the team decide what to ship and figure out whether it worked.
+            I’m most useful when a team has a real decision to make and the evidence doesn’t all point in the same direction.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/resume" className="button-secondary">View my résumé</Link>
@@ -37,6 +34,43 @@ export default function AboutPage() {
           </div>
         </div>
       </div>
+
+      <section className="editorial-section" aria-labelledby="about-background">
+        <h2 id="about-background">From law to product</h2>
+        <p className="reading-copy mt-4">
+          As a lawyer, I helped teams understand what a contract allowed, where the risks were, and what options they had. In business development, I learned what it takes to get a customer or partner to say yes. In product, I had to bring those perspectives together and help the team decide what to ship.
+        </p>
+        <p className="reading-copy mt-4">
+          At IBM, I owned the roadmap and delivery for an AI-enabled learning portfolio serving more than 40,000 users. I built the business case in SQL for launches with Coursera and edX that supported $2.5 million in multiyear contract value. A signed deal was one part of the work. We also had to think about how employees would find training relevant to their jobs and why they’d come back.
+        </p>
+        <p className="reading-copy mt-4">
+          <Link href="/projects/ibm-enterprise-learning" className="reading-link">Read the IBM case study</Link>
+        </p>
+      </section>
+
+      <section className="editorial-section" aria-labelledby="about-working-style">
+        <h2 id="about-working-style">How I work</h2>
+        <p className="reading-copy mt-4">
+          At Blackbird Labs, funnel data showed where people stopped checking in. Interviews and support tickets helped us understand why. We used those signals to redesign the flow and shipped an initial version in six weeks.
+        </p>
+        <p className="reading-copy mt-4">
+          I still like to start by getting clear on the decision: what are we choosing, what are we giving up, and what would change our minds? I use SQL to see how widespread a problem is and customer research to understand what people are trying to do. Before we ship, I want the team to agree on what we’ll look for afterward.
+        </p>
+      </section>
+
+      <section className="editorial-section" aria-labelledby="about-building">
+        <h2 id="about-building">What I build on my own</h2>
+        <p className="reading-copy mt-4">
+          I built <Link href="/applydesk" className="reading-link">Apply Desk</Link> to find jobs, prepare applications, and keep track of what I’ve sent. AI helps with drafts, but nothing goes out without my review. I also built an <Link href="/adobe-ai" className="reading-link">independent Firefly prototype</Link> to explore how creators might budget credits for drafts and a final video.
+        </p>
+      </section>
+
+      <section className="editorial-section" aria-labelledby="about-outside-work">
+        <h2 id="about-outside-work">Outside work</h2>
+        <p className="reading-copy mt-4">
+          I love playing golf, and I’m a bit of a Middle-earth historian. For me, the history behind <em>The Lord of the Rings</em> is half the fun.
+        </p>
+      </section>
     </div>
   );
 }
