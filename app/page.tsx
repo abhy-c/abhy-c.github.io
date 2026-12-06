@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EdxBioLink } from "@/components/edx-bio-link";
 import { ArticleCard } from "@/components/article-card";
 import { ProjectCard } from "@/components/project-card";
 import { getAllBlogPosts, getAllProjects } from "@/lib/content";
@@ -40,7 +41,7 @@ export default function Home() {
           />
         </div>
         <p className="reading-copy mt-5">
-          At IBM, I owned the roadmap and delivery for an AI-enabled learning portfolio serving more than 40,000 users. I built the SQL-backed business case for the Coursera and edX launches, which supported $2.5 million in multiyear contract value.
+          At IBM, I owned the roadmap and delivery for an AI-enabled learning portfolio serving more than 40,000 users. I built the SQL-backed business case for the Coursera and <EdxBioLink /> launches, which supported $2.5 million in multiyear contract value.
         </p>
         <p className="reading-copy mt-3">
           I’m based in New York, earned my MBA at NYU Stern, and practiced law before moving into product.

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EdxBioLink } from "@/components/edx-bio-link";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -32,7 +33,7 @@ export default function ResumePage() {
         <div className="mt-5 space-y-6 text-base leading-7 text-muted sm:text-lg sm:leading-8">
           <div>
             <h3 className="font-semibold text-foreground">IBM · Enterprise learning</h3>
-            <p className="mt-1">I owned the roadmap and delivery for an AI-enabled learning portfolio serving more than 40,000 users. I built the SQL-backed business case that secured CFO approval for Coursera and edX launches, supporting $2.5 million in multiyear contract value.</p>
+            <p className="mt-1">I owned the roadmap and delivery for an AI-enabled learning portfolio serving more than 40,000 users. I built the SQL-backed business case that secured CFO approval for Coursera and <EdxBioLink /> launches, supporting $2.5 million in multiyear contract value.</p>
           </div>
           <div>
             <h3 className="font-semibold text-foreground">Blackbird Labs · Check-in experience</h3>

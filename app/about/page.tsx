@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { EdxBioLink } from "@/components/edx-bio-link";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ export default function AboutPage() {
         />
         <div className="sm:col-start-1 sm:row-start-1">
           <p className="reading-copy">
-            I’m a senior product manager. I started in law, moved into business development, and then took on product work at IBM. I earned my MBA at NYU Stern.
+            I’m a senior product manager based in New York. I started in law, moved into business development, and then took on product work at IBM. I earned my MBA at NYU Stern.
           </p>
           <p className="reading-copy mt-4">
             I’m most useful when a team has a real decision to make and the evidence doesn’t all point in the same direction.
@@ -41,7 +42,7 @@ export default function AboutPage() {
           As a lawyer, I helped teams understand what a contract allowed, where the risks were, and what options they had. In business development, I learned what it takes to get a customer or partner to say yes. In product, I had to bring those perspectives together and help the team decide what to ship.
         </p>
         <p className="reading-copy mt-4">
-          At IBM, I owned the roadmap and delivery for an AI-enabled learning portfolio serving more than 40,000 users. I built the business case in SQL for launches with Coursera and edX that supported $2.5 million in multiyear contract value. A signed deal was one part of the work. We also had to think about how employees would find training relevant to their jobs and why they’d come back.
+          At IBM, I owned the roadmap and delivery for an AI-enabled learning portfolio serving more than 40,000 users. I built the business case in SQL for launches with Coursera and <EdxBioLink /> that supported $2.5 million in multiyear contract value. A signed deal was one part of the work. We also had to think about how employees would find training relevant to their jobs and why they’d come back.
         </p>
         <p className="reading-copy mt-4">
           <Link href="/projects/ibm-enterprise-learning" className="reading-link">Read the IBM case study</Link>
