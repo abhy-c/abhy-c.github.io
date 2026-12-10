@@ -22,6 +22,7 @@ export default function Home() {
   const projects = getAllProjects();
   const ibmLearning = projects.find((project) => project.slug === "ibm-enterprise-learning");
   const applyDesk = projects.find((project) => project.slug === "applydesk");
+  const independentBuilds = projects.filter((project) => project.showcase);
 
   return (
     <div className="editorial-page">
@@ -68,6 +69,19 @@ export default function Home() {
         </ul>
         <Link href="/projects" className="button-secondary mt-5">All projects</Link>
       </section>
+
+      {independentBuilds.length > 0 && (
+        <section className="editorial-section" aria-labelledby="independent-builds-heading">
+          <h2 id="independent-builds-heading">Independent builds</h2>
+          <ul className="mt-3 grid gap-x-8 sm:grid-cols-2">
+            {independentBuilds.map((project) => (
+              <li key={project.slug} className="min-w-0 border-t border-border">
+                <ProjectCard project={project} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="editorial-section" aria-labelledby="writing-heading">
         <h2 id="writing-heading">Writing</h2>

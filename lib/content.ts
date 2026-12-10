@@ -28,6 +28,7 @@ export type ProjectFrontmatter = {
   problem: string;
   approach: string;
   outcome: string;
+  showcase?: boolean;
   liveUrl?: string;
   repoUrl?: string;
 };
