@@ -49,6 +49,25 @@ body {
   background: var(--background);
 }
 
+
+/* Soft color fields give the dark canvas depth without moving the content. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 7% 20%, rgba(30, 155, 151, 0.16), transparent 28rem),
+    radial-gradient(circle at 94% 48%, rgba(220, 171, 79, 0.13), transparent 25rem),
+    radial-gradient(circle at 12% 91%, rgba(30, 155, 151, 0.11), transparent 23rem);
+}
+
+body > div {
+  position: relative;
+  z-index: 1;
+}
+
 a {
   text-underline-offset: 0.18em;
 }

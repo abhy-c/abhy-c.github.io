@@ -1,5 +1,5 @@
 ---
-title: PDFXtract Arena
+title: OCR You Kidding
 date: 2026-12-10
 summary: A benchmark for comparing PDF text and table extractors and tracing results back to the source page.
 category: Document AI
@@ -18,7 +18,7 @@ approach: Compare outputs in a common schema, preserve their source locations, a
 outcome: A web and command-line benchmark that exports comparable extraction results and quality checks.
 ---
 
-If an extractor reads $420 as $480, the output can still look tidy enough to pass a quick skim. The discrepancy becomes much easier to spot when the extracted rows and the printed total are visible together. I built PDFXtract Arena to make disagreements like that inspectable.
+If an extractor reads $420 as $480, the output can still look tidy enough to pass a quick skim. The discrepancy becomes much easier to spot when the extracted rows and the printed total are visible together. I built OCR You Kidding to make disagreements like that inspectable.
 
 ## I kept the evidence with the extracted value
 
@@ -28,4 +28,4 @@ The tool runs selected local parsers, optical character recognition, or cloud ex
 
 Readability, table structure, and numeric consistency give the reviewer different signals. A total that fails a consistency check warrants inspection, since the line items or the printed total could be wrong. I’d use a labeled mix of text PDFs and scans to measure verified field accuracy and how many flags actually help a reviewer.
 
-[AskDoc](/projects/askdoc#demo) shows the next step in a different document workflow. The reader asks a question and can inspect the passage used to support the answer.
+[PDF Interrogation Room](/projects/askdoc#demo) shows the next step in a different document workflow. The reader asks a question and can inspect the passage used to support the answer.

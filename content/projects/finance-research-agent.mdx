@@ -1,5 +1,5 @@
 ---
-title: Finance Research Agent
+title: DCF and Chill
 date: 2026-12-10
 summary: A financial modeling prototype that connects company lookup, historical statements, scenario forecasts, and discounted cash flow.
 category: Financial research
@@ -27,4 +27,4 @@ The resolver maps a company name to market and filing identifiers. The pipeline 
 
 The end-to-end run uses sample financial statements, and the SEC ingestion client is implemented separately. The browser example isolates two assumptions, annual cash flow growth and discount rate, so their effects are easy to see. I’d validate the full pipeline against filings across different reporting periods and test how it handles missing or inconsistent line items.
 
-In [Invoice Reconciliation](/projects/invoice-reconciliation#demo), I used an audit trail for a different kind of financial decision. The reviewer can trace a deduction to specific credit memos and see how much the tool proposes to allocate from each.
+In [Credit Where It’s Due](/projects/invoice-reconciliation#demo), I used an audit trail for a different kind of financial decision. The reviewer can trace a deduction to specific credit memos and see how much the tool proposes to allocate from each.
