@@ -13,13 +13,17 @@ stack:
   - Tesseract
   - Document extraction APIs
 role: Product strategy, benchmark design, and implementation
-problem: Different extractors can return different values from the same PDF, especially when tables or scans are involved.
-approach: Run selected extractors on the same input, normalize their outputs, and compare them using checks for readability, table structure, and numeric consistency.
-outcome: A web and command-line tool that exports extraction results, quality scores, and provenance for review.
+problem: Two extractors can produce plausible but different results from the same invoice or scanned table.
+approach: Compare outputs in a common schema, preserve their source locations, and surface values that warrant review.
+outcome: A web and command-line benchmark that exports comparable extraction results and quality checks.
 ---
 
-I built PDFXtract Arena to make it easier to see where PDF extractors disagree. A user can run the same file through local parsers, optical character recognition, or supported cloud services and compare their outputs.
+If an extractor reads $420 as $480, the output can still look tidy enough to pass a quick skim. The discrepancy becomes much easier to spot when the extracted rows and the printed total are visible together. I built PDFXtract Arena to make disagreements like that inspectable.
 
-## How it works
+## I kept the evidence with the extracted value
 
-A common schema makes results comparable across extraction methods. The tool records the method and page, along with bounding boxes and confidence where the extractor provides them. Quality checks can flag issues such as inconsistent totals or unreadable text for a reviewer to inspect.
+The tool runs selected local parsers, optical character recognition, or cloud extractors on the same file. It normalizes their output and records the extraction method and page. Where the extractor supplies them, it also keeps the bounding box and confidence. The reviewer can use those details to locate a disputed cell and compare it with the document.
+
+## A check tells the reviewer where to look
+
+Readability, table structure, and numeric consistency give the reviewer different signals. A total that fails a consistency check warrants inspection, since the line items or the printed total could be wrong. I’d use a labeled mix of text PDFs and scans to measure verified field accuracy and how many flags actually help a reviewer.

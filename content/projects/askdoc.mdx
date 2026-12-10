@@ -13,13 +13,17 @@ stack:
   - FAISS
   - Hugging Face
 role: Product strategy, workflow design, and implementation
-problem: Searching a long PDF works well when you know the right keyword. It takes longer when you need to connect information across passages.
-approach: Split the PDF into searchable chunks, retrieve the most relevant passages for each question, and pass them to a local language model.
-outcome: A Streamlit prototype with PDF upload, document Q&A, and in-session chat history.
+problem: A reader can know the decision they need to make without knowing the language the document uses.
+approach: Retrieve relevant text from one uploaded PDF, then use that text as context for a local model.
+outcome: A Streamlit prototype with searchable document text, question answering, and in-session chat history.
 ---
 
-I built AskDoc for the moment when you know what you want to ask but don’t know where in the document to look. Upload a PDF and ask a question in plain language.
+Suppose a travel policy has separate sections for approval, airfare changes, and receipts. A reader with an $820 trip wants a decision they can act on. The first job is finding the approval clause, even if the question uses words that never appear in that section.
 
-## How it works
+## I separated retrieval from the answer
 
-The app extracts the PDF text, splits it into chunks, and uses Hugging Face embeddings and FAISS to find relevant passages. A local Llama model uses those passages to write an answer. Streamlit keeps the exchange visible so readers can refer back to earlier questions as they work through the document.
+I built a Streamlit flow for one uploaded document. The app extracts text, splits it into overlapping chunks, and uses Hugging Face embeddings and a FAISS index to retrieve passages similar to the question. A local Llama model receives those passages as context. The session retains earlier questions and answers so the reader can return to them.
+
+## What I’d verify next
+
+I’d measure retrieval separately from answer quality. Did the system find the clause? Did the answer carry over its exceptions? The example highlights a supporting passage to make those checks easy to see. The prototype starts with text-based PDFs, so scanned pages and answers that need several distant clauses are useful next tests.

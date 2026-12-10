@@ -13,13 +13,17 @@ stack:
   - OpenAI API
   - Docker
 role: Product strategy, conversation design, and implementation
-problem: Open-ended feedback is easy to give but often leaves out the context a team needs to investigate it.
-approach: Let customers respond in their own words while the service tracks which required details it has collected and decides which actions are available.
+problem: A complaint can signal a real problem while leaving the product team without a task, impact, or workaround.
+approach: Track the details already captured in the conversation and check whether another question is needed.
 outcome: A containerized turn API with validated responses, Redis-backed sessions, and a rule for when feedback collection is complete.
 ---
 
-I designed FeedbackAgents to collect structured feedback in a conversation. Each turn updates the session’s record of what the customer has already covered, giving the assistant enough context to ask a focused follow-up.
+“The app is slow” could mean a page took a few extra seconds or a recurring export took ten minutes. I built FeedbackAgents to let the customer explain the problem normally and give the product team enough context to investigate.
 
-## How it works
+## I made missing information explicit
 
-FastAPI validates the turn request. The service combines the customer’s message with session state from Redis and uses the language model to generate a reply. The application merges the coverage updates and checks whether it has enough information to end the conversation.
+I designed a turn API that reads the session from Redis, passes the latest reply and known details to the model, and merges validated updates into the record. The service checks coverage after every turn. Its schema includes the task, issue, severity, time cost, workaround, and follow-up preferences. The example uses four fields to show how a broad complaint can become a specific follow-up.
+
+## The tradeoff is how much to ask
+
+Every required field gives the team more context and adds effort for the customer. I’d compare completed, actionable feedback against where people stop replying. I’d also review cases where a person answers more than one question at once, since the next turn should build on everything they already said.

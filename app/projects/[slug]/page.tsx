@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { TextWithEdxBioLink } from "@/components/edx-bio-link";
+import { ProjectDemo } from "@/components/project-demo";
 import { notFound } from "next/navigation";
 import { getAllProjects, getProject, formatDate } from "@/lib/content";
 import { absoluteUrl } from "@/lib/site-config";
+import { getProjectDemo } from "@/lib/project-demo";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -41,6 +43,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   }
 
   const project = await getProject(slug);
+  const demo = getProjectDemo(slug);
 
   return (
     <article className="mx-auto max-w-5xl">
@@ -59,7 +62,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {project.stack.length > 0 && (
           <p className="mt-4 text-sm leading-6 text-muted">Tools and methods: {project.stack.join(", ")}</p>
         )}
+        {demo && <a href="#demo" className="button-primary mt-5">Try the interactive example</a>}
       </div>
+
+      {demo && <ProjectDemo slug={demo} />}
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <aside className="space-y-4">

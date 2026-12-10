@@ -12,13 +12,17 @@ stack:
   - GitHub
   - Docker
 role: Product strategy, workflow design, and implementation
-problem: When planning and implementation happen across separate chats and tools, it’s easy to lose decisions, dependencies, and acceptance criteria.
-approach: Carry the product brief through issue planning, implementation handoffs, QA, and review using files the operator can inspect at each step.
-outcome: A guided CLI and local console with structured artifacts for planning, execution, and review.
+problem: Scope and acceptance criteria can disappear between planning, implementation, and review when each step starts from a fresh chat.
+approach: Keep the brief, dependencies, handoff, and review evidence in inspectable artifacts that carry forward.
+outcome: A guided CLI and local console for planning, handing off, and reviewing bounded engineering work.
 ---
 
-I built AutoPocock to keep product intent visible once engineering work starts. A feature moves from a product requirements document to scoped issues, then through implementation, QA, and review.
+“Add an export” can turn into a broad rewrite if the first release, dependencies, and acceptance criteria are never written down. I built AutoPocock to keep those decisions visible from the first brief through review.
 
-## How it works
+## I designed the handoff as part of the workflow
 
-The guided CLI and local console let an operator inspect the context, issue dependencies, and handoff for each piece of work. QA findings can become follow-up issues, giving the next pass a concrete place to start.
+The CLI and browser console carry the approved requirements into a dependency graph, bounded issues, and review artifacts. A handoff spells out the allowed scope and how to check the result. The operator can inspect the artifacts and approve work at key points. If QA finds an empty-state bug, the next person gets a follow-up issue with a reproduction and an acceptance check.
+
+## What I’d measure in use
+
+For a real handoff, I’d look at whether a new implementer can start without reopening scope decisions, and whether a reviewer can trace a finding to the original acceptance criteria. The walkthrough uses a small CSV export to make each of those artifacts easy to inspect.

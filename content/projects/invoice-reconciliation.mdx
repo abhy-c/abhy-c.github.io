@@ -12,13 +12,17 @@ stack:
   - CSV
   - JSON
 role: Product strategy, reconciliation rules, and implementation
-problem: When a customer pays less than the invoice total, finance needs to verify that eligible credit memos cover the deduction and document how the credit was applied.
-approach: Match invoices against eligible memos, account for existing usage, and allocate available credit from the oldest eligible memo first.
-outcome: A command-line tool that exports verified matches, cases for manual review, and an audit trail of allocation decisions.
+problem: A short payment needs an explanation that accounting can trace back to valid, unspent credit.
+approach: Check memo eligibility, total available balance, and an oldest-first allocation before marking a deduction verified.
+outcome: A command-line tool that exports matched deductions, manual-review cases, and an audit trail.
 ---
 
-I built this tool for finance teams that need to explain why a deduction was accepted or sent for review. The inputs are separate CSV files for invoices, credit memos, and prior credit usage.
+If a customer pays $760 against a $1,000 invoice, the $240 difference is easy to calculate. The harder question is which credit memos cover it after accounting for prior use and whether any are tied to a different part. I built the verifier to surface both the decision and the evidence behind it.
 
-## How it works
+## I made the allocation rule deterministic
 
-The verifier calculates the claimed credit from the difference between the invoice total and the payment. It checks eligible memos and builds an allocation plan from the oldest available credit first. The audit output gives a reviewer the supporting details, and a separate export collects cases that need a closer look.
+The pipeline reads invoices, memos, and prior usage from CSVs. The verifier looks for positive balances on active memos for the customer, checks that they predate the invoice, and applies the part restriction when a memo has one. If the total covers the deduction, the tool allocates from the oldest eligible memo first. If the total falls short, it reports the gap and sends the case to manual review without proposing a partial allocation.
+
+## The output is a proposal a reviewer can check
+
+The export carries the invoice ID, matched memos, and proposed amounts. It’s a verification workflow for a finance reviewer before posting. I’d test repeat claims and concurrent processing before connecting it to a shared ledger, where two deductions could otherwise depend on the same balance.

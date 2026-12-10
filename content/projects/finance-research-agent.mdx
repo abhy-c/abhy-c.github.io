@@ -12,13 +12,17 @@ stack:
   - Financial forecasting
   - Discounted cash flow
 role: Product strategy, pipeline design, and implementation
-problem: Company identifiers, filing line items, and forecast assumptions all need to be reconciled before a valuation can be reviewed.
-approach: Divide the workflow into company resolution, statement mapping, accounting checks, scenario forecasts, and valuation.
-outcome: A prototype with a company resolver, a 12-quarter forecast engine, discounted cash flow calculations, and exports for reviewing assumptions and validation.
+problem: A valuation is hard to challenge when the inputs, assumptions, and accounting checks are buried in the same workflow.
+approach: Give company lookup, financial statement mapping, forecasting, and valuation separate steps with inspectable inputs and outputs.
+outcome: A sample-data run with a 12-quarter forecast, discounted cash flow calculations, and assumption and validation reports.
 ---
 
-I built this prototype around a question I’d want to answer before using a valuation. Where did each input come from, and what would I need to change to test a different scenario?
+When a valuation changes, I want to trace the change to a specific assumption or input. I built the workflow so a reviewer can check the figures that went into the model, see the assumptions used for a run, and test how a different scenario affects the result.
 
-## How it works
+## I kept the model stages inspectable
 
-The pipeline resolves a company name to market and filing identifiers, maps financial line items into a common structure, and checks historical periods before applying forecast assumptions. It calculates and discounts free cash flow, then writes assumption and validation reports alongside the model outputs. This version uses sample financial statements for the end-to-end run. The SEC ingestion client is implemented separately.
+The resolver maps a company name to market and filing identifiers. The pipeline puts financial facts into a common structure, checks accounting identities, and projects twelve quarters. The valuation stage discounts free cash flow and calculates a terminal value. The run exports the assumptions and checks alongside the model so a reviewer can inspect them without reading the implementation.
+
+## What the prototype establishes
+
+The end-to-end run uses sample financial statements, and the SEC ingestion client is implemented separately. The browser example isolates two assumptions, annual cash flow growth and discount rate, so their effects are easy to see. I’d validate the full pipeline against filings across different reporting periods and test how it handles missing or inconsistent line items.
