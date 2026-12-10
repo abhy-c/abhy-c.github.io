@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ProjectIcon } from "@/components/project-icon";
 import Link from "next/link";
 import { FireflyAttemptPlanner } from "@/components/firefly-attempt-planner";
 import { FireflyDraftDecision } from "@/components/firefly-draft-decision";
@@ -53,6 +54,7 @@ export default function AdobeAiPage() {
     <article className="mx-auto max-w-3xl space-y-9 py-8 font-sans sm:space-y-12 sm:py-14">
       <header className="space-y-4">
         <p className="text-base font-semibold text-accent-strong">Independent case study · Prototype and research plan</p>
+        <ProjectIcon slug="adobe-ai" />
         <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl">{title}</h1>
         <p className="text-lg leading-8 text-muted">
           You have 750 credits left and want to try two drafts before making a five-second clip at 1080p. In Adobe’s Firefly Video model, each 720p draft costs 250 credits and one 1080p attempt costs 500. Two drafts are affordable on their own, but making both would leave you 250 credits short of the final attempt.

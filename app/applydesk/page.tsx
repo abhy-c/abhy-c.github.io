@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ProjectIcon } from "@/components/project-icon";
 import Link from "next/link";
 import { ApplyDeskDemo } from "@/components/applydesk-demo";
 
@@ -14,6 +15,7 @@ export default function ApplyDeskPage() {
     <div>
       <section className="max-w-4xl pb-14 pt-12 sm:pb-16 sm:pt-20">
         <p className="eyebrow">Interactive case study</p>
+        <div className="mt-5"><ProjectIcon slug="applydesk" /></div>
         <h1 className="mt-5 text-5xl font-semibold leading-[1.02] tracking-[-0.06em] text-foreground sm:text-7xl">
           Apply Desk turns a scattered job search into a decision system.
         </h1>

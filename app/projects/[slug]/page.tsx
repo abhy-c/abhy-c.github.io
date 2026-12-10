@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { TextWithEdxBioLink } from "@/components/edx-bio-link";
 import { ProjectDemo } from "@/components/project-demo";
+import { ProjectIcon } from "@/components/project-icon";
 import { notFound } from "next/navigation";
 import { getAllProjects, getProject, formatDate } from "@/lib/content";
 import { absoluteUrl } from "@/lib/site-config";
@@ -61,9 +62,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <span className="h-1 w-1 rounded-full bg-border" />
           <span>{formatDate(project.date)}</span>
         </div>
-        <h1 className="mt-5 text-5xl font-semibold tracking-[-0.06em] text-foreground sm:text-6xl">
-          {project.title}
-        </h1>
+        <div className="mt-5 flex items-start gap-4">
+          <ProjectIcon slug={slug} />
+          <h1 className="min-w-0 text-5xl font-semibold tracking-[-0.06em] text-foreground sm:text-6xl">
+            {project.title}
+          </h1>
+        </div>
         <p className="mt-6 max-w-3xl text-xl leading-9 text-muted"><TextWithEdxBioLink text={project.summary} /></p>
         {project.stack.length > 0 && (
           <p className="mt-4 text-sm leading-6 text-muted">Tools and methods: {project.stack.join(", ")}</p>
