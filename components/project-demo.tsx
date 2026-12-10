@@ -49,40 +49,38 @@ const excerpts = [
   { page: 6, title: "Meal reimbursement", text: "Meals are reimbursed up to $60 per day. Itemized receipts are required for any single meal above $25." },
 ] as const;
 
-const documentQuestions = {
-  "Approval threshold": {
-    question: "Can I book an $820 trip before asking my manager?",
-    answer: "Get written manager approval before booking. The estimated cost is above $750.",
-    evidence: 0,
-  },
-  "Cancelled flight": {
-    question: "My airline cancelled my flight. Do I need another approval to rebook?",
-    answer: "You can rebook without another approval if you stay in the same fare class.",
-    evidence: 1,
-  },
-  "Meal receipts": {
-    question: "Do I need a receipt for a $32 dinner?",
-    answer: "Yes. A single meal above $25 needs an itemized receipt, and the daily limit is $60.",
-    evidence: 2,
-  },
-} as const;
-
 function AskDocDemo() {
-  const [selected, select] = useState<keyof typeof documentQuestions>("Approval threshold");
-  const result = documentQuestions[selected];
+  const [question, setQuestion] = useState("");
+  const [search, setSearch] = useState("");
+  const words = search.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  const topics = [
+    ["trip", "travel", "book", "booking", "manager", "approval", "approve", "750"],
+    ["flight", "airline", "airfare", "cancel", "cancelled", "canceled", "rebook"],
+    ["meal", "meals", "food", "dinner", "lunch", "receipt", "receipts", "reimburse"],
+  ];
+  const matches = excerpts.filter((_, index) =>
+    words.some((word) => topics[index].includes(word)),
+  );
   return (
     <div className="space-y-4">
-      <Options label="Sample question" options={["Approval threshold", "Cancelled flight", "Meal receipts"]} selected={selected} select={select} />
+      <form className="flex flex-wrap gap-2" onSubmit={(event) => { event.preventDefault(); setSearch(question.trim()); }}>
+        <label htmlFor="policy-question" className="w-full text-sm font-semibold">Ask about the sample travel policy</label>
+        <input id="policy-question" value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="For example, when do I need a receipt?" maxLength={300} className="min-w-0 flex-1 rounded-xl border border-border bg-surface px-4 py-3 text-foreground" />
+        <button type="submit" className="button-primary" disabled={!question.trim()}>Find passages</button>
+      </form>
       <div className="grid gap-3 md:grid-cols-2" aria-live="polite">
-        <Panel label="Example answer">
-          <p className="font-semibold">{result.question}</p>
-          <p className="mt-2">{result.answer}</p>
+        <Panel label="Relevant passages">
+          {!search ? <p>Ask about travel approval, cancelled flights, or meal receipts.</p> : matches.length ? (
+            <ul className="space-y-3">
+              {matches.map((match) => <li key={match.page}><p className="font-semibold">Page {match.page} · {match.title}</p><p>{match.text}</p></li>)}
+            </ul>
+          ) : <p>No matching passage found. Try asking about approval, flights, or meals.</p>}
         </Panel>
         <Panel label="Sample travel policy">
           <ul className="space-y-2">
-            {excerpts.map((excerpt, index) => (
-              <li key={excerpt.page} className={index === result.evidence ? "rounded-lg border border-accent-strong/45 bg-accent-soft/75 p-3" : "rounded-lg border border-border p-3 text-muted"}>
-                <p className="font-semibold">Page {excerpt.page} · {excerpt.title}{index === result.evidence && <span className="ml-2 text-accent-strong">Matched</span>}</p>
+            {excerpts.map((excerpt) => (
+              <li key={excerpt.page} className={search && matches.includes(excerpt) ? "rounded-lg border border-accent-strong/45 bg-accent-soft/75 p-3" : "rounded-lg border border-border p-3 text-muted"}>
+                <p className="font-semibold">Page {excerpt.page} · {excerpt.title}{search && matches.includes(excerpt) && <span className="ml-2 text-accent-strong">Matched</span>}</p>
                 <p>{excerpt.text}</p>
               </li>
             ))}
@@ -286,7 +284,7 @@ function InvoiceDemo() {
 }
 
 const demos = {
-  askdoc: { title: "Ask a sample policy", detail: "Choose a question to see a prepared answer and the passage that supports it.", View: AskDocDemo },
+  askdoc: { title: "Search a sample policy", detail: "Type your own question. This browser example matches keywords to sample passages.", View: AskDocDemo },
   "feedback-agents": { title: "Turn vague feedback into a usable record", detail: "Advance a scripted conversation and watch four example fields fill in.", View: FeedbackDemo },
   "finance-research-agent": { title: "Stress-test a cash-flow forecast", detail: "Change growth and the discount rate for a fictional company.", View: FinanceDemo },
   "pdfxtract-arena": { title: "Compare two extractions of the same invoice", detail: "Switch between prepared extraction results and check them against the source table.", View: ExtractionDemo },
@@ -298,7 +296,7 @@ export function ProjectDemo({ slug }: { slug: ProjectDemoSlug }) {
   const { title, detail, View } = demos[slug];
   return (
     <section id="demo" aria-labelledby="demo-heading" className="shell-card mt-8 scroll-mt-6 rounded-[2rem] p-5 sm:p-8">
-      <p className="text-sm font-semibold text-accent-strong">Interactive example · Sample data</p>
+      <p className="text-sm font-semibold text-accent-strong">{slug === "feedback-agents" ? "Scripted walkthrough" : "Interactive example"} · Sample data</p>
       <h2 id="demo-heading" className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h2>
       <p className="mb-5 mt-2 max-w-2xl text-sm leading-6 text-muted">{detail}</p>
       <View />

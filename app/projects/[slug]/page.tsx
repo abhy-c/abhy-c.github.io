@@ -68,7 +68,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {project.stack.length > 0 && (
           <p className="mt-4 text-sm leading-6 text-muted">Tools and methods: {project.stack.join(", ")}</p>
         )}
-        {demo && <a href="#demo" className="button-primary mt-5">Try the interactive example</a>}
+        {demo && <a href="#demo" className="button-primary mt-5">Explore the example</a>}
       </div>
 
       {demo && <ProjectDemo slug={demo} />}
