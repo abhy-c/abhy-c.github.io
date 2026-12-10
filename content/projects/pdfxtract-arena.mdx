@@ -1,0 +1,23 @@
+---
+title: PDFXtract Arena
+date: 2026-12-10
+summary: A benchmark for comparing PDF text and table extractors and tracing results back to the source page.
+category: Document AI
+status: Benchmark tool
+stack:
+  - Python
+  - Pydantic
+  - pdfplumber
+  - Tesseract
+  - Document extraction APIs
+role: Product strategy, benchmark design, and implementation
+problem: Different extractors can return different values from the same PDF, especially when tables or scans are involved.
+approach: Run selected extractors on the same input, normalize their outputs, and compare them using checks for readability, table structure, and numeric consistency.
+outcome: A web and command-line tool that exports extraction results, quality scores, and provenance for review.
+---
+
+I built PDFXtract Arena to make it easier to see where PDF extractors disagree. A user can run the same file through local parsers, optical character recognition, or supported cloud services and compare their outputs.
+
+## How it works
+
+A common schema makes results comparable across extraction methods. The tool records the method and page, along with bounding boxes and confidence where the extractor provides them. Quality checks can flag issues such as inconsistent totals or unreadable text for a reviewer to inspect.

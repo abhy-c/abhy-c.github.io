@@ -1,0 +1,22 @@
+---
+title: Invoice Reconciliation
+date: 2026-12-10
+summary: A rules-based tool that checks whether an invoice deduction is covered by available credit memos.
+category: Finance operations
+status: Workflow prototype
+stack:
+  - Python
+  - pandas
+  - CSV
+  - JSON
+role: Product strategy, reconciliation rules, and implementation
+problem: When a customer pays less than the invoice total, finance needs to verify that eligible credit memos cover the deduction and document how the credit was applied.
+approach: Match invoices against eligible memos, account for existing usage, and allocate available credit from the oldest eligible memo first.
+outcome: A command-line tool that exports verified matches, cases for manual review, and an audit trail of allocation decisions.
+---
+
+I built this tool for finance teams that need to explain why a deduction was accepted or sent for review. The inputs are separate CSV files for invoices, credit memos, and prior credit usage.
+
+## How it works
+
+The verifier calculates the claimed credit from the difference between the invoice total and the payment. It checks eligible memos and builds an allocation plan from the oldest available credit first. The audit output gives a reviewer the supporting details, and a separate export collects cases that need a closer look.

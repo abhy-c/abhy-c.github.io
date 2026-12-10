@@ -1,0 +1,22 @@
+---
+title: AutoPocock
+date: 2026-12-10
+summary: A local workflow console for turning a product idea into scoped engineering issues, QA checks, and reviewable work.
+category: Engineering workflows
+status: Workflow prototype
+stack:
+  - Node.js
+  - pnpm
+  - GitHub
+  - Docker
+role: Product strategy, workflow design, and implementation
+problem: When planning and implementation happen across separate chats and tools, it’s easy to lose decisions, dependencies, and acceptance criteria.
+approach: Carry the product brief through issue planning, implementation handoffs, QA, and review using files the operator can inspect at each step.
+outcome: A guided CLI and local console with structured artifacts for planning, execution, and review.
+---
+
+I built AutoPocock to keep product intent visible once engineering work starts. A feature moves from a product requirements document to scoped issues, then through implementation, QA, and review.
+
+## How it works
+
+The guided CLI and local console let an operator inspect the context, issue dependencies, and handoff for each piece of work. QA findings can become follow-up issues, giving the next pass a concrete place to start.

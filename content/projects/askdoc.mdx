@@ -1,0 +1,23 @@
+---
+title: AskDoc
+date: 2026-12-10
+summary: A PDF chat app that retrieves relevant passages before answering questions about an uploaded document.
+category: Document AI
+status: Working prototype
+stack:
+  - Python
+  - Streamlit
+  - LangChain
+  - FAISS
+  - Hugging Face
+role: Product strategy, workflow design, and implementation
+problem: Searching a long PDF works well when you know the right keyword. It takes longer when you need to connect information across passages.
+approach: Split the PDF into searchable chunks, retrieve the most relevant passages for each question, and pass them to a local language model.
+outcome: A Streamlit prototype with PDF upload, document Q&A, and in-session chat history.
+---
+
+I built AskDoc for the moment when you know what you want to ask but don’t know where in the document to look. Upload a PDF and ask a question in plain language.
+
+## How it works
+
+The app extracts the PDF text, splits it into chunks, and uses Hugging Face embeddings and FAISS to find relevant passages. A local Llama model uses those passages to write an answer. Streamlit keeps the exchange visible so readers can refer back to earlier questions as they work through the document.

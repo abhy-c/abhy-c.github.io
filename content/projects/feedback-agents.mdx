@@ -1,0 +1,23 @@
+---
+title: FeedbackAgents
+date: 2026-12-10
+summary: A conversational feedback API that tracks what a customer has shared and asks follow-up questions for missing details.
+category: Conversational AI
+status: API prototype
+stack:
+  - Python
+  - FastAPI
+  - Redis
+  - OpenAI API
+  - Docker
+role: Product strategy, conversation design, and implementation
+problem: Open-ended feedback is easy to give but often leaves out the context a team needs to investigate it.
+approach: Let customers respond in their own words while the service tracks which required details it has collected and decides which actions are available.
+outcome: A containerized turn API with validated responses, Redis-backed sessions, and a rule for when feedback collection is complete.
+---
+
+I designed FeedbackAgents to collect structured feedback in a conversation. Each turn updates the session’s record of what the customer has already covered, giving the assistant enough context to ask a focused follow-up.
+
+## How it works
+
+FastAPI validates the turn request. The service combines the customer’s message with session state from Redis and uses the language model to generate a reply. The application merges the coverage updates and checks whether it has enough information to end the conversation.

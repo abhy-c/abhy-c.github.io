@@ -1,0 +1,22 @@
+---
+title: Finance Research Agent
+date: 2026-12-10
+summary: A financial modeling prototype that connects company lookup, historical statements, scenario forecasts, and discounted cash flow.
+category: Financial research
+status: Modeling prototype
+stack:
+  - Python
+  - SEC Company Facts
+  - Financial forecasting
+  - Discounted cash flow
+role: Product strategy, pipeline design, and implementation
+problem: Company identifiers, filing line items, and forecast assumptions all need to be reconciled before a valuation can be reviewed.
+approach: Divide the workflow into company resolution, statement mapping, accounting checks, scenario forecasts, and valuation.
+outcome: A prototype with a company resolver, a 12-quarter forecast engine, discounted cash flow calculations, and exports for reviewing assumptions and validation.
+---
+
+I built this prototype around a question I’d want to answer before using a valuation. Where did each input come from, and what would I need to change to test a different scenario?
+
+## How it works
+
+The pipeline resolves a company name to market and filing identifiers, maps financial line items into a common structure, and checks historical periods before applying forecast assumptions. It calculates and discounts free cash flow, then writes assumption and validation reports alongside the model outputs. This version uses sample financial statements for the end-to-end run. The SEC ingestion client is implemented separately.
