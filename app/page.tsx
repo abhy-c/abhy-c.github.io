@@ -45,7 +45,7 @@ export default function Home() {
           At IBM, I owned the roadmap and delivery for an AI-enabled learning portfolio serving more than 40,000 users. I built the SQL-backed business case for the Coursera and <EdxBioLink /> launches, which supported $2.5 million in multiyear contract value.
         </p>
         <p className="reading-copy mt-3">
-          I’m based in New York, earned my MBA at NYU Stern, and practiced law before moving into product.
+          I’m based in New York, earned my MBA at NYU Stern, and <Link href="/about#about-background" className="reading-link">practiced law before moving into product</Link>.
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           {ibmLearning && (

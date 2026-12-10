@@ -48,6 +48,9 @@ export default function ApplyDeskPage() {
             URLs, tokens, or live backend connection. The private service remains bound to
             localhost, and every record shown above is invented for demonstration.
           </p>
+          <p>
+            I wrote more about <Link href="/blog/designing-ai-features-that-earn-trust" className="reading-link">where AI products should keep people in control</Link>.
+          </p>
         </div>
       </section>
     </div>

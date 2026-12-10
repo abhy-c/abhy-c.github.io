@@ -33,7 +33,7 @@ export const siteConfig = {
   footerLinks: {
     email: "",
     linkedin: "",
-    github: "",
+    github: "https://github.com/abhy-c",
   },
   consulting: {
     primaryCtaLabel: "Book a 25-minute chat",

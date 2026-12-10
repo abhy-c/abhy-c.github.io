@@ -2,15 +2,19 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { EdxBioLink } from "@/components/edx-bio-link";
+import { ProjectCard } from "@/components/project-card";
+import { getAllProjects } from "@/lib/content";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "About",
   alternates: { canonical: "/about" },
-  description: "Abhyudai Chauhan’s path from law to product management, including enterprise learning at IBM and an MBA at NYU Stern.",
+  description: "Abhyudai Chauhan’s path from law to product management, his enterprise learning work at IBM, and his independent projects in AI, finance, and engineering workflows.",
 };
 
 export default function AboutPage() {
+  const independentBuilds = getAllProjects().filter((project) => project.showcase);
+
   return (
     <div className="editorial-page">
       <h1>About me</h1>
@@ -31,7 +35,7 @@ export default function AboutPage() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/resume" className="button-secondary">View my résumé</Link>
-            <Link href="/projects" className="button-secondary">See my projects</Link>
+            <Link href="#about-building" className="button-secondary">See what I build</Link>
           </div>
         </div>
       </div>
@@ -55,15 +59,22 @@ export default function AboutPage() {
           At Blackbird Labs, funnel data showed where people stopped checking in. Interviews and support tickets helped us understand why. We used those signals to redesign the flow and shipped an initial version in six weeks.
         </p>
         <p className="reading-copy mt-4">
-          I still like to start by getting clear on the decision: what are we choosing, what are we giving up, and what would change our minds? I use SQL to see how widespread a problem is and customer research to understand what people are trying to do. Before we ship, I want the team to agree on what we’ll look for afterward.
+          I still like to start by getting clear on the decision: what are we choosing, what are we giving up, and what would change our minds? I <Link href="/blog/when-sql-becomes-a-product-skill" className="reading-link">use SQL to see how widespread a problem is</Link> and customer research to understand what people are trying to do. Before we ship, I want the team to agree on what we’ll look for afterward.
         </p>
       </section>
 
       <section className="editorial-section" aria-labelledby="about-building">
-        <h2 id="about-building">What I build on my own</h2>
+        <h2 id="about-building" className="scroll-mt-6">What I build on my own</h2>
         <p className="reading-copy mt-4">
           I built <Link href="/applydesk" className="reading-link">Apply Desk</Link> to find jobs, prepare applications, and keep track of what I’ve sent. AI helps with drafts, but nothing goes out without my review. I also built an <Link href="/adobe-ai" className="reading-link">independent Firefly prototype</Link> to explore how creators might budget credits for drafts and a final video.
         </p>
+        <ul className="mt-5 grid gap-x-8 sm:grid-cols-2">
+          {independentBuilds.map((project) => (
+            <li key={project.slug} className="min-w-0 border-t border-border">
+              <ProjectCard project={project} />
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="editorial-section" aria-labelledby="about-outside-work">

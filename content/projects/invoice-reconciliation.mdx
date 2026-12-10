@@ -26,3 +26,5 @@ The pipeline reads invoices, memos, and prior usage from CSVs. The verifier look
 ## The output is a proposal a reviewer can check
 
 The export carries the invoice ID, matched memos, and proposed amounts. It’s a verification workflow for a finance reviewer before posting. I’d test repeat claims and concurrent processing before connecting it to a shared ledger, where two deductions could otherwise depend on the same balance.
+
+The [Finance Research Agent](/projects/finance-research-agent#demo) makes inputs inspectable for valuation instead. Its assumption and validation reports show a reviewer how the model reached a result.

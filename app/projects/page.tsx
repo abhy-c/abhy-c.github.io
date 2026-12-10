@@ -10,20 +10,35 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
+  const projects = getAllProjects();
+  const independentBuilds = projects.filter((project) => project.showcase || project.slug === "applydesk");
+  const caseStudies = projects.filter((project) => !project.showcase && project.slug !== "applydesk");
+
   return (
     <div className="editorial-page">
       <h1>Projects</h1>
-      <p className="reading-copy mt-4">Products I’ve built and case studies that show how I’d approach a decision.</p>
-      <ul className="editorial-list mt-6">
-        <li>
-          <article className="editorial-entry">
-            <h2><Link href="/adobe-ai" className="reading-link">Adobe Firefly: video attempt planner</Link></h2>
-            <p className="text-sm text-muted">Interactive case study</p>
-            <p className="reading-copy">A prototype and research plan for helping creators budget video drafts and a final attempt before spending credits.</p>
-          </article>
-        </li>
-        {getAllProjects().map((project) => <li key={project.slug}><ProjectCard project={project} headingLevel="h2" /></li>)}
-      </ul>
+      <p className="reading-copy mt-4">Products I’ve built and case studies that show how I approach product decisions.</p>
+
+      <section className="editorial-section" aria-labelledby="independent-builds">
+        <h2 id="independent-builds">Independent builds</h2>
+        <ul className="editorial-list mt-2">
+          <li>
+            <article className="editorial-entry">
+              <h3><Link href="/adobe-ai" className="reading-link">Adobe Firefly: video attempt planner</Link></h3>
+              <p className="text-sm text-muted">Interactive case study</p>
+              <p className="reading-copy">A prototype and research plan for helping creators budget video drafts and a final attempt before spending credits.</p>
+            </article>
+          </li>
+          {independentBuilds.map((project) => <li key={project.slug}><ProjectCard project={project} /></li>)}
+        </ul>
+      </section>
+
+      <section className="editorial-section" aria-labelledby="case-studies-and-concepts">
+        <h2 id="case-studies-and-concepts">Enterprise work and product concepts</h2>
+        <ul className="editorial-list mt-2">
+          {caseStudies.map((project) => <li key={project.slug}><ProjectCard project={project} /></li>)}
+        </ul>
+      </section>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -21,9 +22,9 @@ export default function ConsultingPage() {
       <section className="editorial-section" aria-labelledby="questions-heading">
         <h2 id="questions-heading">Questions we can work through</h2>
         <ul className="reading-copy mt-4 list-disc space-y-2 ps-6">
-          <li>Which customer problem should we tackle first?</li>
-          <li>Which parts of this workflow could AI handle, and where do we still need someone to review the work?</li>
-          <li>What would we measure in a pilot before we commit to a wider launch?</li>
+          <li>Which customer problem should we tackle first? <Link href="/projects/feedback-agents" className="reading-link">FeedbackAgents</Link> shows how I’d turn a broad complaint into something a team can investigate.</li>
+          <li>Where can a workflow run on rules, and where does someone need to review it? See the decision and audit trail in <Link href="/projects/invoice-reconciliation#demo" className="reading-link">Invoice Reconciliation</Link>.</li>
+          <li>What would we measure in a pilot before committing to a wider launch? My <Link href="/adobe-ai#comparison-heading" className="reading-link">Firefly study</Link> lays out what I’d test before building more controls.</li>
         </ul>
       </section>
 

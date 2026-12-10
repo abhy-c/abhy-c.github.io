@@ -32,7 +32,7 @@ export default function ResumePage() {
         <h2 id="resume-highlights" className="text-2xl font-semibold tracking-tight sm:text-3xl">Selected work</h2>
         <div className="mt-5 space-y-6 text-base leading-7 text-muted sm:text-lg sm:leading-8">
           <div>
-            <h3 className="font-semibold text-foreground">IBM · Enterprise learning</h3>
+            <h3 className="font-semibold text-foreground"><Link href="/projects/ibm-enterprise-learning" className="reading-link">IBM · Enterprise learning</Link></h3>
             <p className="mt-1">I owned the roadmap and delivery for an AI-enabled learning portfolio serving more than 40,000 users. I built the SQL-backed business case that secured CFO approval for Coursera and <EdxBioLink /> launches, supporting $2.5 million in multiyear contract value.</p>
           </div>
           <div>
@@ -40,6 +40,12 @@ export default function ResumePage() {
             <p className="mt-1">I used funnel data, user interviews, and support tickets to understand why people stopped during check-in. The team redesigned the flow and shipped an MVP in six weeks.</p>
           </div>
         </div>
+      </section>
+      <section aria-labelledby="resume-independent-work" className="mt-10 border-t border-border pt-7">
+        <h2 id="resume-independent-work" className="text-2xl font-semibold tracking-tight sm:text-3xl">Independent work</h2>
+        <p className="reading-copy mt-3">
+          My <Link href="/projects#independent-builds" className="reading-link">independent builds</Link> include interactive case studies in document AI, customer feedback, financial modeling, and engineering workflows.
+        </p>
       </section>
     </div>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { FireflyAttemptPlanner } from "@/components/firefly-attempt-planner";
 import { FireflyDraftDecision } from "@/components/firefly-draft-decision";
 import { pilotRevenueExample, RevenueContributionChart } from "@/components/firefly-planner-visuals";
@@ -146,6 +147,7 @@ export default function AdobeAiPage() {
 
         <p>Per-account impact is how we compare the groups. Cumulative impact is how we decide whether the investment is worth it. If the same lift held across 25,000 eligible accounts over a comparable 30-day window, that would be $3,000 in additional revenue and $1,000 in additional contribution before build and maintenance costs. We wouldn’t extrapolate until we knew the eligible audience size and how uncertain the lift was.</p>
         <p>To decide whether the planner helped, we’d look for more creators getting clips at their intended resolution alongside the revenue result.</p>
+        <p>I wrote more about <Link href="/blog/designing-ai-features-that-earn-trust" className={linkClass}>designing AI tools so users can make an informed choice</Link> before they commit to an action.</p>
       </section>
     </article>
   );

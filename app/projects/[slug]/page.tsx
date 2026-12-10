@@ -47,6 +47,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <article className="mx-auto max-w-5xl">
+      <Link
+        href={project.showcase || slug === "applydesk" ? "/projects#independent-builds" : "/projects"}
+        className="reading-link mb-4 inline-block text-sm"
+      >
+        Back to projects
+      </Link>
       <div className="shell-card rounded-[2.5rem] px-6 py-10 sm:px-8 sm:py-12 lg:px-12">
         <div className="flex flex-wrap items-center gap-3 text-sm text-muted">
           <span>{project.category}</span>
