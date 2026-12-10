@@ -58,9 +58,9 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 7% 20%, rgba(30, 155, 151, 0.16), transparent 28rem),
-    radial-gradient(circle at 94% 48%, rgba(220, 171, 79, 0.13), transparent 25rem),
-    radial-gradient(circle at 12% 91%, rgba(30, 155, 151, 0.11), transparent 23rem);
+    radial-gradient(circle at 4% 18%, rgba(28, 183, 177, 0.36), transparent 28rem),
+    radial-gradient(circle at 96% 44%, rgba(240, 184, 70, 0.31), transparent 27rem),
+    radial-gradient(circle at 12% 91%, rgba(30, 168, 162, 0.25), transparent 24rem);
 }
 
 body > div {
