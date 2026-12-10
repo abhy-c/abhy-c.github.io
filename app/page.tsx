@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ProjectIcon } from "@/components/project-icon";
 import { EdxBioLink } from "@/components/edx-bio-link";
 import { ArticleCard } from "@/components/article-card";
 import { ProjectCard } from "@/components/project-card";
@@ -60,9 +61,12 @@ export default function Home() {
         <ul className="editorial-list">
           {ibmLearning && <li><ProjectCard project={ibmLearning} /></li>}
           <li>
-            <article className="editorial-entry">
+            <article className="editorial-entry project-entry">
+              <ProjectIcon slug="adobe-ai" />
+              <div className="min-w-0 space-y-1.5">
               <h3><Link href="/adobe-ai" className="reading-link">Adobe Firefly: video attempt planner</Link></h3>
               <p className="reading-copy">An independent prototype for budgeting video drafts and a final attempt before spending credits.</p>
+              </div>
             </article>
           </li>
           {applyDesk && <li><ProjectCard project={applyDesk} /></li>}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ProjectIcon } from "@/components/project-icon";
 import { ProjectCard } from "@/components/project-card";
 import { getAllProjects } from "@/lib/content";
 
@@ -23,10 +24,13 @@ export default function ProjectsPage() {
         <h2 id="independent-builds">Independent builds</h2>
         <ul className="editorial-list mt-2">
           <li>
-            <article className="editorial-entry">
+            <article className="editorial-entry project-entry">
+              <ProjectIcon slug="adobe-ai" />
+              <div className="min-w-0 space-y-1.5">
               <h3><Link href="/adobe-ai" className="reading-link">Adobe Firefly: video attempt planner</Link></h3>
               <p className="text-sm text-muted">Interactive case study</p>
               <p className="reading-copy">A prototype and research plan for helping creators budget video drafts and a final attempt before spending credits.</p>
+              </div>
             </article>
           </li>
           {independentBuilds.map((project) => <li key={project.slug}><ProjectCard project={project} /></li>)}
