@@ -1,3 +1,4 @@
+import { ProjectIcon } from "@/components/project-icon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FireflyAttemptPlanner } from "@/components/firefly-attempt-planner";
@@ -53,6 +54,7 @@ export default function AdobeAiPage() {
     <article className="mx-auto max-w-3xl space-y-9 py-8 font-sans sm:space-y-12 sm:py-14">
       <header className="space-y-4">
         <p className="text-base font-semibold text-accent-strong">Independent case study · Prototype and research plan</p>
+        <ProjectIcon slug="adobe-ai" />
         <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl">{title}</h1>
         <p className="text-lg leading-8 text-muted">Creators can run out of credits while working toward a usable video. This independent study explores whether better planning would help, or whether pricing and output quality are the real problems.</p>
         <p className="text-sm leading-6 text-muted"><strong className="text-foreground">My work:</strong> prototype and research plan. This is not an Adobe experiment or a report of Adobe results.</p>
