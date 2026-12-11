@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
-  --background: #000000;
-  --foreground: #f5f5f5;
-  --surface: #111416;
-  --surface-strong: #191e21;
-  --muted: #c0c8ce;
-  --border: #414d55;
+  color-scheme: light;
+  --background: #faf8f4;
+  --foreground: #152326;
+  --surface: #ffffff;
+  --surface-strong: #f2f7f6;
+  --muted: #3b4b50;
+  --border: #b9cdcb;
   --accent: #137579;
-  --accent-strong: #8ee1d8;
-  --accent-soft: #14302f;
-  --accent-secondary: #e9c781;
-  --accent-secondary-soft: #32291a;
-  --success: #8ad4a9;
+  --accent-strong: #075c5c;
+  --accent-soft: #d9efec;
+  --accent-secondary: #785617;
+  --accent-secondary-soft: #f7e9c5;
+  --success: #27684b;
   --font-sans-local: "Avenir Next", "Avenir", "Helvetica Neue", sans-serif;
   --font-serif-local: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
 }
@@ -58,9 +58,9 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 4% 18%, rgba(28, 183, 177, 0.36), transparent 28rem),
-    radial-gradient(circle at 96% 44%, rgba(240, 184, 70, 0.31), transparent 27rem),
-    radial-gradient(circle at 12% 91%, rgba(30, 168, 162, 0.25), transparent 24rem);
+    radial-gradient(circle at 4% 18%, rgba(28, 183, 177, 0.22), transparent 28rem),
+    radial-gradient(circle at 96% 44%, rgba(240, 184, 70, 0.24), transparent 27rem),
+    radial-gradient(circle at 12% 91%, rgba(30, 168, 162, 0.16), transparent 24rem);
 }
 
 body > div {
@@ -486,4 +486,21 @@ li:nth-child(even) .project-icon {
 
 li:nth-child(even) .project-icon__pixel {
   background: var(--accent-secondary);
+}
+
+.reading-link,
+.article a,
+.site-nav-link {
+  background: var(--accent-soft);
+  border-radius: 0.2rem;
+  padding-inline: 0.12em;
+  box-decoration-break: clone;
+}
+
+.project-icon {
+  background: var(--accent-soft);
+}
+
+li:nth-child(even) .project-icon {
+  background: var(--accent-secondary-soft);
 }
