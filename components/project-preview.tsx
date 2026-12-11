@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ProjectResultsPreview } from "@/components/project-results-preview";
 import type { ProjectDemoSlug } from "@/lib/project-demo";
 
 const previews: Record<ProjectDemoSlug, { summary: string; steps: { label: string; detail: string }[] }> = {
@@ -69,10 +70,14 @@ export function ProjectPreview({ slug }: { slug: ProjectDemoSlug }) {
       <p className="text-sm font-semibold text-accent-strong">Product preview</p>
       <h2 id="product-preview-heading" className="mt-2 text-2xl font-semibold tracking-tight">What it does</h2>
       <p className="mt-3 max-w-3xl text-base leading-7 text-muted">{preview.summary}</p>
+      {slug === "finance-research-agent" || slug === "invoice-reconciliation" ? (
+        <ProjectResultsPreview kind={slug} />
+      ) : (
       <figure className="mt-5 overflow-hidden rounded-xl border border-border bg-surface-strong">
         <Image src={screenshot.src} alt={screenshot.alt} width={screenshot.width} height={screenshot.height} sizes="(max-width: 768px) 90vw, 900px" className="h-auto w-full" />
         <figcaption className="bg-surface px-4 py-2 text-sm text-muted">{screenshot.caption}</figcaption>
       </figure>
+      )}
       <ol aria-label="Product workflow" className="mt-5 grid gap-2 sm:grid-cols-3">
         {preview.steps.map((step) => (
           <li key={step.label} className="rounded-xl border border-border bg-surface-strong px-4 py-3">
