@@ -24,6 +24,10 @@ outcome: A containerized turn API with validated responses, Redis-backed session
 
 I designed a turn API that reads the session from Redis, passes the latest reply and known details to the model, and merges validated updates into the record. The service checks coverage after every turn. Its schema includes the task, issue, severity, time cost, workaround, and follow-up preferences. The example uses four fields to show how a broad complaint can become a specific follow-up.
 
+## Product decision and trade-off
+
+I made coverage explicit so a reply can build on details the customer already gave. More required detail can make feedback easier to investigate, but it can also make the conversation longer. I would test completion, actionable detail, and unnecessary repeat questions together. The conversation on this page is scripted; it does not call the live API.
+
 ## The tradeoff is how much to ask
 
 Every required field gives the team more context and adds effort for the customer. I’d compare completed, actionable feedback against where people stop replying. I’d also review cases where a person answers more than one question at once, since the next turn should build on everything they already said.

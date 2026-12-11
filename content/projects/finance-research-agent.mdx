@@ -23,6 +23,10 @@ When a valuation changes, I want to trace the change to a specific assumption or
 
 The resolver maps a company name to market and filing identifiers. The pipeline puts financial facts into a common structure, checks accounting identities, and projects twelve quarters. The valuation stage discounts free cash flow and calculates a terminal value. The run exports the assumptions and checks alongside the model so a reviewer can inspect them without reading the implementation.
 
+## Product decision and trade-off
+
+I kept model stages and exported assumptions visible so a reviewer can challenge a result. The end-to-end example uses a stub dataset, so it demonstrates the workflow rather than a validated company valuation. The next check is comparing each mapped line item and forecast assumption against known filings before treating an output as investment analysis.
+
 ## What the prototype establishes
 
 The end-to-end run uses sample financial statements, and the SEC ingestion client is implemented separately. The browser example isolates two assumptions, annual cash flow growth and discount rate, so their effects are easy to see. I’d validate the full pipeline against filings across different reporting periods and test how it handles missing or inconsistent line items.

@@ -31,13 +31,14 @@ export default function ResumePage() {
       <section aria-labelledby="resume-highlights" className="mt-12 border-t border-border pt-7 sm:mt-16">
         <h2 id="resume-highlights" className="text-2xl font-semibold tracking-tight sm:text-3xl">Selected work</h2>
         <div className="mt-5 space-y-6 text-base leading-7 text-muted sm:text-lg sm:leading-8">
+          <div><h3 className="font-semibold text-foreground"><Link href="/projects/pipeline-ai-growth" className="reading-link">Pipeline AI · Activation and pricing</Link></h3><p className="mt-1">I improved the prospect-list to sequence handoff. Seven-day first-sequence launches rose from 24% to 36% in a workspace-level multivariate test.</p></div>
           <div>
             <h3 className="font-semibold text-foreground"><Link href="/projects/ibm-enterprise-learning" className="reading-link">IBM · Enterprise learning</Link></h3>
             <p className="mt-1">I owned the roadmap and delivery for an AI-enabled learning portfolio serving more than 40,000 users. I built the SQL-backed business case that secured CFO approval for Coursera and <EdxBioLink /> launches, supporting $2.5 million in multiyear contract value.</p>
           </div>
           <div>
-            <h3 className="font-semibold text-foreground">Blackbird Labs · Check-in experience</h3>
-            <p className="mt-1">I used funnel data, user interviews, and support tickets to understand why people stopped during check-in. The team redesigned the flow and shipped an MVP in six weeks.</p>
+            <h3 className="font-semibold text-foreground"><Link href="/projects/blackbird-check-in" className="reading-link">Blackbird Labs · Check-in experience</Link></h3>
+            <p className="mt-1">I used funnel data, user interviews, and support tickets to understand why people stopped during check-in. The team redesigned the flow and shipped an MVP in six weeks, reducing drop-off by 20% and related support tickets by 45%.</p>
           </div>
         </div>
       </section>

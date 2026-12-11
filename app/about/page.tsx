@@ -56,8 +56,9 @@ export default function AboutPage() {
       <section className="editorial-section" aria-labelledby="about-working-style">
         <h2 id="about-working-style">How I work</h2>
         <p className="reading-copy mt-4">
-          At Blackbird Labs, funnel data showed where people stopped checking in. Interviews and support tickets helped us understand why. We used those signals to redesign the flow and shipped an initial version in six weeks.
+          At Blackbird Labs, funnel data showed where people stopped checking in. Interviews and support tickets helped us understand why. We used those signals to redesign the flow and shipped an initial version in six weeks. Drop-off fell 20% and related support tickets fell 45%.
         </p>
+        <p className="reading-copy mt-3"><Link href="/projects/blackbird-check-in" className="reading-link">Read the Blackbird case study</Link></p>
         <p className="reading-copy mt-4">
           I still like to start by getting clear on the decision: what are we choosing, what are we giving up, and what would change our minds? I <Link href="/blog/when-sql-becomes-a-product-skill" className="reading-link">use SQL to see how widespread a problem is</Link> and customer research to understand what people are trying to do. Before we ship, I want the team to agree on what we’ll look for afterward.
         </p>

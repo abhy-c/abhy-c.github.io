@@ -24,6 +24,12 @@ Suppose a travel policy has separate sections for approval, airfare changes, and
 
 I built a Streamlit flow for one uploaded document. The app extracts text, splits it into overlapping chunks, and uses Hugging Face embeddings and a FAISS index to retrieve passages similar to the question. A local Llama model receives those passages as context. The session retains earlier questions and answers so the reader can return to them.
 
+## Product decision and evaluation
+
+I limited the prototype to one uploaded PDF and separated retrieval from answer generation. That makes it easier to inspect the supporting text, while leaving scanned documents and questions spanning multiple distant sections for later work.
+
+For an evaluation, I would prepare questions with known supporting passages, measure whether retrieval finds the right evidence, and then check whether answers preserve the source's meaning and exceptions. I would also record unsupported answers, latency, and local resource use. These are proposed checks, not measured results; a reader should verify an important answer against the document.
+
 ## What I’d verify next
 
 I’d measure retrieval separately from answer quality. Did the system find the clause? Did the answer carry over its exceptions? The example highlights a supporting passage to make those checks easy to see. The prototype starts with text-based PDFs, so scanned pages and answers that need several distant clauses are useful next tests.

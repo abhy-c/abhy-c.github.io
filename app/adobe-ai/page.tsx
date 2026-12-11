@@ -54,6 +54,9 @@ export default function AdobeAiPage() {
       <header className="space-y-4">
         <p className="text-base font-semibold text-accent-strong">Independent case study · Prototype and research plan</p>
         <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl">{title}</h1>
+        <p className="text-lg leading-8 text-muted">Creators can run out of credits while working toward a usable video. This independent study explores whether better planning would help, or whether pricing and output quality are the real problems.</p>
+        <p className="text-sm leading-6 text-muted"><strong className="text-foreground">My work:</strong> prototype and research plan. This is not an Adobe experiment or a report of Adobe results.</p>
+        <nav aria-label="Case study sections" className="flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold"><a className="reading-link" href="#demo-heading">Try the example</a><a className="reading-link" href="#discovery-heading">Research plan</a><a className="reading-link" href="#revenue-heading">Business case</a></nav>
         <p className="text-lg leading-8 text-muted">
           You have 1,500 credits left to generate video in Adobe Firefly. You need two five-second shots at 1080p. The opener looks good in the draft, but the product close-up still needs work: the label isn’t facing the camera.
         </p>

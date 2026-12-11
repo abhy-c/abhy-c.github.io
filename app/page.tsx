@@ -23,6 +23,8 @@ export default function Home() {
   const projects = getAllProjects();
   const ibmLearning = projects.find((project) => project.slug === "ibm-enterprise-learning");
   const applyDesk = projects.find((project) => project.slug === "applydesk");
+  const pipeline = projects.find((project) => project.slug === "pipeline-ai-growth");
+  const blackbird = projects.find((project) => project.slug === "blackbird-check-in");
   const independentBuilds = projects.filter((project) => project.showcase);
 
   return (
@@ -59,7 +61,9 @@ export default function Home() {
       <section className="editorial-section" aria-labelledby="work-heading">
         <h2 id="work-heading">Selected work</h2>
         <ul className="editorial-list">
+          {pipeline && <li><ProjectCard project={pipeline} /></li>}
           {ibmLearning && <li><ProjectCard project={ibmLearning} /></li>}
+          {blackbird && <li><ProjectCard project={blackbird} /></li>}
           <li>
             <article className="editorial-entry project-entry">
               <ProjectIcon slug="adobe-ai" />

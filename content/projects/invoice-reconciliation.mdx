@@ -23,8 +23,12 @@ If a customer pays $760 against a $1,000 invoice, the $240 difference is easy to
 
 The pipeline reads invoices, memos, and prior usage from CSVs. The verifier looks for positive balances on active memos for the customer, checks that they predate the invoice, and applies the part restriction when a memo has one. If the total covers the deduction, the tool allocates from the oldest eligible memo first. If the total falls short, it reports the gap and sends the case to manual review without proposing a partial allocation.
 
+## Product decision and trade-off
+
+I used deterministic eligibility and oldest-first rules and sent uncovered claims to review. This makes the proposal traceable, but a shortfall still needs a person to resolve it. The example demonstrates sample cases; I would test repeated claims and concurrent use against a shared balance before connecting the tool to a ledger.
+
 ## The output is a proposal a reviewer can check
 
 The export carries the invoice ID, matched memos, and proposed amounts. It’s a verification workflow for a finance reviewer before posting. I’d test repeat claims and concurrent processing before connecting it to a shared ledger, where two deductions could otherwise depend on the same balance.
 
-The [DCF and Chill](/projects/finance-research-agent#demo) makes inputs inspectable for valuation instead. Its assumption and validation reports show a reviewer how the model reached a result.
+[DCF and Chill](/projects/finance-research-agent#demo) makes inputs inspectable for valuation instead. Its assumption and validation reports show a reviewer how the model reached a result.

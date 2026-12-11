@@ -24,6 +24,10 @@ If an extractor reads $420 as $480, the output can still look tidy enough to pas
 
 The tool runs selected local parsers, optical character recognition, or cloud extractors on the same file. It normalizes their output and records the extraction method and page. Where the extractor supplies them, it also keeps the bounding box and confidence. The reviewer can use those details to locate a disputed cell and compare it with the document.
 
+## Product decision and trade-off
+
+I normalized outputs from different methods while retaining source information where available. That supports comparison, but a consistency flag alone cannot tell a reviewer which value is correct. A labeled set of scanned and text PDFs would let me test field accuracy and useful flags; those measurements have not been performed for this case study.
+
 ## A check tells the reviewer where to look
 
 Readability, table structure, and numeric consistency give the reviewer different signals. A total that fails a consistency check warrants inspection, since the line items or the printed total could be wrong. I’d use a labeled mix of text PDFs and scans to measure verified field accuracy and how many flags actually help a reviewer.

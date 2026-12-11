@@ -23,6 +23,10 @@ outcome: A guided CLI and local console for planning, handing off, and reviewing
 
 The CLI and browser console carry the approved requirements into a dependency graph, bounded issues, and review artifacts. A handoff spells out the allowed scope and how to check the result. The operator can inspect the artifacts and approve work at key points. If QA finds an empty-state bug, the next person gets a follow-up issue with a reproduction and an acceptance check.
 
+## Product decision and trade-off
+
+I kept requirements, handoffs, and review evidence in files an operator can inspect. That makes the history easier to review, but it also asks people to maintain artifacts as the work changes. I would test whether a new implementer can act on the handoff without reopening the original scope; the example is a walkthrough, not a measured team study.
+
 ## What I’d measure in use
 
 For a real handoff, I’d look at whether a new implementer can start without reopening scope decisions, and whether a reviewer can trace a finding to the original acceptance criteria. The walkthrough uses a small CSV export to make each of those artifacts easy to inspect.

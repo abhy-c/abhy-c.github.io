@@ -13,12 +13,22 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   const projects = getAllProjects();
   const independentBuilds = projects.filter((project) => project.showcase || project.slug === "applydesk");
-  const caseStudies = projects.filter((project) => !project.showcase && project.slug !== "applydesk");
+  const professionalSlugs = ["pipeline-ai-growth", "ibm-enterprise-learning", "blackbird-check-in"];
+  const professional = professionalSlugs.flatMap((slug) => projects.filter((project) => project.slug === slug));
+  const concepts = projects.filter((project) => !project.showcase && project.slug !== "applydesk" && !professionalSlugs.includes(project.slug));
 
   return (
     <div className="editorial-page">
       <h1>Projects</h1>
       <p className="reading-copy mt-4">Products I’ve built and case studies that show how I approach product decisions.</p>
+
+      <section className="editorial-section" aria-labelledby="professional-work">
+        <h2 id="professional-work">Professional product work</h2>
+        <p className="reading-copy mt-3">Shipped work across activation, enterprise learning, and customer experience.</p>
+        <ul className="editorial-list mt-2">
+          {professional.map((project) => <li key={project.slug}><ProjectCard project={project} /></li>)}
+        </ul>
+      </section>
 
       <section className="editorial-section" aria-labelledby="independent-builds">
         <h2 id="independent-builds">Independent builds</h2>
@@ -38,9 +48,9 @@ export default function ProjectsPage() {
       </section>
 
       <section className="editorial-section" aria-labelledby="case-studies-and-concepts">
-        <h2 id="case-studies-and-concepts">Enterprise work and product concepts</h2>
+        <h2 id="case-studies-and-concepts">Product concepts</h2>
         <ul className="editorial-list mt-2">
-          {caseStudies.map((project) => <li key={project.slug}><ProjectCard project={project} /></li>)}
+          {concepts.map((project) => <li key={project.slug}><ProjectCard project={project} /></li>)}
         </ul>
       </section>
     </div>

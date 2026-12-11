@@ -31,8 +31,8 @@ export const siteConfig = {
     { href: "/consulting", label: "Consulting" },
   ],
   footerLinks: {
-    email: "",
-    linkedin: "",
+    email: "mailto:abhyudai.s.chauhan@gmail.com",
+    linkedin: "https://www.linkedin.com/in/abhyudai-chauhan/",
     github: "https://github.com/abhy-c",
   },
   consulting: {
