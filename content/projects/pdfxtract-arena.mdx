@@ -35,8 +35,17 @@ The test used four synthetic invoices, each rendered twice at the same physical 
 | Clean scans | 16 of 16 | 4 of 4 |
 | Low-resolution copies | 1 of 16 | 0 of 4 |
 
-For these low-resolution scans, I’d send the total and its source page to a reviewer before posting a payment. Rendering each degraded scan at 300 dpi still left every total wrong. Four invoices in one layout establish a failure worth handling. Choosing an automatic acceptance threshold would take more layouts and real scans.
+## When I’d send an invoice to human review
 
-[Download the eight test PDFs, reference labels, raw output, and scoring script](/evaluations/invoice-ocr.zip).
+I tested a rule on the adapter’s exported fields. Send the source page and extracted values to a reviewer if the invoice ID is missing or malformed, any amount is missing or malformed, or subtotal plus tax differs from the total. The ID and amount formats are specific to this set of invoices.
+
+The rule flagged **all four low-resolution copies** and **none of the four clean scans**. The format checks alone caught the same four. I then changed fields in two copies of a clean output to see what the arithmetic check added:
+
+- Changing only the total from **2,366.06** to **2,266.06** passed the format checks and triggered review because the amounts no longer added up.
+- Changing the subtotal and total by **100** let both checks pass. The invoice balanced and was still wrong.
+
+I’d use these checks to route obvious errors for review. Before allowing automatic posting, I’d test a wider sample of real scans and track both incorrect invoices that pass and correct invoices sent to reviewers. This test covered eight OCR outputs from one layout and two deliberately modified outputs.
+
+[Download the test PDFs, reference labels, OCR output, and review-rule results](/evaluations/invoice-ocr-review.zip).
 
 [PDF Interrogation Room](/projects/askdoc#demo) shows the next step in a different document workflow. The reader asks a question and can inspect matching passages.
