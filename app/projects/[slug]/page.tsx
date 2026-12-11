@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { TextWithEdxBioLink } from "@/components/edx-bio-link";
 import { ProjectDemo } from "@/components/project-demo";
+import { ProjectPreview } from "@/components/project-preview";
 import { ProjectIcon } from "@/components/project-icon";
 import { notFound } from "next/navigation";
 import { getAllProjects, getProject, formatDate } from "@/lib/content";
@@ -74,6 +75,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         )}
         {demo && <a href="#demo" className="button-primary mt-5">Explore the example</a>}
       </div>
+
+      {demo && <ProjectPreview slug={demo} />}
 
       {demo && <ProjectDemo slug={demo} />}
 
