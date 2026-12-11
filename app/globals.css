@@ -504,3 +504,31 @@ li:nth-child(even) .project-icon__pixel {
 li:nth-child(even) .project-icon {
   background: var(--accent-secondary-soft);
 }
+
+.site-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 2.75rem;
+  color: var(--foreground);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-identity__mark {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border: 1px solid var(--accent-strong);
+  border-radius: 0.7rem;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.site-identity:hover .site-identity__name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
