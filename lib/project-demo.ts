@@ -13,12 +13,32 @@ export function getProjectDemo(slug: string) {
   return projectDemoSlugs.find((demo) => demo === slug);
 }
 
-export function forecastCashFlow(base: number, growth: number, discount: number) {
-  return Array.from({ length: 3 }, (_, index) => {
-    const year = index + 1;
-    const cashFlow = base * (1 + growth) ** year;
-    return { year, cashFlow, presentValue: cashFlow / (1 + discount) ** year };
-  });
+// Full-precision fcf column from Example Company's exported dcf.csv, T+1 through T+12.
+export const sampleCashFlows = [
+  -312.73333333333335,
+  124.1453333333333,
+  126.62824000000003,
+  129.16080480000002,
+  131.74402089600008,
+  134.37890131391998,
+  137.06647934019836,
+  139.80780892700238,
+  142.60396510554241,
+  145.45604440765325,
+  148.36516529580638,
+  151.33246860172252,
+];
+
+export function valueSampleForecast(discountPercent = 7.15, terminalGrowthPercent = 3) {
+  const rate = discountPercent / 100;
+  const growth = terminalGrowthPercent / 100;
+  if (rate <= growth) throw new RangeError("Discount rate must exceed terminal growth");
+  // The prototype applies its supplied rate once per projected period.
+  const forecastValue = sampleCashFlows.reduce((sum, flow, i) => sum + flow / (1 + rate) ** (i + 1), 0);
+  const periods = sampleCashFlows.length;
+  const terminalValue = sampleCashFlows[periods - 1] * (1 + growth) / (rate - growth);
+  const discountedTerminal = terminalValue / (1 + rate) ** periods;
+  return { forecastValue, discountedTerminal, equity: forecastValue + discountedTerminal };
 }
 
 type DemoInvoice = {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { forecastCashFlow, reconcileSampleInvoice, type ProjectDemoSlug } from "@/lib/project-demo";
+import { sampleCashFlows, valueSampleForecast, reconcileSampleInvoice, type ProjectDemoSlug } from "@/lib/project-demo";
 
 const money = new Intl.NumberFormat("en-US", {
   style: "currency", currency: "USD", maximumFractionDigits: 0,
@@ -137,39 +137,32 @@ function FeedbackDemo() {
   );
 }
 
-const financeScenarios = { Downside: 0.01, Base: 0.06, Upside: 0.12 } as const;
+const modelUnits = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 function FinanceDemo() {
-  const [scenario, select] = useState<keyof typeof financeScenarios>("Base");
-  const [discount, setDiscount] = useState(10);
-  const growth = financeScenarios[scenario];
-  const forecast = forecastCashFlow(10_000_000, growth, discount / 100);
-  const total = forecast.reduce((sum, year) => sum + year.presentValue, 0);
+  const [discount, setDiscount] = useState(7.15);
+  const [growth, setGrowth] = useState(3);
+  const { forecastValue, discountedTerminal, equity } = valueSampleForecast(discount, growth);
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <Options label="Forecast scenario" options={["Downside", "Base", "Upside"]} selected={scenario} select={select} />
-        <label className="grid w-52 max-w-full gap-1 text-sm font-semibold">
-          Discount rate · {discount}%
-          <input type="range" min={6} max={18} value={discount} onChange={(event) => setDiscount(event.currentTarget.valueAsNumber)} className="w-full accent-accent-strong" />
+      <div className="flex flex-wrap items-end gap-5">
+        <label className="grid gap-1 text-sm font-semibold">Discount rate · {discount.toFixed(2)}%
+          <input type="range" min={5} max={15} step={0.05} value={discount} onChange={e => setDiscount(e.currentTarget.valueAsNumber)} />
         </label>
+        <label className="grid gap-1 text-sm font-semibold">Terminal growth · {growth.toFixed(2)}%
+          <input type="range" min={0} max={4} step={0.05} value={growth} onChange={e => setGrowth(e.currentTarget.valueAsNumber)} />
+        </label>
+        <button type="button" className="button-secondary" onClick={() => { setDiscount(7.15); setGrowth(3); }}>Reset to recorded run</button>
       </div>
-      <Panel label="Present value of three years of cash flow">
-        <p aria-live="polite" className="text-2xl font-semibold tabular-nums">{dollars(total)}</p>
-        <p className="mt-1 text-muted">Starts at $10M in annual cash flow with {(growth * 100).toFixed(0)}% annual growth. Terminal value is excluded.</p>
-        <ul className="mt-4 space-y-3">
-          {forecast.map(({ year, cashFlow, presentValue }) => (
-            <li key={year}>
-              <div className="flex flex-wrap justify-between gap-x-3 text-xs sm:text-sm">
-                <span>Year {year}</span>
-                <span className="tabular-nums">{dollars(presentValue)} <span className="text-muted">of {dollars(cashFlow)} projected</span></span>
-              </div>
-              <div className="relative mt-1 h-2 overflow-hidden rounded-full bg-border" aria-hidden="true">
-                <div className="absolute inset-y-0 left-0 rounded-full bg-accent-strong" style={{ width: `${presentValue / 14_000_000 * 100}%` }} />
-              </div>
-            </li>
-          ))}
-        </ul>
+      <Panel label="Illustrative equity value">
+        <p aria-live="polite" className="text-2xl font-semibold tabular-nums">{modelUnits.format(equity)} model units</p>
+        <dl className="mt-3 grid gap-2 text-sm">
+          <div><dt>Present value of 12 quarters of cash flow</dt><dd>{modelUnits.format(forecastValue)}</dd></div>
+          <div><dt>Present value of cash flow after quarter 12</dt><dd>{modelUnits.format(discountedTerminal)}</dd></div>
+        </dl>
+        <details className="mt-3 text-sm"><summary>Inspect the 12 recorded cash flows</summary>
+          <ol className="mt-2 grid grid-cols-2 gap-1">{sampleCashFlows.map((flow, i) => <li key={i}>Q{i + 1} · {modelUnits.format(flow)}</li>)}</ol>
+        </details>
       </Panel>
     </div>
   );
@@ -286,7 +279,7 @@ function InvoiceDemo() {
 const demos = {
   askdoc: { title: "Search a sample policy", detail: "Type your own question. This browser example matches keywords to sample passages.", View: AskDocDemo },
   "feedback-agents": { title: "Turn vague feedback into a usable record", detail: "Advance a scripted conversation and watch four example fields fill in.", View: FeedbackDemo },
-  "finance-research-agent": { title: "Stress-test a cash-flow forecast", detail: "Change growth and the discount rate for a fictional company.", View: FinanceDemo },
+  "finance-research-agent": { title: "Stress-test a cash-flow forecast", detail: "Revalue the same 12 quarterly cash flows shown in the recording. Change the discount rate or the growth assumed after quarter 12.", View: FinanceDemo },
   "pdfxtract-arena": { title: "Compare two extractions of the same invoice", detail: "Switch between prepared extraction results and check them against the source table.", View: ExtractionDemo },
   autopocock: { title: "Follow an export feature through delivery", detail: "Inspect the artifact and decision at each stage of an example workflow.", View: DeliveryDemo },
   "invoice-reconciliation": { title: "Reconcile a short-paid invoice", detail: "Compare two sample claims against the same credit memos.", View: InvoiceDemo },

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { forecastCashFlow, getProjectDemo, reconcileSampleInvoice } from "../lib/project-demo.ts";
+import { valueSampleForecast, getProjectDemo, reconcileSampleInvoice } from "../lib/project-demo.ts";
 
 const invoice = { customer: "C-1", part: "P-1", issued: "2026-11-20", billed: 1000, paid: 760 };
 const memos = [
@@ -17,12 +17,12 @@ test("only projects with a configured example get a demo", () => {
   assert.equal(getProjectDemo("applydesk"), undefined);
 });
 
-test("higher growth raises and higher discounting lowers the present value", () => {
-  const total = (growth, discount) => forecastCashFlow(100, growth, discount)
-    .reduce((sum, year) => sum + year.presentValue, 0);
-  assert.equal(total(0.1, 0.1), 300);
-  assert.ok(total(0.15, 0.1) > 300);
-  assert.ok(total(0.1, 0.15) < 300);
+test("recorded DCF matches the Python export and responds to both assumptions", () => {
+  const base = valueSampleForecast();
+  assert.ok(Math.abs(base.equity - 2289.123414511679) < 1e-8);
+  assert.ok(Math.abs(base.discountedTerminal - 1639.891595093025) < 1e-8);
+  assert.ok(valueSampleForecast(8, 3).equity < base.equity);
+  assert.ok(valueSampleForecast(7.15, 4).equity > base.equity);
 });
 
 test("a covered claim uses the oldest eligible memo first", () => {

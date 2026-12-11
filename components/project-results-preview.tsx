@@ -8,7 +8,7 @@ const invoices = [
 export function ProjectResultsPreview({ kind }: { kind: "finance-research-agent" | "invoice-reconciliation" }) {
   const finance = kind === "finance-research-agent";
   return (
-    <figure className="mt-5 overflow-hidden rounded-xl border border-border bg-surface-strong">
+    <figure className="mt-5 -mx-6 sm:mx-0 overflow-hidden rounded-xl border border-border bg-surface-strong">
       <div className="p-4 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border pb-4">
           <div>
@@ -46,13 +46,13 @@ export function ProjectResultsPreview({ kind }: { kind: "finance-research-agent"
           </div>
         )}
       </div>
-      <div className="border-t border-border bg-surface p-4 sm:p-6">
-        <h4 className="font-semibold">Watch a sample run</h4>
-        <p className="my-2 text-sm text-muted">15 seconds · Silent terminal replay · Sample data</p>
-        <video controls playsInline preload="none" width={960} height={600} poster={`/runs/${kind}.jpg`} aria-label={finance ? "Run a company forecast and read the export" : "Check three invoices against available credit"} className="h-auto w-full rounded-lg">
-          <source src={`/runs/${kind}.mp4`} type="video/mp4" />
+      <div className="border-t border-border bg-surface py-4 sm:p-6">
+        <h4 className="px-4 sm:px-0 font-semibold">Watch a sample run</h4>
+        <p className="my-2 px-4 sm:px-0 text-sm text-muted">15 seconds · Silent replay of run results · Sample data</p>
+        <video controls playsInline preload="none" width={720} height={540} poster={`/runs/${kind}-closeup.jpg`} aria-label={finance ? "Run a company forecast and read the export" : "Check three invoices against available credit"} className="mx-auto h-auto w-full max-w-[720px] sm:rounded-lg">
+          <source src={`/runs/${kind}-closeup.mp4`} type="video/mp4" />
         </video>
-        <details className="mt-3 text-sm"><summary className="cursor-pointer font-semibold">Read the run in text</summary>
+        <details className="mt-3 px-4 sm:px-0 text-sm"><summary className="cursor-pointer font-semibold">Read the run in text</summary>
           <p className="mt-2 leading-6">{finance ? "A Python client submits Example Company to the local research engine. Using its sample dataset, the engine maps statements, projects 12 quarters, and returns an equity value of 2,289.12 model units. The recording opens the exported DCF and shows free cash flow turning positive in the second quarter." : "Three sample invoices claim $300, $500, and $400 in credit. The verifier reads the invoice, credit memo, and prior usage files. Its review queue shows uncovered balances of $300, $500, and $200. Only the third invoice has any eligible credit."}</p>
         </details>
       </div>
