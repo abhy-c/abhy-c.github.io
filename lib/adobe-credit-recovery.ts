@@ -52,6 +52,18 @@ export function planTwoShots(openerDrafts: number, productDrafts: number) {
   };
 }
 
+export type TwoShotRecoveryChoice = "retry-opener" | "finish-close-up" | "pause";
+
+export function previewTwoShotRecovery(choice: TwoShotRecoveryChoice = "pause") {
+  const { draftCost, finalCost, finalCredits } = planTwoShots(0, 0);
+  const spent = draftCost + finalCost;
+  const balance = twoShotStudy.balance - spent;
+  const attemptMade = choice !== "pause";
+  const remaining = balance - (attemptMade ? finalCost : 0);
+  const stillNeeded = finalCredits - (attemptMade ? finalCost : 0);
+  return { draftCost, finalCost, spent, balance, remaining, stillNeeded, shortfall: Math.max(0, stillNeeded - remaining) };
+}
+
 export function previewDraftStudyChoice(choice: DraftStudyChoice) {
   const { draftCost, finalCost } = planVideoAttempts(0, 0, draftStudy.finalResolution);
   const balanceAfterFirstDraft = draftStudy.startingBalance - draftCost;

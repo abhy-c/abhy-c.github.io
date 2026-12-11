@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { planTwoShots, planVideoAttempts, previewDraftStudyChoice, startingAttemptPlan } from "../lib/adobe-credit-recovery.ts";
+import { planTwoShots, planVideoAttempts, previewDraftStudyChoice, previewTwoShotRecovery, startingAttemptPlan } from "../lib/adobe-credit-recovery.ts";
 
 test("the default budget is 250 credits short for two drafts and one 1080p attempt", () => {
   const { balance, drafts, finalResolution } = startingAttemptPlan;
@@ -79,4 +79,18 @@ test("three drafts put the two-shot plan 250 short; no drafts leave funds for a 
   const noDrafts = planTwoShots(0, 0);
   assert.equal(noDrafts.remaining, noDrafts.finalCost);
   assert.throws(() => planTwoShots(-1, 2), RangeError);
+});
+
+test("a charged draft and an unusable opener leave 750 credits and both shots open", () => {
+  assert.deepEqual(previewTwoShotRecovery(), {
+    draftCost: 250, finalCost: 500, spent: 750, balance: 750,
+    remaining: 750, stillNeeded: 1000, shortfall: 250,
+  });
+});
+
+test("either next render leaves 250 for the other shot even if the new clip is usable", () => {
+  for (const choice of ["retry-opener", "finish-close-up"]) {
+    const { remaining, stillNeeded, shortfall } = previewTwoShotRecovery(choice);
+    assert.deepEqual({ remaining, stillNeeded, shortfall }, { remaining: 250, stillNeeded: 500, shortfall: 250 });
+  }
 });

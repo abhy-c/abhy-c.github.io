@@ -64,7 +64,7 @@ export default function Home() {
             <article className="editorial-entry project-entry">
               <ProjectIcon slug="adobe-ai" />
               <div className="min-w-0 space-y-1.5">
-              <h3><Link href="/adobe-ai" className="reading-link">Adobe Firefly: video attempt planner</Link></h3>
+              <h3><Link href="/adobe-ai" className="reading-link">Helping Firefly creators plan around credit limits</Link></h3>
               <p className="reading-copy">An independent prototype for budgeting video drafts and a final attempt before spending credits.</p>
               </div>
             </article>

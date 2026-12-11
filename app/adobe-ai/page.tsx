@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ProjectIcon } from "@/components/project-icon";
 import Link from "next/link";
 import { FireflyAttemptPlanner } from "@/components/firefly-attempt-planner";
 import { FireflyDraftDecision } from "@/components/firefly-draft-decision";
@@ -12,7 +11,7 @@ const creditDetails = "https://helpx.adobe.com/firefly/web/work-with-audio-and-v
 const shortfallReport = "https://community.adobe.com/questions-404/you-do-not-have-enough-credits-for-this-generative-action-should-indicate-how-many-are-missing-1479235";
 const attemptsReport = "https://community.adobe.com/feature-requests-405/idea-reassessing-generative-credit-costs-for-firefly-video-to-drive-adoption-1623057";
 const unwantedOutputReport = "https://community.adobe.com/questions-404/i-spent-hundreds-of-credits-trying-to-edit-the-videos-due-to-artifacts-like-wrong-faces-and-extra-words-can-you-help-me-get-some-credits-back-i-m-a-student-and-can-t-afford-to-buy-more-thank-you-1626674";
-const title = "Adobe Firefly: video attempt planner";
+const title = "Helping Firefly creators plan around credit limits";
 const description = "Two shots need 1080p. You have 1,500 credits. Compare a one-line budget message with an interactive planner.";
 const shareImage = {
   url: absoluteUrl("/og/firefly-two-shot-planner.png"),
@@ -54,17 +53,25 @@ export default function AdobeAiPage() {
     <article className="mx-auto max-w-3xl space-y-9 py-8 font-sans sm:space-y-12 sm:py-14">
       <header className="space-y-4">
         <p className="text-base font-semibold text-accent-strong">Independent case study · Prototype and research plan</p>
-        <ProjectIcon slug="adobe-ai" />
         <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl">{title}</h1>
         <p className="text-lg leading-8 text-muted">
-          You have 750 credits left and want to try two drafts before making a five-second clip at 1080p. In Adobe’s Firefly Video model, each 720p draft costs 250 credits and one 1080p attempt costs 500. Two drafts are affordable on their own, but making both would leave you 250 credits short of the final attempt.
+          You have 1,500 credits left to generate video in Adobe Firefly. You need two five-second shots at 1080p. The opener looks good in the draft, but the product close-up still needs work: the label isn’t facing the camera.
         </p>
         <p className="text-base leading-7 text-muted sm:text-lg sm:leading-8">
-          The planner lets you see that tradeoff before you start generating. We’d test whether creators need help budgeting for attempts, or whether they understand the costs and are up against pricing or output quality instead.
+          One attempt at 1080p for each shot costs 1,000 credits. That leaves 500: enough for two lower-resolution drafts, one more 1080p attempt if you need it, or one draft with 250 credits left over.
         </p>
       </header>
 
-      <FireflyAttemptPlanner />
+      <section aria-labelledby="product-decision-heading" className={sectionClass}>
+        <h2 id="product-decision-heading" className={headingClass}>What should we fix?</h2>
+        <p>When creators run out of credits before they have a usable clip, what we’d want to know is why. Did they spend more than they meant to, know the cost but have too few credits, or keep paying to fix the same issue with the output? Each answer points to a different change: show what fits before they spend, revisit pricing or credit allowances, or improve generation and editing.</p>
+        <p>If budgeting turns out to be the problem, we’d test whether a line that updates as credits are spent is enough. The planner has more to offer when a render comes back unusable and the original budget no longer works. We’d only build it if more creators finish both shots with clips they actually use, without slowing down routine decisions.</p>
+      </section>
+
+      <section aria-labelledby="demo-heading" className={sectionClass}>
+        <h2 id="demo-heading" className={headingClass}>Try the one-line message and the planner</h2>
+        <FireflyTwoShotStudy />
+      </section>
 
       <section aria-labelledby="evidence-heading" className={sectionClass}>
         <h2 id="evidence-heading" className={headingClass}>Why test this?</h2>
@@ -89,7 +96,7 @@ export default function AdobeAiPage() {
           <p>We’d compare new and repeat video creators, and accounts that started with room for a final attempt but little room to iterate. We’d measure how often those shots ran out of credits before a clip was used and what happened next. Failed jobs stay separate from completed clips a creator didn’t want. When there’s no download, we’d look for later activity or ask the creator what happened to the shot.</p>
         </div>
         <dl className="space-y-3 text-base leading-7">
-          <div><dt className="font-semibold text-foreground">Planning problem</dt><dd>Creators intended to save credits for a final attempt, could have done so, and were surprised when their drafts used up that budget. Test the planner.</dd></div>
+          <div><dt className="font-semibold text-foreground">Planning problem</dt><dd>Creators intended to save credits for a final attempt, could have done so, and were surprised when their drafts used up that budget. Test whether showing what fits changes their choices.</dd></div>
           <div><dt className="font-semibold text-foreground">Pricing problem</dt><dd>Creators correctly understood the spend but still couldn’t afford enough tries. Investigate the cost or credit allowance before adding more UI.</dd></div>
           <div><dt className="font-semibold text-foreground">Output-quality problem</dt><dd>Creators could afford to generate but kept trying to fix the same issue. Look at prompt adherence or editing controls. A budget display won’t fix the clip.</dd></div>
         </dl>
@@ -97,9 +104,7 @@ export default function AdobeAiPage() {
 
       <section aria-labelledby="comparison-heading" className={sectionClass}>
         <h2 id="comparison-heading" className={headingClass}>What we’d test against the current screen</h2>
-        <p><strong className="text-foreground">Hypothesis:</strong> After an imperfect draft, creators will make a better-informed next move if they can see which attempts fit their budget. We’d find out whether they need a planner or whether one line does the job.</p>
-        <FireflyDraftDecision />
-        <FireflyTwoShotStudy />
+        <p><strong className="text-foreground">Hypothesis:</strong> The one-line message may be enough when the budget still covers the plan. After an unusable render, showing what’s already spent, which shots are still open, and what each next move costs may help more creators finish both shots.</p>
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="border-t border-border pt-3 text-base leading-7">
             <h3 className={subheadingClass}>Current flow</h3>
@@ -107,16 +112,25 @@ export default function AdobeAiPage() {
           </div>
           <div className="border-t border-border pt-3 text-base leading-7">
             <h3 className={subheadingClass}>One-line message</h3>
-            <p className="mt-1">Show what fits across the required shots in one line. The creator decides where to use any draft budget.</p>
+            <p className="mt-1">Show what fits across the required shots in one line. Update it at the same point as the planner, so it shows the new balance and shortfall after the opener comes back unusable.</p>
           </div>
           <div className="border-t border-border pt-3 text-base leading-7">
             <h3 className={subheadingClass}>Full planner</h3>
-            <p className="mt-1">Let people compare several plans, allocate drafts by shot, and see what’s left or missing. Keep the starting balance, model, pricing, and purchase options the same in each version.</p>
+            <p className="mt-1">Show what each shot has cost so far, what still needs an attempt, and what each next move would leave. Keep the starting balance, model, pricing, and available actions the same in each version.</p>
           </div>
         </div>
-        <p><strong className="text-foreground">Study:</strong> Randomly assign each participant to one version and vary the order of the one-shot and two-shot tasks. Ask for an unprompted choice and their expected balance before showing the outcome. In the two-shot task, we’d score whether they budget for both 1080p attempts and can explain where they’d spend or save their draft credits. Several allocations can be reasonable, including saving some credits. Track time to decide and requests for help.</p>
-        <p><strong className="text-foreground">Decision:</strong> Agree before the study on how much better the full planner would need to be on the two-shot task to justify more controls. If people already make informed choices in the current flow, leave it alone. If the one-line message improves those choices and the planner adds little, pilot the message. A full-planner pilot would need to show that creators preserve room for all intended shots more often than they do with the message, without slowing down straightforward decisions.</p>
+        <p><strong className="text-foreground">Prototype study:</strong> We’d randomly assign each participant to the current flow, the updated line, or the planner. All three groups would receive the same scenario and see only their assigned version, not this comparison page. After the opener returns unusable, we’d ask what they would do next, whether they could afford both shots, and how many credits would remain. We’d record their answers before showing any outcome or providing feedback, then compare accuracy, time to decide, and requests for help across groups. The line and planner intentionally show the shortfall; the question is whether people can use the information to make their next decision.</p>
+        <p><strong className="text-foreground">Pilot outcome:</strong> We’d compare the share of assigned accounts that finish both planned shots at 1080p and actually use both clips within seven days, counting the first eligible project per account. First, we’d need to establish how to identify each planned shot and validate whether clips added to a project or used in an export are reliable signs of use. We’d check a sample with creators, including work finished outside Firefly, and report unobservable outcomes separately. Generating or downloading a clip alone wouldn’t count. We’d also track unplanned credit purchases and time to decide.</p>
+        <p><strong className="text-foreground">Decision:</strong> Before the pilot, we’d agree on how much improvement in two-shot completion would justify the extra work. If the current screen is enough, leave it alone. If the updated line helps and the planner doesn’t improve completion enough to justify the cost, ship the line.</p>
       </section>
+
+      <details className="rounded-xl border border-border bg-surface p-5 text-base leading-7 text-muted sm:p-7">
+        <summary className="cursor-pointer font-semibold text-foreground">Explore the earlier one-shot examples</summary>
+        <div className="mt-5 space-y-7">
+          <FireflyDraftDecision />
+          <FireflyAttemptPlanner />
+        </div>
+      </details>
 
       <section aria-labelledby="revenue-heading" className={sectionClass}>
         <h2 id="revenue-heading" className={headingClass}>How this could move revenue</h2>
@@ -148,7 +162,7 @@ export default function AdobeAiPage() {
         </figure>
 
         <p>Per-account impact is how we compare the groups. Cumulative impact is how we decide whether the investment is worth it. If the same lift held across 25,000 eligible accounts over a comparable 30-day window, that would be $3,000 in additional revenue and $1,000 in additional contribution before build and maintenance costs. We wouldn’t extrapolate until we knew the eligible audience size and how uncertain the lift was.</p>
-        <p>To decide whether the planner helped, we’d look for more creators getting clips at their intended resolution alongside the revenue result.</p>
+        <p>We’d read the revenue result alongside two-shot completion. An increase in credit sales is hard to call a win if creators are still paying for more attempts without getting clips they can use.</p>
         <p>I wrote more about <Link href="/blog/designing-ai-features-that-earn-trust" className={linkClass}>designing AI tools so users can make an informed choice</Link> before they commit to an action.</p>
       </section>
     </article>
