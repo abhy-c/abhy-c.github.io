@@ -52,19 +52,27 @@ const previews: Record<ProjectDemoSlug, { summary: string; steps: { label: strin
   },
 };
 
+const screenshots: Record<ProjectDemoSlug, { src: string; alt: string; caption: string; width: number; height: number }> = {
+  askdoc: { src: "/images/projects/pdf-interrogation-room.png", alt: "PDF app interface with a document upload and a question field", caption: "The original PDF upload and question interface.", width: 1913, height: 509 },
+  "feedback-agents": { src: "/images/projects/feedback-agents.jpg", alt: "Feedback assistant API documentation showing health, turn, and session endpoints", caption: "The feedback assistant’s API documentation, showing its conversation and session endpoints.", width: 1905, height: 1108 },
+  "finance-research-agent": { src: "/images/projects/finance-research-agent.jpg", alt: "Research API response listing generated valuation artifacts and processing steps", caption: "A completed research API run using a stub dataset, shown in the browser’s JSON viewer.", width: 1100, height: 850 },
+  "pdfxtract-arena": { src: "/images/projects/pdfxtract-arena.jpg", alt: "PDF extraction interface showing document upload, processing options, and extraction methods", caption: "The PDF extraction interface, with upload, processing options, and available methods.", width: 1920, height: 1117 },
+  autopocock: { src: "/images/projects/scope-creep-bouncer.jpg", alt: "Workflow console showing setup readiness, project structure, and onboarding checks", caption: "The workflow console’s setup view in a local workspace.", width: 1905, height: 1108 },
+  "invoice-reconciliation": { src: "/images/projects/invoice-reconciliation.jpg", alt: "Sample reconciliation results showing invoices, claimed credits, and shortfalls", caption: "Sample output from the reconciliation tool, shown in the browser’s JSON viewer.", width: 1100, height: 850 },
+};
+
 export function ProjectPreview({ slug }: { slug: ProjectDemoSlug }) {
   const preview = previews[slug];
+  const screenshot = screenshots[slug];
   return (
     <section aria-labelledby="product-preview-heading" className="shell-card mt-8 rounded-[2rem] p-6 sm:p-8">
       <p className="text-sm font-semibold text-accent-strong">Product preview</p>
       <h2 id="product-preview-heading" className="mt-2 text-2xl font-semibold tracking-tight">What it does</h2>
       <p className="mt-3 max-w-3xl text-base leading-7 text-muted">{preview.summary}</p>
-      {slug === "askdoc" && (
-        <figure className="mt-5 overflow-hidden rounded-xl border border-border bg-[#0e1117]">
-          <Image src="/images/projects/pdf-interrogation-room.png" alt="The PDF app interface with a document upload and a question field" width={1913} height={509} sizes="(max-width: 768px) 90vw, 900px" className="h-auto w-full" />
-          <figcaption className="bg-surface px-4 py-2 text-sm text-muted">The original PDF upload and question interface.</figcaption>
-        </figure>
-      )}
+      <figure className="mt-5 overflow-hidden rounded-xl border border-border bg-surface-strong">
+        <Image src={screenshot.src} alt={screenshot.alt} width={screenshot.width} height={screenshot.height} sizes="(max-width: 768px) 90vw, 900px" className="h-auto w-full" />
+        <figcaption className="bg-surface px-4 py-2 text-sm text-muted">{screenshot.caption}</figcaption>
+      </figure>
       <ol aria-label="Product workflow" className="mt-5 grid gap-2 sm:grid-cols-3">
         {preview.steps.map((step) => (
           <li key={step.label} className="rounded-xl border border-border bg-surface-strong px-4 py-3">
