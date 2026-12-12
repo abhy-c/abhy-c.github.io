@@ -10,6 +10,35 @@ const buttonClass = "min-h-11 rounded-md border px-3 py-2 text-left text-sm font
 const styleFor = (active: boolean) => `${buttonClass} ${active ? "border-accent-strong bg-accent-soft text-accent-strong" : "border-border bg-surface text-foreground hover:border-accent"}`;
 const selectClass = "min-h-11 rounded-md border border-border bg-surface px-3";
 
+function NextAttempt({ opener, closeup, balance }: { opener: VideoResolution; closeup: VideoResolution; balance: number }) {
+  const [shot, setShot] = useState<"Opener" | "Close-up">("Close-up");
+  const planned = shot === "Opener" ? opener : closeup;
+  const [actual, setActual] = useState<VideoResolution | null>(null);
+  const [done, setDone] = useState(false);
+  const cost = actual === "720p" ? draftCost : finalCost;
+  return (
+    <section className="mt-5 space-y-3 border-t border-border pt-4" aria-labelledby="next-attempt-heading">
+      <h4 id="next-attempt-heading" className="font-semibold text-foreground">Try your next attempt</h4>
+      <p className="text-sm">Choose a shot from your plan. You can change its resolution before simulating the generation. No credits are spent.</p>
+      <label className="flex flex-wrap items-center gap-2">Next shot
+        <select className={selectClass} value={shot} disabled={actual !== null} onChange={e => setShot(e.target.value as typeof shot)}>
+          <option>Close-up</option><option>Opener</option>
+        </select>
+      </label>
+      {actual === null ? <button type="button" className={styleFor(true)} onClick={() => setActual(planned)}>Use this plan: {shot.toLowerCase()} at {planned}</button> : <>
+        <label className="flex flex-wrap items-center gap-2">Simulated generation resolution
+          <select disabled={done} className={selectClass} value={actual} onChange={e => setActual(e.target.value as VideoResolution)}>
+            <option>720p</option><option>1080p</option>
+          </select>
+        </label>
+        {!done && <button type="button" className={styleFor(true)} onClick={() => setDone(true)}>Simulate generation · {fmt(cost)} credits</button>}
+        <p role="status">{done ? `${shot}: planned at ${planned}, simulated at ${actual}. This attempt would leave ${fmt(balance - cost)} credits.` : `Planned: ${shot.toLowerCase()} at ${planned}.`}</p>
+        <button type="button" className={styleFor(false)} onClick={() => { setActual(null); setDone(false); }}>Start again</button>
+      </>}
+    </section>
+  );
+}
+
 export function FireflyTwoShotStudy() {
   const [plannerOpen, setPlannerOpen] = useState(false);
   const [openerDrafts, setOpenerDrafts] = useState(0);
@@ -89,6 +118,9 @@ export function FireflyTwoShotStudy() {
           </>
         )}
       </div>
+      <NextAttempt key={JSON.stringify([afterRender, openerDrafts, productDrafts, openerResolution, productResolution])}
+        opener={afterRender ? openerResolution : openerDrafts ? "720p" : "1080p"}
+        closeup={afterRender ? productResolution : productDrafts ? "720p" : "1080p"} balance={balance} />
       <p className="mt-3 text-sm">This is an independent study preview. It doesn’t generate clips, spend credits, or claim to reproduce Adobe’s current screen.</p>
     </section>
   );
