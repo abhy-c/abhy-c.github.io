@@ -1,6 +1,6 @@
 import { ProjectIcon } from "@/components/project-icon";
 import type { Metadata } from "next";
-import { pilotRevenueExample, RevenueContributionChart } from "@/components/firefly-planner-visuals";
+import { pilotRevenueExample } from "@/components/firefly-planner-visuals";
 import { FireflyTwoShotStudy } from "@/components/firefly-two-shot-study";
 import { absoluteUrl, siteConfig } from "@/lib/site-config";
 
@@ -80,8 +80,9 @@ export default function AdobeAiPage() {
       </section>
 
       <section aria-labelledby="revenue-heading" className={sectionClass}>
-        <h2 id="revenue-heading" className={headingClass}>Unit economics</h2>
-        <p>Better planning could reduce top-ups. I’d compare 30-day net add-on revenue per assigned account, including nonbuyers, then subtract incremental generation cost. Check again at 60 days for purchases that simply moved forward.</p>
+        <h2 id="revenue-heading" className={headingClass}>What would justify a rollout?</h2>
+        <p>I’d start with whether more editors finish both shots within their original budget. An editor buying extra credits to rescue an unfinished project counts as revenue, but it misses the outcome we built the planner for.</p>
+        <p>To estimate the cost or return per account, compare the planner group with the summary-only group over 30 days. Count net add-on revenue across all assigned accounts, including nonbuyers, and subtract the difference in generation costs. Check again at 60 days in case the planner just moved purchases forward.</p>
         <figure className="rounded-xl border border-border bg-surface p-4 text-sm leading-6 sm:p-6 sm:text-base">
           <figcaption id="revenue-example" className={subheadingClass}>Worked example: {pilotRevenueExample.accounts.toLocaleString("en-US")} accounts per group</figcaption>
           <p className="mt-2">Illustrative 30-day lift over the summary alone. These are not Adobe results or a pilot sample-size recommendation.</p>
@@ -103,10 +104,10 @@ export default function AdobeAiPage() {
               ))}
             </tbody>
           </table>
-          <RevenueContributionChart revenue={pilotRevenueExample.revenue} generationCost={pilotRevenueExample.generationCost} />
         </figure>
 
-        <p>At four cents of incremental contribution per account, even 25,000 eligible accounts would yield only $1,000 over 30 days before build and maintenance costs. I wouldn’t fund the planner on that example alone.</p>
+        <p>At the illustrative $0.04 per account, every $1,000 in rollout costs would take 25,000 account-months to recover from add-ons alone, assuming the lift holds.</p>
+        <p>I’d pilot with editors who regularly juggle several projects. If more of them deliver both shots on budget, I’d use the observed contribution and the size of that cohort to price a rollout. If add-ons don’t cover the cost, I’d follow the cohort through renewal to see whether more editors stay subscribed before expanding.</p>
       </section>
     </article>
   );
