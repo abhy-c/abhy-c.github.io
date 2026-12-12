@@ -13,7 +13,7 @@ const shortfallReport = "https://community.adobe.com/questions-404/you-do-not-ha
 const attemptsReport = "https://community.adobe.com/feature-requests-405/idea-reassessing-generative-credit-costs-for-firefly-video-to-drive-adoption-1623057";
 const unwantedOutputReport = "https://community.adobe.com/questions-404/i-spent-hundreds-of-credits-trying-to-edit-the-videos-due-to-artifacts-like-wrong-faces-and-extra-words-can-you-help-me-get-some-credits-back-i-m-a-student-and-can-t-afford-to-buy-more-thank-you-1626674";
 const title = "Helping Firefly creators plan around credit limits";
-const description = "Two shots need 1080p. You have 1,500 credits. Compare a one-line budget message with an interactive planner.";
+const description = "Two shots need 1080p. You have 1,500 credits. See a quick budget check and explore an optional planner.";
 const shareImage = {
   url: absoluteUrl("/og/firefly-two-shot-planner.png"),
   width: 1200,
@@ -70,11 +70,12 @@ export default function AdobeAiPage() {
       <section aria-labelledby="product-decision-heading" className={sectionClass}>
         <h2 id="product-decision-heading" className={headingClass}>What should we fix?</h2>
         <p>When creators run out of credits before they have a usable clip, what we’d want to know is why. Did they spend more than they meant to, know the cost but have too few credits, or keep paying to fix the same issue with the output? Each answer points to a different change: show what fits before they spend, revisit pricing or credit allowances, or improve generation and editing.</p>
-        <p>If budgeting turns out to be the problem, we’d test whether a line that updates as credits are spent is enough. The planner has more to offer when a render comes back unusable and the original budget no longer works. We’d only build it if more creators finish both shots with clips they actually use, without slowing down routine decisions.</p>
+        <p>If budgeting turns out to be the problem, a short summary could show what fits across the creator’s planned shots. An optional planner could help them compare choices when the plan changes, without asking everyone to use it. We’d test whether that extra help improves outcomes beyond the summary alone.</p>
       </section>
 
       <section aria-labelledby="demo-heading" className={sectionClass}>
-        <h2 id="demo-heading" className={headingClass}>Try the one-line message and the planner</h2>
+        <h2 id="demo-heading" className={headingClass}>Try the budget check</h2>
+        <p>Start with the summary. Open the planning options if you want to compare choices, either before spending or after the opener comes back unusable.</p>
         <FireflyTwoShotStudy />
       </section>
 
@@ -84,7 +85,7 @@ export default function AdobeAiPage() {
           Adobe already shows <a className={linkClass} href={creditDetails}>credit details next to Generate</a>. In Adobe’s community, <a className={linkClass} href={shortfallReport}>one creator asked to see the shortfall</a>. Others described <a className={linkClass} href={attemptsReport}>how quickly multiple attempts ate into their budget</a> or <a className={linkClass} href={unwantedOutputReport}>spending more credits to fix unwanted changes</a>. What would help us decide what to build is knowing how often creators spend more than they planned, what they do next, and whether seeing the cost of the whole plan earlier would change their choice.
         </p>
         <p>
-          The demo uses <a className={linkClass} href={creditRates}>Adobe’s published rates for Firefly Video at 24 fps</a>. It covers one model, one clip duration, and accounts that use credits for video. It doesn’t price partner models or estimate how many tries it takes to get a usable result.
+          The demo uses <a className={linkClass} href={creditRates}>Adobe’s published rates for Firefly Video at 24 fps</a>. It assumes a credit-metered account, one model, and a five-second clip. Rates, plan benefits, and promotions vary. The project total depends on the attempts the creator plans, not a prediction of how many will produce usable clips.
         </p>
       </section>
 
@@ -108,25 +109,26 @@ export default function AdobeAiPage() {
       </section>
 
       <section aria-labelledby="comparison-heading" className={sectionClass}>
-        <h2 id="comparison-heading" className={headingClass}>What we’d test against the current screen</h2>
-        <p><strong className="text-foreground">Hypothesis:</strong> The one-line message may be enough when the budget still covers the plan. After an unusable render, showing what’s already spent, which shots are still open, and what each next move costs may help more creators finish both shots.</p>
+        <h2 id="comparison-heading" className={headingClass}>How we’d test the experience</h2>
+        <p><strong className="text-foreground">Hypothesis:</strong> A summary of the creator’s planned attempts will help people understand what their balance covers. Making the planner optional may help more creators finish their intended shots when the plan changes, without adding work for people who only need the summary.</p>
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="border-t border-border pt-3 text-base leading-7">
             <h3 className={subheadingClass}>Current flow</h3>
             <p className="mt-1">Use the existing per-generation cost and account balance as they appear today. Verify the signed-in flow on an eligible plan before the study; we’re not assuming what the low-credit warning shows.</p>
           </div>
           <div className="border-t border-border pt-3 text-base leading-7">
-            <h3 className={subheadingClass}>One-line message</h3>
-            <p className="mt-1">Show what fits across the required shots in one line. Update it at the same point as the planner, so it shows the new balance and shortfall after the opener comes back unusable.</p>
+            <h3 className={subheadingClass}>Summary</h3>
+            <p className="mt-1">Show what fits across the creator’s planned shots. Update the balance and shortfall when the scenario changes.</p>
           </div>
           <div className="border-t border-border pt-3 text-base leading-7">
-            <h3 className={subheadingClass}>Full planner</h3>
-            <p className="mt-1">Show what each shot has cost so far, what still needs an attempt, and what each next move would leave. Keep the starting balance, model, pricing, and available actions the same in each version.</p>
+            <h3 className={subheadingClass}>Summary + optional planner</h3>
+            <p className="mt-1">Show the same summary, with an optional way to explore what each next move would leave. Keep the balance, model, pricing, and purchase options the same across groups.</p>
           </div>
         </div>
-        <p><strong className="text-foreground">Prototype study:</strong> We’d randomly assign each participant to the current flow, the updated line, or the planner. All three groups would receive the same scenario and see only their assigned version, not this comparison page. After the opener returns unusable, we’d ask what they would do next, whether they could afford both shots, and how many credits would remain. We’d record their answers before showing any outcome or providing feedback, then compare accuracy, time to decide, and requests for help across groups. The line and planner intentionally show the shortfall; the question is whether people can use the information to make their next decision.</p>
-        <p><strong className="text-foreground">Pilot outcome:</strong> We’d compare the share of assigned accounts that finish both planned shots at 1080p and actually use both clips within seven days, counting the first eligible project per account. First, we’d need to establish how to identify each planned shot and validate whether clips added to a project or used in an export are reliable signs of use. We’d check a sample with creators, including work finished outside Firefly, and report unobservable outcomes separately. Generating or downloading a clip alone wouldn’t count. We’d also track unplanned credit purchases and time to decide.</p>
-        <p><strong className="text-foreground">Decision:</strong> Before the pilot, we’d agree on how much improvement in two-shot completion would justify the extra work. If the current screen is enough, leave it alone. If the updated line helps and the planner doesn’t improve completion enough to justify the cost, ship the line.</p>
+        <p><strong className="text-foreground">Who we’d study:</strong> Recruit creators on credit-metered plans who recently made video and have planned more than one attempt. Before assigning pilot groups, identify eligible accounts using observable plan and usage criteria, and verify that the existing flow and reset rules apply to them. We’d include people with enough credits for their plan as well as those likely to face a shortfall.</p>
+        <p><strong className="text-foreground">Prototype study:</strong> Randomly assign participants to the current flow, the summary alone, or the summary with an optional planner. Each person sees only their assigned experience. In a straightforward task and a shortfall task, ask what they’d do next and what their balance covers. Record answers before feedback; compare understanding, decision time, and requests for help. Note who opens the planner and why, but evaluate everyone assigned to that group.</p>
+        <p><strong className="text-foreground">Pilot outcome:</strong> Compare the share of assigned accounts that finish both planned shots at 1080p and actually use both clips within seven days, counting the first eligible project per account. If a creator accepts a lower resolution, track that separately rather than calling it a 1080p success. First validate how intended shots and clip use can be identified. Check a sample with creators, including work finished outside Firefly, and report unobservable outcomes separately. Track unplanned credit purchases and time to decide as guardrails.</p>
+        <p><strong className="text-foreground">Decision:</strong> Before the pilot, agree on the smallest improvement over the summary alone that justifies the planner’s cost, acceptable guardrails, and the sample size needed using the baseline completion rate. If the sample is too small to distinguish that improvement, extend the test or treat the result as inconclusive. If the summary helps and the planner adds too little, ship the summary alone. Consider both if the combined experience improves completion enough without unacceptable downsides. If neither helps, investigate pricing and output quality instead.</p>
       </section>
 
       <details className="rounded-xl border border-border bg-surface p-5 text-base leading-7 text-muted sm:p-7">
@@ -140,11 +142,11 @@ export default function AdobeAiPage() {
       <section aria-labelledby="revenue-heading" className={sectionClass}>
         <h2 id="revenue-heading" className={headingClass}>How this could move revenue</h2>
         <p>Some creators may buy credits when they can see what the extra attempts would cost. Others may stick with the credits they have because they can plan around the balance. We’d count both. The planner could be useful even if it reduces add-on sales.</p>
-        <p>For the decision to build a full planner, we’d randomize eligible accounts between the planner and the one-line message before they see either. We’d compare <strong className="text-foreground">net credit add-on revenue per assigned account</strong> over 30 days, including accounts that buy nothing. We’d leave prices and purchase options unchanged, subtract refunds, and check the difference again at 60 days to see whether the planner brought purchases forward rather than increasing revenue. We’d also monitor plan renewals and variable generation costs.</p>
+        <p>To see what the optional planner adds, we’d compare accounts assigned to the summary alone with accounts assigned to the summary plus the optional planner, whether or not they open it. We’d compare <strong className="text-foreground">net credit add-on revenue per assigned account</strong> over 30 days, including accounts that buy nothing. We’d leave prices and purchase options unchanged, subtract refunds, and check the difference again at 60 days to see whether the experience brought purchases forward rather than increasing revenue. We’d also monitor plan renewals and variable generation costs.</p>
 
         <figure className="rounded-xl border border-border bg-surface p-4 text-sm leading-6 sm:p-6 sm:text-base">
           <figcaption id="revenue-example" className={subheadingClass}>Worked example: {pilotRevenueExample.accounts.toLocaleString("en-US")} accounts per group</figcaption>
-          <p className="mt-2">Illustrative 30-day differences between the full planner and the one-line message. These are not Adobe results.</p>
+          <p className="mt-2">Illustrative 30-day differences between the summary plus optional planner and the summary alone. These are not Adobe results, and 1,000 accounts per group is an arithmetic example, not a recommended sample size.</p>
           <table aria-labelledby="revenue-example" className="mt-3 w-full table-fixed text-left tabular-nums">
             <thead className="border-b border-border text-foreground">
               <tr>

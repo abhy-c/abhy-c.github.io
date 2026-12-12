@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { planTwoShots, planVideoAttempts, previewDraftStudyChoice, previewTwoShotRecovery, startingAttemptPlan } from "../lib/adobe-credit-recovery.ts";
+import { planRecoveryResolutions, planTwoShots, planVideoAttempts, previewDraftStudyChoice, previewTwoShotRecovery, startingAttemptPlan } from "../lib/adobe-credit-recovery.ts";
 
 test("the default budget is 250 credits short for two drafts and one 1080p attempt", () => {
   const { balance, drafts, finalResolution } = startingAttemptPlan;
@@ -93,4 +93,15 @@ test("either next render leaves 250 for the other shot even if the new clip is u
     const { remaining, stillNeeded, shortfall } = previewTwoShotRecovery(choice);
     assert.deepEqual({ remaining, stillNeeded, shortfall }, { remaining: 250, stillNeeded: 500, shortfall: 250 });
   }
+});
+
+test("recovery compares two full-resolution attempts with a lower-resolution option", () => {
+  assert.deepEqual(planRecoveryResolutions("1080p", "1080p"), {
+    balance: 750, openerCost: 500, productCost: 500, total: 1000, shortfall: 250, remaining: 0,
+  });
+  assert.deepEqual(planRecoveryResolutions("1080p", "720p"), {
+    balance: 750, openerCost: 500, productCost: 250, total: 750, shortfall: 0, remaining: 0,
+  });
+  assert.equal(planRecoveryResolutions("720p", "720p").remaining, 250);
+  assert.throws(() => planRecoveryResolutions("4K", "720p"), RangeError);
 });

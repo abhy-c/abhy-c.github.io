@@ -64,6 +64,17 @@ export function previewTwoShotRecovery(choice: TwoShotRecoveryChoice = "pause") 
   return { draftCost, finalCost, spent, balance, remaining, stillNeeded, shortfall: Math.max(0, stillNeeded - remaining) };
 }
 
+export function planRecoveryResolutions(openerResolution: VideoResolution, productResolution: VideoResolution) {
+  if (!Object.hasOwn(creditsPerSecond, openerResolution) || !Object.hasOwn(creditsPerSecond, productResolution)) {
+    throw new RangeError("Invalid resolution");
+  }
+  const balance = previewTwoShotRecovery().balance;
+  const openerCost = creditsPerSecond[openerResolution] * clipSeconds;
+  const productCost = creditsPerSecond[productResolution] * clipSeconds;
+  const total = openerCost + productCost;
+  return { balance, openerCost, productCost, total, shortfall: Math.max(0, total - balance), remaining: Math.max(0, balance - total) };
+}
+
 export function previewDraftStudyChoice(choice: DraftStudyChoice) {
   const { draftCost, finalCost } = planVideoAttempts(0, 0, draftStudy.finalResolution);
   const balanceAfterFirstDraft = draftStudy.startingBalance - draftCost;
