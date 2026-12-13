@@ -67,7 +67,7 @@ export default function AboutPage() {
       <section className="editorial-section" aria-labelledby="about-building">
         <h2 id="about-building" className="scroll-mt-6">AI Doodles, Real Problems</h2>
         <p className="reading-copy mt-4">
-          I built <Link href="/applydesk" className="reading-link">Apply Desk</Link> to find jobs, prepare applications, and keep track of what I’ve sent. AI helps with drafts, but nothing goes out without my review. I also built an <Link href="/adobe-ai" className="reading-link">independent Firefly prototype</Link> to explore how creators might budget credits for drafts and a final video.
+          I built Apply Desk to find jobs, prepare applications, and keep track of what I’ve sent. AI helps with drafts, but nothing goes out without my review. <Link href="/applydesk" className="reading-link">Try the Apply Desk demo</Link>. I also built an <Link href="/adobe-ai" className="reading-link">independent Firefly prototype</Link> to explore how creators might budget credits for drafts and a final video.
         </p>
         <ul className="mt-5 grid gap-x-8 sm:grid-cols-2">
           {independentBuilds.map((project) => (

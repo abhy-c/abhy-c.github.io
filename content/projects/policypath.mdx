@@ -1,7 +1,7 @@
 ---
-title: PolicyPath
+title: "PolicyPath: Who can act for the business?"
 date: 2025-11-10
-summary: A regulated onboarding concept that maps operational policy decisions into a clearer customer-facing product flow.
+summary: A fintech onboarding case study about what to do when an applicant can prove who they are, but not that they can act for the business.
 category: Fintech systems
 status: Concept case study
 stack:
@@ -10,25 +10,33 @@ stack:
   - Product strategy
   - Risk framing
 role: Independent concept project
-problem: Regulated onboarding experiences often inherit internal policy complexity in a way that makes the user journey feel arbitrary and opaque.
-approach: Reframe onboarding as a sequence of explicit checkpoints, clearer explanations, and better exception handling rather than a monolithic form flow.
-outcome: A product shape that makes risk controls more legible while reducing confusion for both users and internal teams.
+problem: An applicant passes identity verification, but the document they supplied lists a different person as the business representative.
+approach: Preserve completed checks and route only the unresolved authority question to review.
+outcome: A proposed onboarding workflow with customer-facing states, reviewer controls, and a pilot plan.
 ---
 
-PolicyPath explores the gap between internal compliance requirements and the external user experience they often create.
+An employee applies for a payments account on behalf of a small business. Their ID matches the application, but the business document names someone else. The employee may have permission to act. The document just doesn’t establish it.
 
-## Core idea
+This design exercise assumes the provider requires proof of authority before activating the account.
 
-The project starts from a simple premise: users are more tolerant of friction when the friction feels purposeful, predictable, and explainable.
+## Keep the application open; hold activation
 
-## Product implications
+I’d let the applicant finish the form and keep their completed identity check. Before activating the account, I’d ask for a document that shows they can open it for the business.
 
-That leads to a few design priorities:
+| State | What the applicant sees | What happens next |
+| --- | --- | --- |
+| Action needed | “We verified your identity. We still need to confirm you can act for this business.” “Upload a signed authorization that names you and gives you permission to open this account.” | The applicant submits evidence without restarting. |
+| In review | “We received your document. You don’t need to upload it again.” | A reviewer sees the original mismatch, the new evidence, and the applicable policy. |
+| Authority confirmed | “We confirmed you can act for this business.” | The authority hold clears. Any other unresolved checks still block activation. |
 
-- explain why information is being requested
-- distinguish required next steps from review states
-- give support and escalation clearer space in the journey
+I’d automate routing, reminders, and the status update. For this exception, I’d leave the decision with the reviewer: a name mismatch could reflect a legitimate delegation or a request from someone without authority. The reviewer records the evidence and reason for clearing the hold or requesting a specific correction.
 
-The result is not a looser workflow. It is a workflow that behaves more honestly.
+For example, suppose the employee uploads a signed letter that authorizes them to manage invoices. Under this provider’s assumed policy, that doesn’t cover opening a payments account. The reviewer keeps the hold in place and records which permission is missing. Before clearing the hold, the reviewer also verifies that the signer can grant that permission under the provider’s policy. The applicant sees: “This letter lets you manage invoices. To open the account, upload an authorization that names you and gives you permission to open it.”
 
-That approach grew out of [what I brought from legal work into product strategy](/blog/what-legal-reasoning-adds-to-product-strategy), especially the habit of making the governing constraints explicit.
+If the employee can’t get that authorization, they can request a handoff to someone who can act for the business. The replacement can accept the request and submit their own documents, but can’t access the existing application until the provider verifies their identity and authority. The business details carry over. The first applicant’s identity documents stay private, and the account stays inactive while the handoff is under review.
+
+## What I’d test
+
+I’d compare the new flow with the existing one for applicants who pass identity verification but need an authority review. The primary metric is the share of all applications routed to review that clear the authority check within a fixed window. Denials, open cases, and drop-offs stay in the denominator. I’d track denials, abandonment, repeat document requests, and reviewer time separately.
+
+I’d expand the flow if more applicants clear the check on time and an audit of approvals in both groups shows reviewers are still applying the same evidence standard.

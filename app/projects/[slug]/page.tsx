@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { TextWithEdxBioLink } from "@/components/edx-bio-link";
 import { ProjectDemo } from "@/components/project-demo";
 import { ProjectPreview } from "@/components/project-preview";
 import { ProjectIcon } from "@/components/project-icon";
@@ -69,7 +68,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {project.title}
           </h1>
         </div>
-        <p className="mt-6 max-w-3xl text-xl leading-9 text-muted"><TextWithEdxBioLink text={project.summary} /></p>
+        <p className="mt-6 max-w-3xl text-xl leading-9 text-muted">{project.summary}</p>
         {project.stack.length > 0 && (
           <p className="mt-4 text-sm leading-6 text-muted">Tools and methods: {project.stack.join(", ")}</p>
         )}
@@ -90,7 +89,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           ].map((item) => (
             <div key={item.label} className="shell-card rounded-[1.5rem] p-5">
               <p className="eyebrow">{item.label}</p>
-              <p className="mt-3 text-base leading-7 text-foreground"><TextWithEdxBioLink text={item.value} /></p>
+              <p className="mt-3 text-base leading-7 text-foreground">{item.value}</p>
             </div>
           ))}
           <div className="flex flex-wrap gap-3">

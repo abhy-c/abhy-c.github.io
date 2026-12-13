@@ -2,7 +2,6 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProjectIcon } from "@/components/project-icon";
-import { EdxBioLink } from "@/components/edx-bio-link";
 import { ArticleCard } from "@/components/article-card";
 import { ProjectCard } from "@/components/project-card";
 import { getAllBlogPosts, getAllProjects } from "@/lib/content";
@@ -45,15 +44,12 @@ export default function Home() {
           />
         </div>
         <p className="reading-copy mt-5">
-          At IBM, I owned the roadmap and delivery for an AI-enabled learning portfolio serving more than 40,000 users. I built the SQL-backed business case for the Coursera and <EdxBioLink /> launches, which supported $2.5 million in multiyear contract value.
+          At IBM, I owned the roadmap and delivery for an AI-enabled learning portfolio serving more than 40,000 users. I built the SQL-backed business case for the Coursera and edX launches, which supported $2.5 million in multiyear contract value.
         </p>
         <p className="reading-copy mt-3">
           I’m based in New York, earned my MBA at NYU Stern, and <Link href="/about#about-background" className="reading-link">practiced law before moving into product</Link>.
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          {ibmLearning && (
-            <Link href={`/projects/${ibmLearning.slug}`} className="button-primary">Read the IBM case study</Link>
-          )}
           <Link href="/resume" className="button-secondary">View my résumé</Link>
         </div>
       </section>
