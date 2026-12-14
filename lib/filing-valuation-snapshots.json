@@ -1,0 +1,823 @@
+{
+  "COST": {
+    "ticker": "COST",
+    "as_of": "2026-11-06",
+    "base": {
+      "revenue": 303154000000,
+      "margin": 0.03854476602650798,
+      "shares": 444427000,
+      "net_cash": 15139000000
+    },
+    "assumptions": {
+      "g1": 0.08,
+      "g10": 0.04,
+      "marginT": 0.043,
+      "tax": 0.247,
+      "daPct": 0.009,
+      "capexPct": 0.021,
+      "nwcPct": 0,
+      "wacc": 0.075,
+      "tg": 0.03
+    },
+    "filings": {
+      "10-K": {
+        "source": {
+          "form": "10-K",
+          "accession": "0000909832-26-000093",
+          "period_end": "2026-08-30",
+          "filed": "2026-10-07",
+          "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+        },
+        "facts": {
+          "revenue": {
+            "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "value": 303154000000,
+            "unit": "USD",
+            "period_start": "2025-09-01",
+            "source": {
+              "form": "10-K",
+              "accession": "0000909832-26-000093",
+              "period_end": "2026-08-30",
+              "filed": "2026-10-07",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+            }
+          },
+          "operating_income": {
+            "tag": "us-gaap:OperatingIncomeLoss",
+            "value": 11685000000,
+            "unit": "USD",
+            "period_start": "2025-09-01",
+            "source": {
+              "form": "10-K",
+              "accession": "0000909832-26-000093",
+              "period_end": "2026-08-30",
+              "filed": "2026-10-07",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+            }
+          },
+          "operating_cash_flow": {
+            "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "value": 15817000000,
+            "unit": "USD",
+            "period_start": "2025-09-01",
+            "source": {
+              "form": "10-K",
+              "accession": "0000909832-26-000093",
+              "period_end": "2026-08-30",
+              "filed": "2026-10-07",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+            }
+          },
+          "depreciation": {
+            "tag": "us-gaap:DepreciationDepletionAndAmortization",
+            "value": 2674000000,
+            "unit": "USD",
+            "period_start": "2025-09-01",
+            "source": {
+              "form": "10-K",
+              "accession": "0000909832-26-000093",
+              "period_end": "2026-08-30",
+              "filed": "2026-10-07",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+            }
+          },
+          "capex": {
+            "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "value": 6435000000,
+            "unit": "USD",
+            "period_start": "2025-09-01",
+            "source": {
+              "form": "10-K",
+              "accession": "0000909832-26-000093",
+              "period_end": "2026-08-30",
+              "filed": "2026-10-07",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+            }
+          },
+          "cash": {
+            "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+            "value": 20207000000,
+            "unit": "USD",
+            "period_start": null,
+            "source": {
+              "form": "10-K",
+              "accession": "0000909832-26-000093",
+              "period_end": "2026-08-30",
+              "filed": "2026-10-07",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+            }
+          },
+          "short_term_investments": {
+            "tag": "us-gaap:ShortTermInvestments",
+            "value": 1094000000,
+            "unit": "USD",
+            "period_start": null,
+            "source": {
+              "form": "10-K",
+              "accession": "0000909832-26-000093",
+              "period_end": "2026-08-30",
+              "filed": "2026-10-07",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+            }
+          },
+          "debt_current": {
+            "tag": "us-gaap:LongTermDebtCurrent",
+            "value": 2248000000,
+            "unit": "USD",
+            "period_start": null,
+            "source": {
+              "form": "10-K",
+              "accession": "0000909832-26-000093",
+              "period_end": "2026-08-30",
+              "filed": "2026-10-07",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+            }
+          },
+          "debt_noncurrent": {
+            "tag": "us-gaap:LongTermDebtNoncurrent",
+            "value": 3914000000,
+            "unit": "USD",
+            "period_start": null,
+            "source": {
+              "form": "10-K",
+              "accession": "0000909832-26-000093",
+              "period_end": "2026-08-30",
+              "filed": "2026-10-07",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+            }
+          },
+          "diluted_shares": {
+            "tag": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding",
+            "value": 444427000,
+            "unit": "shares",
+            "period_start": "2025-09-01",
+            "source": {
+              "form": "10-K",
+              "accession": "0000909832-26-000093",
+              "period_end": "2026-08-30",
+              "filed": "2026-10-07",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+            }
+          }
+        }
+      },
+      "10-Q": {
+        "source": {
+          "form": "10-Q",
+          "accession": "0000909832-26-000051",
+          "period_end": "2026-05-10",
+          "filed": "2026-06-03",
+          "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm"
+        },
+        "facts": {
+          "revenue": {
+            "tag": "us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax",
+            "value": 70527000000,
+            "unit": "USD",
+            "period_start": "2026-02-16",
+            "source": {
+              "form": "10-Q",
+              "accession": "0000909832-26-000051",
+              "period_end": "2026-05-10",
+              "filed": "2026-06-03",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm"
+            }
+          },
+          "operating_income": {
+            "tag": "us-gaap:OperatingIncomeLoss",
+            "value": 2815000000,
+            "unit": "USD",
+            "period_start": "2026-02-16",
+            "source": {
+              "form": "10-Q",
+              "accession": "0000909832-26-000051",
+              "period_end": "2026-05-10",
+              "filed": "2026-06-03",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm"
+            }
+          },
+          "operating_cash_flow": {
+            "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "value": 11133000000,
+            "unit": "USD",
+            "period_start": "2025-09-01",
+            "source": {
+              "form": "10-Q",
+              "accession": "0000909832-26-000051",
+              "period_end": "2026-05-10",
+              "filed": "2026-06-03",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm"
+            }
+          },
+          "depreciation": {
+            "tag": "us-gaap:DepreciationDepletionAndAmortization",
+            "value": 1791000000,
+            "unit": "USD",
+            "period_start": "2025-09-01",
+            "source": {
+              "form": "10-Q",
+              "accession": "0000909832-26-000051",
+              "period_end": "2026-05-10",
+              "filed": "2026-06-03",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm"
+            }
+          },
+          "capex": {
+            "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "value": 4228000000,
+            "unit": "USD",
+            "period_start": "2025-09-01",
+            "source": {
+              "form": "10-Q",
+              "accession": "0000909832-26-000051",
+              "period_end": "2026-05-10",
+              "filed": "2026-06-03",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm"
+            }
+          },
+          "cash": {
+            "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+            "value": 18946000000,
+            "unit": "USD",
+            "period_start": null,
+            "source": {
+              "form": "10-Q",
+              "accession": "0000909832-26-000051",
+              "period_end": "2026-05-10",
+              "filed": "2026-06-03",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm"
+            }
+          },
+          "short_term_investments": {
+            "tag": "us-gaap:ShortTermInvestments",
+            "value": 1050000000,
+            "unit": "USD",
+            "period_start": null,
+            "source": {
+              "form": "10-Q",
+              "accession": "0000909832-26-000051",
+              "period_end": "2026-05-10",
+              "filed": "2026-06-03",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm"
+            }
+          },
+          "debt_current": {
+            "tag": "us-gaap:LongTermDebtCurrent",
+            "value": 0,
+            "unit": "USD",
+            "period_start": null,
+            "source": {
+              "form": "10-Q",
+              "accession": "0000909832-26-000051",
+              "period_end": "2026-05-10",
+              "filed": "2026-06-03",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm"
+            }
+          },
+          "debt_noncurrent": {
+            "tag": "us-gaap:LongTermDebtNoncurrent",
+            "value": 5670000000,
+            "unit": "USD",
+            "period_start": null,
+            "source": {
+              "form": "10-Q",
+              "accession": "0000909832-26-000051",
+              "period_end": "2026-05-10",
+              "filed": "2026-06-03",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm"
+            }
+          },
+          "diluted_shares": {
+            "tag": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding",
+            "value": 444430000,
+            "unit": "shares",
+            "period_start": "2026-02-16",
+            "source": {
+              "form": "10-Q",
+              "accession": "0000909832-26-000051",
+              "period_end": "2026-05-10",
+              "filed": "2026-06-03",
+              "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000051/cost-20260510.htm"
+            }
+          }
+        }
+      }
+    },
+    "market": {
+      "price": 1053.56,
+      "date": "2026-11-06",
+      "source": "manual"
+    },
+    "perShare": 433.47206424258616,
+    "grids": {
+      "wacc_terminal_growth": {
+        "rows": [
+          0.065,
+          0.06999999999999999,
+          0.075,
+          0.08,
+          0.08499999999999999
+        ],
+        "columns": [
+          0.019999999999999997,
+          0.024999999999999998,
+          0.03,
+          0.034999999999999996,
+          0.04
+        ],
+        "values": [
+          [
+            464.14882280610937,
+            503.3537304803399,
+            553.7600403472077,
+            620.9684535030316,
+            715.0602319211849
+          ],
+          [
+            418.3994317929271,
+            448.4687023818997,
+            486.0552906181155,
+            534.3809040646786,
+            598.8150553267631
+          ],
+          [
+            381.0471142759046,
+            404.6383417609112,
+            433.47206424258616,
+            469.51421734467965,
+            515.8541284759427
+          ],
+          [
+            349.9897437397588,
+            368.8449666576696,
+            391.4712341591628,
+            419.12556110543204,
+            453.6934697882687
+          ],
+          [
+            323.77212286054674,
+            339.0769052804143,
+            357.1643754129851,
+            378.86933957207,
+            405.3976290998404
+          ]
+        ]
+      },
+      "growth_margin_shifts": {
+        "rows": [
+          -0.02,
+          -0.01,
+          0,
+          0.01,
+          0.02
+        ],
+        "columns": [
+          -0.005,
+          -0.0025,
+          0,
+          0.0025,
+          0.005
+        ],
+        "values": [
+          [
+            319.7081759662741,
+            346.6096981544358,
+            373.5112203425979,
+            400.4127425307597,
+            427.31426471892166
+          ],
+          [
+            343.47889799371137,
+            372.88729062965257,
+            402.29568326559405,
+            431.70407590153536,
+            461.1124685374767
+          ],
+          [
+            369.21104308830934,
+            401.34155366544763,
+            433.47206424258616,
+            465.6025748197245,
+            497.7330853968629
+          ],
+          [
+            397.05297073170635,
+            432.13737896115833,
+            467.2217871906105,
+            502.3061954200626,
+            537.3906036495146
+          ],
+          [
+            427.16292645579904,
+            465.45065388644906,
+            503.7383813170993,
+            542.0261087477493,
+            580.3138361783994
+          ]
+        ]
+      }
+    }
+  },
+  "ADBE": {
+    "ticker": "ADBE",
+    "as_of": "2026-12-13",
+    "base": {
+      "revenue": 23769000000,
+      "margin": 0.36627540073204595,
+      "shares": 427000000,
+      "net_cash": 385000000
+    },
+    "assumptions": {
+      "g1": 0.08,
+      "g10": 0.04,
+      "marginT": 0.36627540073204595,
+      "tax": 0.247,
+      "daPct": 0.034414573604274475,
+      "capexPct": 0.007530817451302116,
+      "nwcPct": 0,
+      "wacc": 0.075,
+      "tg": 0.03
+    },
+    "filings": {
+      "10-K": {
+        "source": {
+          "form": "10-K",
+          "accession": "0000796343-26-000003",
+          "period_end": "2025-11-28",
+          "filed": "2026-01-15",
+          "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm"
+        },
+        "facts": {
+          "revenue": {
+            "tag": "us-gaap:Revenues",
+            "value": 23769000000,
+            "unit": "USD",
+            "period_start": "2024-11-30",
+            "source": {
+              "form": "10-K",
+              "accession": "0000796343-26-000003",
+              "period_end": "2025-11-28",
+              "filed": "2026-01-15",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm"
+            }
+          },
+          "operating_income": {
+            "tag": "us-gaap:OperatingIncomeLoss",
+            "value": 8706000000,
+            "unit": "USD",
+            "period_start": "2024-11-30",
+            "source": {
+              "form": "10-K",
+              "accession": "0000796343-26-000003",
+              "period_end": "2025-11-28",
+              "filed": "2026-01-15",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm"
+            }
+          },
+          "operating_cash_flow": {
+            "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "value": 10031000000,
+            "unit": "USD",
+            "period_start": "2024-11-30",
+            "source": {
+              "form": "10-K",
+              "accession": "0000796343-26-000003",
+              "period_end": "2025-11-28",
+              "filed": "2026-01-15",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm"
+            }
+          },
+          "depreciation": {
+            "tag": "us-gaap:DepreciationDepletionAndAmortization",
+            "value": 818000000,
+            "unit": "USD",
+            "period_start": "2024-11-30",
+            "source": {
+              "form": "10-K",
+              "accession": "0000796343-26-000003",
+              "period_end": "2025-11-28",
+              "filed": "2026-01-15",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm"
+            }
+          },
+          "capex": {
+            "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "value": 179000000,
+            "unit": "USD",
+            "period_start": "2024-11-30",
+            "source": {
+              "form": "10-K",
+              "accession": "0000796343-26-000003",
+              "period_end": "2025-11-28",
+              "filed": "2026-01-15",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm"
+            }
+          },
+          "cash": {
+            "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+            "value": 5431000000,
+            "unit": "USD",
+            "period_start": null,
+            "source": {
+              "form": "10-K",
+              "accession": "0000796343-26-000003",
+              "period_end": "2025-11-28",
+              "filed": "2026-01-15",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm"
+            }
+          },
+          "short_term_investments": {
+            "tag": "us-gaap:ShortTermInvestments",
+            "value": 1164000000,
+            "unit": "USD",
+            "period_start": null,
+            "source": {
+              "form": "10-K",
+              "accession": "0000796343-26-000003",
+              "period_end": "2025-11-28",
+              "filed": "2026-01-15",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm"
+            }
+          },
+          "debt_current": {
+            "tag": "us-gaap:LongTermDebtCurrent",
+            "value": 0,
+            "unit": "USD",
+            "period_start": null,
+            "source": {
+              "form": "10-K",
+              "accession": "0000796343-26-000003",
+              "period_end": "2025-11-28",
+              "filed": "2026-01-15",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm"
+            }
+          },
+          "debt_noncurrent": {
+            "tag": "us-gaap:LongTermDebt",
+            "value": 6210000000,
+            "unit": "USD",
+            "period_start": null,
+            "source": {
+              "form": "10-K",
+              "accession": "0000796343-26-000003",
+              "period_end": "2025-11-28",
+              "filed": "2026-01-15",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm"
+            }
+          },
+          "diluted_shares": {
+            "tag": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding",
+            "value": 427000000,
+            "unit": "shares",
+            "period_start": "2024-11-30",
+            "source": {
+              "form": "10-K",
+              "accession": "0000796343-26-000003",
+              "period_end": "2025-11-28",
+              "filed": "2026-01-15",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000003/adbe-20251128.htm"
+            }
+          }
+        }
+      },
+      "10-Q": {
+        "source": {
+          "form": "10-Q",
+          "accession": "0000796343-26-000156",
+          "period_end": "2026-08-28",
+          "filed": "2026-09-22",
+          "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm"
+        },
+        "facts": {
+          "revenue": {
+            "tag": "us-gaap:Revenues",
+            "value": 6760000000,
+            "unit": "USD",
+            "period_start": "2026-05-30",
+            "source": {
+              "form": "10-Q",
+              "accession": "0000796343-26-000156",
+              "period_end": "2026-08-28",
+              "filed": "2026-09-22",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm"
+            }
+          },
+          "operating_income": {
+            "tag": "us-gaap:OperatingIncomeLoss",
+            "value": 2354000000,
+            "unit": "USD",
+            "period_start": "2026-05-30",
+            "source": {
+              "form": "10-Q",
+              "accession": "0000796343-26-000156",
+              "period_end": "2026-08-28",
+              "filed": "2026-09-22",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm"
+            }
+          },
+          "operating_cash_flow": {
+            "tag": "us-gaap:NetCashProvidedByUsedInOperatingActivities",
+            "value": 7646000000,
+            "unit": "USD",
+            "period_start": "2025-11-29",
+            "source": {
+              "form": "10-Q",
+              "accession": "0000796343-26-000156",
+              "period_end": "2026-08-28",
+              "filed": "2026-09-22",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm"
+            }
+          },
+          "depreciation": {
+            "tag": "us-gaap:DepreciationDepletionAndAmortization",
+            "value": 582000000,
+            "unit": "USD",
+            "period_start": "2025-11-29",
+            "source": {
+              "form": "10-Q",
+              "accession": "0000796343-26-000156",
+              "period_end": "2026-08-28",
+              "filed": "2026-09-22",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm"
+            }
+          },
+          "capex": {
+            "tag": "us-gaap:PaymentsToAcquirePropertyPlantAndEquipment",
+            "value": 180000000,
+            "unit": "USD",
+            "period_start": "2025-11-29",
+            "source": {
+              "form": "10-Q",
+              "accession": "0000796343-26-000156",
+              "period_end": "2026-08-28",
+              "filed": "2026-09-22",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm"
+            }
+          },
+          "cash": {
+            "tag": "us-gaap:CashAndCashEquivalentsAtCarryingValue",
+            "value": 4359000000,
+            "unit": "USD",
+            "period_start": null,
+            "source": {
+              "form": "10-Q",
+              "accession": "0000796343-26-000156",
+              "period_end": "2026-08-28",
+              "filed": "2026-09-22",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm"
+            }
+          },
+          "short_term_investments": {
+            "tag": "us-gaap:ShortTermInvestments",
+            "value": 1280000000,
+            "unit": "USD",
+            "period_start": null,
+            "source": {
+              "form": "10-Q",
+              "accession": "0000796343-26-000156",
+              "period_end": "2026-08-28",
+              "filed": "2026-09-22",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm"
+            }
+          },
+          "debt_noncurrent": {
+            "tag": "us-gaap:LongTermDebt",
+            "value": 4766000000,
+            "unit": "USD",
+            "period_start": null,
+            "source": {
+              "form": "10-Q",
+              "accession": "0000796343-26-000156",
+              "period_end": "2026-08-28",
+              "filed": "2026-09-22",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm"
+            }
+          },
+          "diluted_shares": {
+            "tag": "us-gaap:WeightedAverageNumberOfDilutedSharesOutstanding",
+            "value": 395500000,
+            "unit": "shares",
+            "period_start": "2026-05-30",
+            "source": {
+              "form": "10-Q",
+              "accession": "0000796343-26-000156",
+              "period_end": "2026-08-28",
+              "filed": "2026-09-22",
+              "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000156/adbe-20260828.htm"
+            }
+          }
+        }
+      }
+    },
+    "market": null,
+    "perShare": 497.3391321103034,
+    "grids": {
+      "wacc_terminal_growth": {
+        "rows": [
+          0.065,
+          0.06999999999999999,
+          0.075,
+          0.08,
+          0.08499999999999999
+        ],
+        "columns": [
+          0.019999999999999997,
+          0.024999999999999998,
+          0.03,
+          0.034999999999999996,
+          0.04
+        ],
+        "values": [
+          [
+            534.9478523231896,
+            582.4676478847227,
+            643.5645278924085,
+            725.0270345693225,
+            839.0745439170025
+          ],
+          [
+            479.2797096569217,
+            515.7263097342791,
+            561.284559830976,
+            619.8594528124434,
+            697.9593101210668
+          ],
+          [
+            433.79548279372045,
+            462.39012498618274,
+            497.3391321103034,
+            541.025391015454,
+            597.1934381792194
+          ],
+          [
+            395.9469995021637,
+            418.80118770154564,
+            446.2262135408042,
+            479.74568956656447,
+            521.645034598765
+          ],
+          [
+            363.9702314829565,
+            382.5209735928249,
+            404.4445779044877,
+            430.7529030784829,
+            462.90752273558826
+          ]
+        ]
+      },
+      "growth_margin_shifts": {
+        "rows": [
+          -0.02,
+          -0.01,
+          0,
+          0.01,
+          0.02
+        ],
+        "columns": [
+          -0.005,
+          -0.0025,
+          0,
+          0.0025,
+          0.005
+        ],
+        "values": [
+          [
+            419.4694630447598,
+            421.6647789446704,
+            423.86009484458106,
+            426.05541074449184,
+            428.25072664440245
+          ],
+          [
+            454.3428492176233,
+            456.74273988153936,
+            459.1426305454552,
+            461.54252120937116,
+            463.94241187328714
+          ],
+          [
+            492.0950704361072,
+            494.71710127320523,
+            497.3391321103034,
+            499.96116294740153,
+            502.5831937844996
+          ],
+          [
+            532.9439164466885,
+            535.8070019883298,
+            538.6700875299713,
+            541.5331730716126,
+            544.3962586132541
+          ],
+          [
+            577.1216908072147,
+            580.2461852581993,
+            583.370679709184,
+            586.4951741601685,
+            589.6196686111532
+          ]
+        ]
+      }
+    }
+  }
+}

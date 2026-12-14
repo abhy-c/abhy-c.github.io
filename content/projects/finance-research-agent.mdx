@@ -29,6 +29,6 @@ I kept model stages and exported assumptions visible so a reviewer can challenge
 
 ## What the prototype establishes
 
-The end-to-end run uses sample financial statements, and the SEC ingestion client is implemented separately. The browser example isolates two assumptions, terminal growth and the discount rate applied to the recorded forecast, so their effects are easy to see. I’d validate the full pipeline against filings across different reporting periods and test how it handles missing or inconsistent line items.
+The original recording uses sample financial statements. The filing-backed annual model fetches SEC facts and preserves the filing accession, XBRL tag, units, and period behind each reported input. The browser demo uses two dated snapshots so visitors can inspect the evidence, enter a comparison price, and explore both sensitivity grids. The Python backend can fetch filings for other supported US tickers.
 
 In [Credit Where It’s Due](/projects/invoice-reconciliation#demo), I used an audit trail for a different kind of financial decision. The reviewer can trace a deduction to specific credit memos and see how much the tool proposes to allocate from each.

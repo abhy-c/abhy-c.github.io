@@ -1,5 +1,6 @@
 "use client";
 
+import { FilingValuationDemo } from "@/components/filing-valuation-demo";
 import { useState, type ReactNode } from "react";
 import { sampleCashFlows, valueSampleForecast, reconcileSampleInvoice, type ProjectDemoSlug } from "@/lib/project-demo";
 
@@ -139,7 +140,7 @@ function FeedbackDemo() {
 
 const modelUnits = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-function FinanceDemo() {
+function RecordedFinanceDemo() {
   const [discount, setDiscount] = useState(7.15);
   const [growth, setGrowth] = useState(3);
   const { forecastValue, discountedTerminal, equity } = valueSampleForecast(discount, growth);
@@ -166,6 +167,16 @@ function FinanceDemo() {
       </Panel>
     </div>
   );
+}
+
+function FinanceDemo() {
+  return <>
+    <FilingValuationDemo />
+    <details className="mt-5 rounded-xl border border-border p-4">
+      <summary className="cursor-pointer font-semibold">Explore the original recorded sample run</summary>
+      <div className="mt-3"><RecordedFinanceDemo /></div>
+    </details>
+  </>;
 }
 
 const extractionMethods = {
@@ -279,7 +290,7 @@ function InvoiceDemo() {
 const demos = {
   askdoc: { title: "Search a sample policy", detail: "Type your own question. This browser example matches keywords to sample passages.", View: AskDocDemo },
   "feedback-agents": { title: "Turn vague feedback into a usable record", detail: "Advance a scripted conversation and watch four example fields fill in.", View: FeedbackDemo },
-  "finance-research-agent": { title: "Stress-test a cash-flow forecast", detail: "Revalue the same 12 quarterly cash flows shown in the recording. Change the discount rate or the growth assumed after quarter 12.", View: FinanceDemo },
+  "finance-research-agent": { title: "Explore a filing-backed valuation", detail: "Compare Costco and Adobe, enter a dated share price, and inspect the filing evidence and sensitivity grids.", View: FinanceDemo },
   "pdfxtract-arena": { title: "Compare two extractions of the same invoice", detail: "Switch between prepared extraction results and check them against the source table.", View: ExtractionDemo },
   autopocock: { title: "Follow an export feature through delivery", detail: "Inspect the artifact and decision at each stage of an example workflow.", View: DeliveryDemo },
   "invoice-reconciliation": { title: "Reconcile a short-paid invoice", detail: "Compare two sample claims against the same credit memos.", View: InvoiceDemo },
@@ -289,7 +300,7 @@ export function ProjectDemo({ slug }: { slug: ProjectDemoSlug }) {
   const { title, detail, View } = demos[slug];
   return (
     <section id="demo" aria-labelledby="demo-heading" className="shell-card mt-8 scroll-mt-6 rounded-[2rem] p-5 sm:p-8">
-      <p className="text-sm font-semibold text-accent-strong">{slug === "feedback-agents" ? "Scripted walkthrough" : "Interactive example"} · Sample data</p>
+      <p className="text-sm font-semibold text-accent-strong">{slug === "feedback-agents" ? "Scripted walkthrough" : "Interactive example"} · {slug === "finance-research-agent" ? "SEC filing snapshots" : "Sample data"}</p>
       <h2 id="demo-heading" className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h2>
       <p className="mb-5 mt-2 max-w-2xl text-sm leading-6 text-muted">{detail}</p>
       <View />
