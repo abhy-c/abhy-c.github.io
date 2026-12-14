@@ -290,7 +290,7 @@ function InvoiceDemo() {
 const demos = {
   askdoc: { title: "Search a sample policy", detail: "Type your own question. This browser example matches keywords to sample passages.", View: AskDocDemo },
   "feedback-agents": { title: "Turn vague feedback into a usable record", detail: "Advance a scripted conversation and watch four example fields fill in.", View: FeedbackDemo },
-  "finance-research-agent": { title: "Explore a filing-backed valuation", detail: "Compare Costco and Adobe, enter a dated share price, and inspect the filing evidence and sensitivity grids.", View: FinanceDemo },
+  "finance-research-agent": { title: "Explore a filing-backed valuation", detail: "Enter a dated Adobe share price and inspect the SEC filing evidence, reverse DCF, and sensitivity grids.", View: FinanceDemo },
   "pdfxtract-arena": { title: "Compare two extractions of the same invoice", detail: "Switch between prepared extraction results and check them against the source table.", View: ExtractionDemo },
   autopocock: { title: "Follow an export feature through delivery", detail: "Inspect the artifact and decision at each stage of an example workflow.", View: DeliveryDemo },
   "invoice-reconciliation": { title: "Reconcile a short-paid invoice", detail: "Compare two sample claims against the same credit memos.", View: InvoiceDemo },

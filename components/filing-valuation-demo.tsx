@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import snapshots from "@/lib/filing-valuation-snapshots.json";
+import snapshot from "@/lib/filing-valuation-snapshot.json";
 import { impliedAssumptions } from "@/lib/filing-valuation";
 
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
@@ -33,10 +33,9 @@ function Sensitivity({ title, grid, rowLabel, columnLabel, format }: {
   );
 }
 
-function CompanyValuation({ ticker }: { ticker: keyof typeof snapshots }) {
-  const snapshot = snapshots[ticker];
-  const [price, setPrice] = useState(snapshot.market?.price.toString() ?? "");
-  const [date, setDate] = useState(snapshot.market?.date ?? snapshot.as_of);
+export function FilingValuationDemo() {
+  const [price, setPrice] = useState("");
+  const [date, setDate] = useState(snapshot.as_of);
   const entered = Number(price);
   const validPrice = Number.isFinite(entered) && entered > 0 && !!date;
   const implied = validPrice ? impliedAssumptions(snapshot.base, snapshot.assumptions, entered) : null;
@@ -45,7 +44,7 @@ function CompanyValuation({ ticker }: { ticker: keyof typeof snapshots }) {
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-muted">SEC filing snapshot through {snapshot.as_of}. The 10-year model starts from the annual filing. The quarterly filing is shown separately.</p>
+      <p className="text-sm text-muted">Adobe (ADBE) · SEC filing snapshot through {snapshot.as_of}. The 10-year model starts from the annual filing. The quarterly filing is shown separately.</p>
       <div className="flex flex-wrap items-end gap-4">
         <label className="grid gap-1 text-sm font-semibold">Share price (USD)
           <input className="w-36 rounded-lg border border-border bg-surface p-2" type="number" min=".01" step=".01" value={price} onChange={e => setPrice(e.target.value)} />
@@ -82,19 +81,5 @@ function CompanyValuation({ ticker }: { ticker: keyof typeof snapshots }) {
         ))}
       </details>
     </div>
-  );
-}
-
-export function FilingValuationDemo() {
-  const [ticker, setTicker] = useState<keyof typeof snapshots>("COST");
-  return (
-    <>
-      <label className="grid w-fit gap-1 text-sm font-semibold">Company
-        <select className="rounded-lg border border-border bg-surface p-2" value={ticker} onChange={e => setTicker(e.target.value === "ADBE" ? "ADBE" : "COST")}>
-          <option value="COST">Costco (COST)</option><option value="ADBE">Adobe (ADBE)</option>
-        </select>
-      </label>
-      <div className="mt-4"><CompanyValuation key={ticker} ticker={ticker} /></div>
-    </>
   );
 }
