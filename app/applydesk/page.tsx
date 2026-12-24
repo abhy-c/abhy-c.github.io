@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-metadata";
 import { ProjectIcon } from "@/components/project-icon";
 import Link from "next/link";
 import { ApplyDeskDemo } from "@/components/applydesk-demo";
 
-export const metadata: Metadata = {
-  title: "Apply Desk Demo",
-  alternates: { canonical: "/applydesk" },
-  description:
-    "A privacy-safe, interactive demonstration of Apply Desk, a human-controlled operating system for job-search decisions.",
-};
+export const metadata = projectMetadata(
+  "/applydesk",
+  "Apply Desk Demo",
+  "A privacy-safe, interactive demonstration of Apply Desk, a human-controlled operating system for job-search decisions.",
+);
 
 export default function ApplyDeskPage() {
   return (

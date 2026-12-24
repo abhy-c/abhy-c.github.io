@@ -5,7 +5,7 @@ import { ProjectPreview } from "@/components/project-preview";
 import { ProjectIcon } from "@/components/project-icon";
 import { notFound } from "next/navigation";
 import { getAllProjects, getProject, formatDate } from "@/lib/content";
-import { absoluteUrl } from "@/lib/site-config";
+import { projectMetadata } from "@/lib/project-metadata";
 import { getProjectDemo } from "@/lib/project-demo";
 
 type ProjectPageProps = {
@@ -26,13 +26,7 @@ export async function generateMetadata({
     return {};
   }
 
-  return {
-    title: project.title,
-    description: project.summary,
-    alternates: {
-      canonical: absoluteUrl(`/projects/${project.slug}`),
-    },
-  };
+  return projectMetadata(`/projects/${slug}`, project.title, project.summary);
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {

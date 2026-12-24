@@ -1,8 +1,7 @@
 import { ProjectIcon } from "@/components/project-icon";
-import type { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-metadata";
 import { pilotRevenueExample } from "@/components/firefly-planner-visuals";
 import { FireflyTwoShotStudy } from "@/components/firefly-two-shot-study";
-import { absoluteUrl, siteConfig } from "@/lib/site-config";
 
 const creditRates = "https://helpx.adobe.com/creative-cloud/apps/generative-ai/generative-credits-faq.html";
 const creditDetails = "https://helpx.adobe.com/firefly/web/work-with-audio-and-video/work-with-video/use-video-as-composition-reference.html";
@@ -10,28 +9,8 @@ const attemptsReport = "https://community.adobe.com/feature-requests-405/idea-re
 const unwantedOutputReport = "https://community.adobe.com/questions-404/i-spent-hundreds-of-credits-trying-to-edit-the-videos-due-to-artifacts-like-wrong-faces-and-extra-words-can-you-help-me-get-some-credits-back-i-m-a-student-and-can-t-afford-to-buy-more-thank-you-1626674";
 const title = "Budgeting for video drafts in Adobe Firefly";
 const description = "Two shots need 1080p. You have 1,500 credits. See a quick budget check and explore an optional planner.";
-const shareImage = {
-  url: absoluteUrl("/og/firefly-two-shot-planner.png"),
-  width: 1200,
-  height: 630,
-  type: "image/png",
-  alt: "Firefly attempt planner: 1,500 credits left, 1,000 for two 1080p attempts and 500 available for drafts or a buffer.",
-};
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/adobe-ai" },
-  openGraph: {
-    title,
-    description,
-    url: absoluteUrl("/adobe-ai"),
-    siteName: siteConfig.title,
-    type: "website",
-    images: [shareImage],
-  },
-  twitter: { card: "summary_large_image", title, description, images: [shareImage] },
-};
+export const metadata = projectMetadata("/adobe-ai", title, description);
 
 const sectionClass = "space-y-4 border-t border-border pt-7 text-base leading-7 text-muted sm:text-lg sm:leading-8";
 const headingClass = "text-2xl font-semibold tracking-tight text-foreground sm:text-3xl";

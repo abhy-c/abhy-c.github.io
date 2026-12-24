@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
+import { projectMetadata } from "@/lib/project-metadata";
 import Link from "next/link";
 import { ProjectIcon } from "@/components/project-icon";
 import { ProjectCard } from "@/components/project-card";
 import { getAllProjects } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  alternates: { canonical: "/projects" },
-  description: "Independent product case studies and working demos by Abhyudai Chauhan.",
-};
+export const metadata = projectMetadata(
+  "/projects",
+  "Projects",
+  "Independent product case studies and working demos by Abhyudai Chauhan.",
+);
 
 export default function ProjectsPage() {
   const projects = getAllProjects();
