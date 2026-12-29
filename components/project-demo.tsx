@@ -2,8 +2,8 @@
 
 import { FilingValuationDemo } from "@/components/filing-valuation-demo";
 import { useState, type ReactNode } from "react";
-import { deliveryStages } from "@/lib/delivery-stages";
-import { sampleCashFlows, valueSampleForecast, reconcileSampleInvoice, type ProjectDemoSlug } from "@/lib/project-demo";
+import { DeliveryDemo, InvoiceDemo } from "@/components/decision-demos";
+import { sampleCashFlows, valueSampleForecast, type ProjectDemoSlug } from "@/lib/project-demo";
 
 const money = new Intl.NumberFormat("en-US", {
   style: "currency", currency: "USD", maximumFractionDigits: 0,
@@ -222,72 +222,13 @@ function ExtractionDemo() {
   );
 }
 
-function DeliveryDemo() {
-  const [stage, select] = useState<keyof typeof deliveryStages>("Product brief");
-  const current = deliveryStages[stage];
-  return (
-    <div className="space-y-4">
-      <Options label="Delivery stage" options={["Product brief", "Issue plan", "Handoff", "QA review"]} selected={stage} select={select} />
-      <div aria-live="polite" className="grid gap-3 md:grid-cols-[1.5fr_1fr]">
-        <Panel label={current.label}>
-          <p className="font-semibold">{current.artifact}</p>
-          <p className="mt-2">{current.detail}</p>
-        </Panel>
-        <Panel label="Sample order export">
-          <p className="font-semibold">{stage}</p>
-          <p className="mt-2">{current.status}</p>
-        </Panel>
-      </div>
-    </div>
-  );
-}
-
-const invoices = {
-  "Covered claim": { customer: "C-104", part: "P-7", issued: "2026-11-20", billed: 1_000, paid: 760 },
-  "Shortfall": { customer: "C-104", part: "P-7", issued: "2026-11-20", billed: 1_000, paid: 620 },
-} as const;
-const memos = [
-  { id: "CM-11", issued: "2026-10-04", customer: "C-104", part: "P-7", remaining: 150, active: true },
-  { id: "CM-18", issued: "2026-11-01", customer: "C-104", remaining: 140, active: true },
-  { id: "CM-20", issued: "2026-11-02", customer: "C-104", part: "P-9", remaining: 250, active: true },
-];
-
-function InvoiceDemo() {
-  const [selection, select] = useState<keyof typeof invoices>("Covered claim");
-  const invoice = invoices[selection];
-  const result = reconcileSampleInvoice(invoice, memos);
-  return (
-    <div className="space-y-4">
-      <Options label="Sample invoice" options={["Covered claim", "Shortfall"]} selected={selection} select={select} />
-      <div className="grid gap-3 md:grid-cols-2" aria-live="polite">
-        <Panel label="Invoice for part P-7">
-          <p>{dollars(invoice.billed)} billed · {dollars(invoice.paid)} paid</p>
-          <p className="mt-1 text-2xl font-semibold tabular-nums">{dollars(result.claim)} claimed</p>
-          <p className="mt-2 font-semibold">{result.shortfall ? `Manual review · ${dollars(result.shortfall)} short` : "Verified · fully covered"}</p>
-        </Panel>
-        <Panel label={"Eligible memos · " + dollars(result.available) + " available"}>
-          <dl className="space-y-2">
-            {result.rows.map((memo) => (
-              <div key={memo.id} className="flex flex-wrap justify-between gap-x-3 border-b border-border pb-1">
-                <dt className="font-semibold">{memo.id} <span className="font-normal text-muted">{dollars(memo.remaining)} available</span></dt>
-                <dd className="tabular-nums">{dollars(memo.allocated)} allocated</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-2 text-muted">CM-20 is excluded because it covers a different part.</p>
-        </Panel>
-      </div>
-    </div>
-  );
-}
-
 const demos = {
   askdoc: { title: "Search a sample policy", detail: "Type your own question. This browser example matches keywords to sample passages.", View: AskDocDemo },
   "feedback-agents": { title: "Turn vague feedback into a usable record", detail: "Advance a scripted conversation and watch four example fields fill in.", View: FeedbackDemo },
   "finance-research-agent": { title: "Explore a filing-backed valuation", detail: "Enter a dated Adobe share price and inspect the SEC filing evidence, reverse DCF, and sensitivity grids.", View: FinanceDemo },
   "pdfxtract-arena": { title: "Compare two extractions of the same invoice", detail: "Switch between prepared extraction results and check them against the source table.", View: ExtractionDemo },
-  autopocock: { title: "Follow an export feature through delivery", detail: "Inspect the artifact and decision at each stage of an example workflow.", View: DeliveryDemo },
-  "invoice-reconciliation": { title: "Reconcile a short-paid invoice", detail: "Compare two sample claims against the same credit memos.", View: InvoiceDemo },
+  autopocock: { title: "Should this export ship?", detail: "Run both checks, simulate the fix, then repeat the checks to see what changed.", View: DeliveryDemo },
+  "invoice-reconciliation": { title: "Reconcile a short-paid invoice", detail: "Try $710, then $709. A one-dollar change sends the full claim to finance for review.", View: InvoiceDemo },
 } satisfies Record<ProjectDemoSlug, { title: string; detail: string; View: () => ReactNode }>;
 
 export function ProjectDemo({ slug }: { slug: ProjectDemoSlug }) {

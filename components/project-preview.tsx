@@ -67,8 +67,8 @@ export function ProjectPreview({ slug }: { slug: ProjectDemoSlug }) {
   const screenshot = screenshots[slug];
   return (
     <section aria-labelledby="product-preview-heading" className="shell-card mt-8 rounded-[2rem] p-6 sm:p-8">
-      <p className="text-sm font-semibold text-accent-strong">Product preview</p>
-      <h2 id="product-preview-heading" className="mt-2 text-2xl font-semibold tracking-tight">What it does</h2>
+      <p className="text-sm font-semibold text-accent-strong">{slug === "invoice-reconciliation" ? "Separate sample run" : "Product preview"}</p>
+      <h2 id="product-preview-heading" className="mt-2 text-2xl font-semibold tracking-tight">{slug === "invoice-reconciliation" ? "Three other invoices in the review queue" : "What it does"}</h2>
       <p className="mt-3 max-w-3xl text-base leading-7 text-muted">{preview.summary}</p>
       {slug === "finance-research-agent" || slug === "invoice-reconciliation" ? (
         <ProjectResultsPreview kind={slug} />

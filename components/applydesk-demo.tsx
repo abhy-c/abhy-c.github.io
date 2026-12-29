@@ -2,8 +2,10 @@
 
 import { useMemo, useState } from "react";
 
+import { DraftReview, type SampleRole, type Reviews } from "@/components/decision-demos";
+
 type DemoRole = {
-  id: string;
+  id: SampleRole;
   company: string;
   title: string;
   location: string;
@@ -58,7 +60,8 @@ const tabs = ["Focus", "Roles", "Resume", "Safety"] as const;
 type DemoTab = (typeof tabs)[number];
 
 export function ApplyDeskDemo() {
-  const [activeTab, setActiveTab] = useState<DemoTab>("Focus");
+  const [activeTab, setActiveTab] = useState<DemoTab>("Resume");
+  const [reviews, setReviews] = useState<Reviews>({});
   const [selectedRoleId, setSelectedRoleId] = useState(demoRoles[0].id);
   const [completedActions, setCompletedActions] = useState<string[]>([]);
 
@@ -78,23 +81,24 @@ export function ApplyDeskDemo() {
               Public demo
             </span>
           </div>
-          <p className="text-xs text-[#60706a]">Synthetic data · browser-only interactions</p>
+          <p className="text-xs text-[#60706a]">Sample data · Prewritten drafts · Nothing is sent</p>
         </div>
       </div>
 
-      <div className="grid min-h-[660px] lg:grid-cols-[220px_minmax(0,1fr)]">
-        <aside className="bg-[#19231f] p-4 text-[#f5f1e7] sm:p-5">
-          <div className="mb-7">
+      <div className="grid lg:grid-cols-[220px_minmax(0,1fr)]">
+        <aside className="bg-[#19231f] p-2 text-[#f5f1e7] sm:p-5">
+          <div className="mb-7 hidden lg:block">
             <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-white/48">Workspace</p>
-            <p className="mt-2 text-xl font-semibold tracking-[-0.035em]">Job search, with judgment.</p>
+            <p className="mt-2 text-xl font-semibold tracking-[-0.035em]">Application review</p>
           </div>
-          <nav aria-label="Apply Desk demo views" className="grid grid-cols-2 gap-2 lg:grid-cols-1">
+          <nav aria-label="Apply Desk demo views" className="flex flex-wrap justify-between gap-1 lg:grid">
             {tabs.map((tab) => (
               <button
                 key={tab}
                 type="button"
+                aria-pressed={activeTab === tab}
                 onClick={() => setActiveTab(tab)}
-                className={`rounded-md px-3 py-2.5 text-left text-sm font-semibold transition-colors ${
+                className={`rounded-md px-1.5 py-2.5 text-left text-sm lg:px-3 font-semibold transition-colors ${
                   activeTab === tab ? "bg-white/12 text-white" : "text-white/68 hover:bg-white/8 hover:text-white"
                 }`}
               >
@@ -102,16 +106,18 @@ export function ApplyDeskDemo() {
               </button>
             ))}
           </nav>
-          <div className="mt-8 border-t border-white/12 pt-5 lg:mt-64">
+          <div className="mt-10 hidden border-t border-white/12 pt-5 lg:block">
             <p className="text-xs leading-5 text-white/54">
               The production system remains local, private, and human-controlled.
             </p>
           </div>
         </aside>
 
-        <div className="min-w-0 p-4 sm:p-6 lg:p-7">
+        <div className="min-w-0 p-2 sm:p-4 lg:p-6">
           {activeTab === "Focus" ? (
             <FocusView
+              reviews={reviews}
+              onReview={() => { setSelectedRoleId("cedarpay-risk"); setActiveTab("Resume"); }}
               completedActions={completedActions}
               onComplete={(id) => setCompletedActions((items) => [...items, id])}
               onOpenRoles={() => setActiveTab("Roles")}
@@ -120,11 +126,12 @@ export function ApplyDeskDemo() {
           {activeTab === "Roles" ? (
             <RolesView
               selectedRole={selectedRole}
+              approved={reviews[selectedRole.id] === "approved"}
               onSelect={setSelectedRoleId}
               onOpenResume={() => setActiveTab("Resume")}
             />
           ) : null}
-          {activeTab === "Resume" ? <ResumeView role={selectedRole} /> : null}
+          {activeTab === "Resume" ? <DraftReview role={selectedRole.id} changeRole={setSelectedRoleId} reviews={reviews} update={setReviews} /> : null}
           {activeTab === "Safety" ? <SafetyView /> : null}
         </div>
       </div>
@@ -133,10 +140,13 @@ export function ApplyDeskDemo() {
 }
 
 function FocusView({
+  reviews, onReview,
   completedActions,
   onComplete,
   onOpenRoles,
 }: {
+  reviews: Reviews;
+  onReview: () => void;
   completedActions: string[];
   onComplete: (id: string) => void;
   onOpenRoles: () => void;
@@ -145,16 +155,16 @@ function FocusView({
     { id: "review", title: "Review CedarPay resume", meta: "High priority · due today" },
     { id: "research", title: "Research Orbit Systems team", meta: "Normal priority · due tomorrow" },
     { id: "followup", title: "Prepare Northstar interview questions", meta: "High priority · due Friday" },
-  ].filter((action) => !completedActions.includes(action.id));
+  ].filter((action) => action.id === "review" ? reviews["cedarpay-risk"] !== "approved" : !completedActions.includes(action.id));
 
   return (
     <div>
-      <DemoHeading eyebrow="Today" title="A small queue of decisions that matter." />
+      <DemoHeading eyebrow="Today" title="What needs my attention?" />
       <div className="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-4">
         {[
-          ["12", "Eligible roles"],
-          ["4", "High fit"],
-          ["2", "Materials ready"],
+          [String(demoRoles.length), "Sample roles"],
+          [String(demoRoles.filter(role => role.score >= 88).length), "Fit score ≥ 88"],
+          [String(Object.values(reviews).filter(status => status === "approved").length), "Drafts approved"],
           [String(actions.length), "Open actions"],
         ].map(([value, label]) => (
           <div key={label} className="rounded-lg border border-[#d8dedb] bg-white p-4">
@@ -196,10 +206,10 @@ function FocusView({
                 </div>
                 <button
                   type="button"
-                  onClick={() => onComplete(action.id)}
+                  onClick={action.id === "review" ? onReview : () => onComplete(action.id)}
                   className="rounded-md border border-[#d8dedb] bg-white px-3 py-2 text-xs font-bold text-[#17211d]"
                 >
-                  Done
+                  {action.id === "review" ? "Review" : "Done"}
                 </button>
               </div>
             )) : (
@@ -213,23 +223,26 @@ function FocusView({
 }
 
 function RolesView({
+  approved,
   selectedRole,
   onSelect,
   onOpenResume,
 }: {
+  approved: boolean;
   selectedRole: DemoRole;
-  onSelect: (id: string) => void;
+  onSelect: (id: SampleRole) => void;
   onOpenResume: () => void;
 }) {
   return (
     <div>
-      <DemoHeading eyebrow="Ranked role queue" title="Fresh roles, scored before effort is spent." />
+      <DemoHeading eyebrow="Ranked role queue" title="Which role is worth a closer look?" />
       <div className="mt-6 grid gap-5 xl:grid-cols-[0.95fr_1.05fr]">
         <div className="space-y-3">
           {demoRoles.map((role) => (
             <button
               key={role.id}
               type="button"
+              aria-pressed={selectedRole.id === role.id}
               onClick={() => onSelect(role.id)}
               className={`w-full rounded-lg border p-4 text-left transition-colors ${
                 selectedRole.id === role.id
@@ -254,7 +267,7 @@ function RolesView({
         <section className="rounded-lg border border-[#d8dedb] bg-white p-5 sm:p-6">
           <div className="flex items-start justify-between gap-5">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#1f6f5b]">{selectedRole.status}</p>
+              <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#1f6f5b]">{approved ? "Wording approved · No submission" : selectedRole.status}</p>
               <h3 className="mt-2 text-2xl font-semibold leading-tight tracking-[-0.04em] text-[#17211d]">{selectedRole.title}</h3>
               <p className="mt-2 text-sm text-[#60706a]">{selectedRole.company} · {selectedRole.location}</p>
             </div>
@@ -268,69 +281,10 @@ function RolesView({
           </div>
           <div className="mt-5 rounded-md bg-[#f7f8f7] p-4">
             <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#60706a]">Next human decision</p>
-            <p className="mt-2 text-sm leading-6 text-[#17211d]">{selectedRole.nextStep}</p>
+            <p className="mt-2 text-sm leading-6 text-[#17211d]">{approved ? "Decide whether to apply. This demo cannot submit an application." : selectedRole.nextStep}</p>
           </div>
           <button type="button" onClick={onOpenResume} className="mt-6 rounded-md bg-[#1f6f5b] px-4 py-2.5 text-sm font-bold text-white">
-            Open workspace
-          </button>
-        </section>
-      </div>
-    </div>
-  );
-}
-
-function ResumeView({ role }: { role: DemoRole }) {
-  const [selected, setSelected] = useState("Evidence-led product leadership");
-  const [approved, setApproved] = useState(false);
-  const choices = [
-    "Evidence-led product leadership",
-    "Regulated workflow design",
-    "Cross-functional AI delivery",
-  ];
-
-  return (
-    <div>
-      <DemoHeading eyebrow="Resume workspace" title="Tailor evidence without rewriting the facts." />
-      <div className="mt-6 grid gap-5 xl:grid-cols-[0.8fr_1.2fr]">
-        <section className="rounded-lg border border-[#d8dedb] bg-white p-5">
-          <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#1f6f5b]">Selected role</p>
-          <h3 className="mt-2 text-lg font-semibold text-[#17211d]">{role.title}</h3>
-          <p className="mt-1 text-sm text-[#60706a]">{role.company}</p>
-          <div className="mt-6 space-y-2">
-            {choices.map((choice) => (
-              <button
-                key={choice}
-                type="button"
-                onClick={() => {
-                  setSelected(choice);
-                  setApproved(false);
-                }}
-                className={`w-full rounded-md border p-3 text-left text-sm font-semibold ${
-                  selected === choice ? "border-[#1f6f5b] bg-[#edf7f2] text-[#1f6f5b]" : "border-[#d8dedb] text-[#17211d]"
-                }`}
-              >
-                {choice}
-              </button>
-            ))}
-          </div>
-        </section>
-        <section className="rounded-lg border border-[#d8dedb] bg-white p-5 sm:p-6">
-          <div className="flex items-center justify-between border-b border-[#e7ebe8] pb-4">
-            <p className="text-sm font-semibold text-[#17211d]">Bullet recommendation</p>
-            <span className="rounded-full bg-[#edf7f2] px-2.5 py-1 text-xs font-bold text-[#1f6f5b]">Fact-bank backed</span>
-          </div>
-          <p className="mt-5 text-sm leading-7 text-[#17211d]">
-            Led cross-functional product work by translating complex requirements into a prioritized delivery plan, measurable decision points, and a clear stakeholder operating rhythm.
-          </p>
-          <div className="mt-5 rounded-md bg-[#f7f8f7] p-4 text-xs leading-5 text-[#60706a]">
-            Selected angle: <strong className="text-[#17211d]">{selected}</strong>. The production system preserves the original Word template and records provenance for every replacement.
-          </div>
-          <button
-            type="button"
-            onClick={() => setApproved(true)}
-            className="mt-6 rounded-md bg-[#1f6f5b] px-4 py-2.5 text-sm font-bold text-white"
-          >
-            {approved ? "Selection approved" : "Approve selection"}
+            Review wording
           </button>
         </section>
       </div>
@@ -348,7 +302,7 @@ function SafetyView() {
 
   return (
     <div>
-      <DemoHeading eyebrow="Privacy architecture" title="The public artifact shows the system, not the person inside it." />
+      <DemoHeading eyebrow="Privacy architecture" title="What stays private?" />
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         {controls.map(([title, body], index) => (
           <section key={title} className="rounded-lg border border-[#d8dedb] bg-white p-5">

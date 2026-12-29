@@ -34,9 +34,39 @@ test("a covered claim uses the oldest eligible memo first", () => {
   ]);
 });
 
+test("the exact credit limit clears, one dollar over holds the entire claim", () => {
+  for (const [paid, shortfall, allocations] of [[710, 0, [150, 140]], [709, 1, [0, 0]], [1000, 0, [0, 0]]]) {
+    const result = reconcileSampleInvoice({ ...invoice, paid }, memos);
+    assert.equal(result.shortfall, shortfall);
+    assert.deepEqual(result.rows.map(row => row.allocated), allocations);
+  }
+});
+
 test("a shortfall produces no partial allocation", () => {
   const result = reconcileSampleInvoice({ ...invoice, paid: 620 }, memos);
   assert.equal(result.claim, 380);
   assert.equal(result.shortfall, 90);
   assert.deepEqual(result.rows.map((memo) => memo.allocated), [0, 0]);
+});
+
+test("the export fix changes only the empty case and cannot approve a release", async () => {
+  const { checkSampleExport } = await import("../lib/delivery-stages.ts");
+  const before = checkSampleExport(false);
+  const after = checkSampleExport(true);
+  assert.deepEqual(before.map(item => item.pass), [false, true]);
+  assert.deepEqual(after.map(item => item.pass), [true, true]);
+  assert.deepEqual(before[1], after[1]);
+  assert.deepEqual(checkSampleExport(false), before);
+});
+
+test("all 1,001 slider positions preserve credit limits and oldest-first allocation", () => {
+  for (let paid = 0; paid <= 1000; paid++) {
+    const result = reconcileSampleInvoice({ ...invoice, paid }, memos);
+    const claim = 1000 - paid;
+    assert.equal(result.claim, claim);
+    assert.equal(result.available, 290);
+    assert.equal(result.shortfall, Math.max(0, claim - 290));
+    assert.deepEqual(result.rows.map(row => row.allocated),
+      claim > 290 ? [0, 0] : [Math.min(claim, 150), Math.max(0, claim - 150)]);
+  }
 });

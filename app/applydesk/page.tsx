@@ -12,16 +12,14 @@ export const metadata = projectMetadata(
 export default function ApplyDeskPage() {
   return (
     <div>
-      <section className="max-w-4xl pb-14 pt-12 sm:pb-16 sm:pt-20">
+      <section className="max-w-4xl py-7">
         <p className="eyebrow">Interactive case study</p>
         <div className="mt-5"><ProjectIcon slug="applydesk" /></div>
         <h1 className="mt-5 text-5xl font-semibold leading-[1.02] tracking-[-0.06em] text-foreground sm:text-7xl">
-          Apply Desk turns a scattered job search into a decision system.
+          Apply Desk
         </h1>
         <p className="mt-7 max-w-3xl text-lg leading-8 text-muted sm:text-xl sm:leading-9">
-          The real application is private and local. This public version recreates the core
-          experience with synthetic roles and browser-only interactions, so you can explore the
-          product without touching personal data.
+          I built Apply Desk to compare job requirements with my experience. Compare a prewritten sample draft with the candidate record, then decide whether to approve the revision.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#demo" className="button-primary">Open the demo</a>
@@ -29,20 +27,18 @@ export default function ApplyDeskPage() {
         </div>
       </section>
 
-      <section id="demo" className="scroll-mt-6 border-t border-border py-14 sm:py-20">
+      <section id="demo" className="scroll-mt-6 pb-10">
         <ApplyDeskDemo />
       </section>
 
       <section className="grid gap-10 border-t border-border py-16 sm:py-24 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
         <div>
           <p className="eyebrow">The public/private boundary</p>
-          <h2 className="section-title mt-3 font-semibold text-foreground">A replica, not a redacted production app.</h2>
+          <h2 className="section-title mt-3 font-semibold text-foreground">How I keep the demo separate</h2>
         </div>
         <div className="space-y-5 text-lg leading-8 text-muted">
           <p>
-            Redaction is fragile: a forgotten API response, source map, log, or downloadable file
-            can still reveal private information. This demo takes the stronger approach—complete
-            separation.
+            The sample roles and drafts live in this page. You can change roles and review wording without connecting to my private application. Reloading clears your changes.
           </p>
           <p>
             It contains no candidate profile, contacts, application history, resume files, role

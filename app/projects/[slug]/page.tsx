@@ -67,11 +67,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <p className="mt-4 text-sm leading-6 text-muted">Tools and methods: {project.stack.join(", ")}</p>
         )}
         {demo && <a href="#demo" className="button-primary mt-5">Explore the example</a>}
+        {slug === "applydesk" && <Link className="button-primary mt-5" href="/applydesk#demo">Try the draft review</Link>}
       </div>
 
-      {demo && <ProjectPreview slug={demo} />}
-
+      {demo && demo !== "autopocock" && demo !== "invoice-reconciliation" && <ProjectPreview slug={demo} />}
       {demo && <ProjectDemo slug={demo} />}
+      {(demo === "autopocock" || demo === "invoice-reconciliation") && <ProjectPreview slug={demo} />}
 
       <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <aside className="space-y-4">
