@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 
 import { DraftReview, type SampleRole, type Reviews } from "@/components/decision-demos";
 
@@ -71,7 +71,7 @@ export function ApplyDeskDemo() {
   );
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#d8dedb] bg-[#f4f2ec] shadow-[0_28px_70px_-52px_rgba(17,17,22,0.45)]">
+    <div className="demo-interactive overflow-hidden rounded-2xl border border-[#d8dedb] bg-[#f4f2ec] shadow-[0_28px_70px_-52px_rgba(17,17,22,0.45)]">
       <div className="border-b border-[#d8dedb] bg-white px-4 py-3 sm:px-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
@@ -91,15 +91,16 @@ export function ApplyDeskDemo() {
             <p className="text-[0.68rem] font-bold uppercase tracking-[0.12em] text-white/48">Workspace</p>
             <p className="mt-2 text-xl font-semibold tracking-[-0.035em]">Application review</p>
           </div>
-          <nav aria-label="Apply Desk demo views" className="flex flex-wrap justify-between gap-1 lg:grid">
+          <nav aria-label="Apply Desk demo views" className="desk-tabs relative grid grid-cols-4 lg:grid-cols-1 lg:auto-rows-fr"
+            style={{ "--tab": tabs.indexOf(activeTab) } as CSSProperties}>
             {tabs.map((tab) => (
               <button
                 key={tab}
                 type="button"
                 aria-pressed={activeTab === tab}
                 onClick={() => setActiveTab(tab)}
-                className={`rounded-md px-1.5 py-2.5 text-left text-sm lg:px-3 font-semibold transition-colors ${
-                  activeTab === tab ? "bg-white/12 text-white" : "text-white/68 hover:bg-white/8 hover:text-white"
+                className={`relative min-h-11 rounded-lg text-xs font-semibold sm:text-sm lg:px-3 lg:text-left ${
+                  activeTab === tab ? "text-white" : "text-white/75 hover:bg-white/8 hover:text-white"
                 }`}
               >
                 {tab}
@@ -113,7 +114,7 @@ export function ApplyDeskDemo() {
           </div>
         </aside>
 
-        <div className="min-w-0 p-2 sm:p-4 lg:p-6">
+        <div key={activeTab} className="demo-enter min-w-0 p-2 sm:p-4 lg:p-6">
           {activeTab === "Focus" ? (
             <FocusView
               reviews={reviews}

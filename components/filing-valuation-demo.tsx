@@ -54,10 +54,22 @@ export function FilingValuationDemo() {
         </label>
       </div>
       <div className="rounded-xl border border-border bg-surface p-4" aria-live="polite">
-        <p className="text-sm">Base case <strong>{money.format(snapshot.perShare)} per share</strong></p>
+        <div className="space-y-3 text-sm tabular-nums">
+          {([["Base case", snapshot.perShare], ["Your price", validPrice ? entered : 0]] as const).map(([label, value]) =>
+            <div key={label}>
+              <div className="mb-1 flex flex-wrap justify-between gap-x-2">
+                <span>{label}</span>
+                <strong className="break-all">{value ? money.format(value) + " per share" : "Enter a price"}</strong>
+              </div>
+              <div className="demo-track" aria-hidden="true">
+                <span className={`demo-fill ${label === "Base case" ? "bg-accent-strong" : "bg-[#b77b21]"}`}
+                  style={{ transform: `scaleX(${value / Math.max(snapshot.perShare, validPrice ? entered : 0)})` }} />
+              </div>
+            </div>)}
+        </div>
         <h3 className="mt-3 font-semibold">Reverse DCF</h3>
         {implied ? <><p className="my-2 text-sm text-muted">Solves for one assumption at a time at {money.format(entered)} on {date}. Changing the price date labels the comparison and leaves the filing snapshot fixed.</p>
-          <dl className="grid gap-2 text-sm sm:grid-cols-3">
+          <dl className="demo-enter grid gap-2 text-sm tabular-nums sm:grid-cols-3">
             {([["Constant revenue growth", implied.growth], ["Discount rate", implied.wacc], ["Terminal operating margin", implied.margin]] as const).map(([label, value]) =>
               <div key={label}><dt>{label}</dt><dd className="font-semibold">{value == null ? "Outside model range" : percent(value)}</dd></div>)}
           </dl></> : <p className="mt-2 text-sm text-muted">Enter a positive share price and date to see what assumptions it implies.</p>}
@@ -70,11 +82,11 @@ export function FilingValuationDemo() {
           <div key={filing.source.accession} className="mt-3">
             <a className="reading-link font-semibold" href={filing.source.url}>SEC {filing.source.form} · {filing.source.period_end}</a>
             <p className="text-xs text-muted">Filed {filing.source.filed} · {filing.source.accession}</p>
-            <dl className="mt-2 grid gap-2 sm:grid-cols-2">
+            <dl className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {Object.entries(filing.facts).map(([key, fact]) => <div key={key} className="rounded-lg border border-border p-2 text-sm">
                 <dt>{fields[key as keyof typeof fields]}</dt>
                 <dd className="font-semibold">{fact.unit === "USD" ? money.format(fact.value / 1e6) + "M" : (fact.value / 1e6).toLocaleString("en-US") + "M shares"}</dd>
-                <dd className="break-words text-xs text-muted">{fact.tag} · {fact.period_start ? `${fact.period_start} to ` : ""}{fact.source.period_end}</dd>
+                <dd className="wrap-anywhere text-xs text-muted">{fact.tag} · {fact.period_start ? `${fact.period_start} to ` : ""}{fact.source.period_end}</dd>
               </div>)}
             </dl>
           </div>

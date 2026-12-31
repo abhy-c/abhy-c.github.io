@@ -438,6 +438,90 @@ nav a:active {
   background: var(--accent);
 }
 
+.demo-interactive {
+  --demo-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.demo-interactive :where(button:enabled, select:enabled, input[type="range"]) {
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 160ms var(--demo-ease), color 160ms, background-color 160ms, border-color 160ms;
+}
+
+.demo-interactive button:enabled:active {
+  transform: scale(0.97);
+}
+
+.demo-interactive input[type="range"] {
+  accent-color: var(--accent-strong);
+  min-height: 2rem;
+}
+
+.demo-interactive button:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px white;
+}
+
+.demo-enter {
+  animation: demo-enter 240ms var(--demo-ease) backwards;
+}
+
+@keyframes demo-enter {
+  from { opacity: 0; transform: translateY(5px); }
+}
+
+.demo-track {
+  display: block;
+  overflow: hidden;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.demo-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left;
+  transition: transform 200ms var(--demo-ease), background-color 180ms;
+}
+
+.demo-budget :where([style]) {
+  transition: width 300ms var(--demo-ease), left 300ms var(--demo-ease);
+}
+
+.demo-disclosure {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 260ms var(--demo-ease);
+}
+
+.demo-disclosure[inert] {
+  grid-template-rows: 0fr;
+}
+
+.desk-tabs::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 25%;
+  border-radius: 0.5rem;
+  background: rgb(255 255 255 / 14%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 14%);
+  transform: translateX(calc(var(--tab) * 100%));
+  transition: transform 260ms var(--demo-ease);
+  pointer-events: none;
+}
+
+@media (min-width: 64rem) {
+  .desk-tabs::before {
+    width: 100%;
+    height: 25%;
+    transform: translateY(calc(var(--tab) * 100%));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

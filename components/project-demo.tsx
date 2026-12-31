@@ -113,22 +113,37 @@ function FeedbackDemo() {
       </div>
       <div aria-live="polite" className="grid gap-3 md:grid-cols-2">
         <Panel label={"Conversation · Turn " + (stage + 1)}>
-          <p className="font-semibold">Customer</p>
-          <p>{turn.customer}</p>
-          <p className="mt-3 font-semibold">Assistant</p>
-          <p>{turn.reply}</p>
+          <div key={stage} className="space-y-3">
+            <div className="demo-enter mr-4 rounded-2xl rounded-bl-sm border border-border bg-surface px-3 py-2">
+              <p className="text-xs font-bold text-muted">Customer</p>
+              <p>{turn.customer}</p>
+            </div>
+            <div className="demo-enter ml-4 rounded-2xl rounded-br-sm bg-accent-soft px-3 py-2" style={{ animationDelay: "120ms" }}>
+              <p className="text-xs font-bold text-accent-strong">Assistant</p>
+              <p>{turn.reply}</p>
+            </div>
+          </div>
+          {stage > 0 && <details className="mt-3">
+            <summary className="cursor-pointer font-semibold text-accent-strong">Earlier messages</summary>
+            {feedbackTurns.slice(0, stage).map(previous => <div className="mt-2 border-t border-border pt-2" key={previous.customer}>
+              <p><strong>Customer</strong> · {previous.customer}</p>
+              <p><strong>Assistant</strong> · {previous.reply}</p>
+            </div>)}
+          </details>}
         </Panel>
         <Panel label={"Coverage · " + covered + " of " + feedbackFields.length + " example fields"}>
           <div className="mb-3 grid grid-cols-4 gap-1.5" aria-hidden="true">
             {turn.fields.map((field, index) => (
-              <span key={feedbackFields[index]} className={field ? "h-1.5 rounded-full bg-accent-strong" : "h-1.5 rounded-full bg-border"} />
+              <span key={feedbackFields[index]} className="demo-track">
+                <span className="demo-fill bg-accent-strong" style={{ transform: field ? "scaleX(1)" : "scaleX(0)", transitionDelay: field ? index * 50 + "ms" : "0ms" }} />
+              </span>
             ))}
           </div>
           <dl className="space-y-2">
             {turn.fields.map((field, index) => (
               <div key={feedbackFields[index]} className="flex flex-wrap justify-between gap-x-4 border-b border-border pb-1">
                 <dt>{feedbackFields[index]}</dt>
-                <dd className={field ? "font-semibold" : "text-muted"}>{field ?? "Missing"}</dd>
+                <dd key={field} className={field ? "demo-enter font-semibold" : "text-muted"}>{field ?? "Missing"}</dd>
               </div>
             ))}
           </dl>
@@ -147,7 +162,7 @@ function RecordedFinanceDemo() {
   const { forecastValue, discountedTerminal, equity } = valueSampleForecast(discount, growth);
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-end gap-5">
+      <div className="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto]">
         <label className="grid gap-1 text-sm font-semibold">Discount rate · {discount.toFixed(2)}%
           <input type="range" min={5} max={15} step={0.05} value={discount} onChange={e => setDiscount(e.currentTarget.valueAsNumber)} />
         </label>
@@ -158,9 +173,15 @@ function RecordedFinanceDemo() {
       </div>
       <Panel label="Illustrative equity value">
         <p aria-live="polite" className="text-2xl font-semibold tabular-nums">{modelUnits.format(equity)} model units</p>
-        <dl className="mt-3 grid gap-2 text-sm">
-          <div><dt>Present value of 12 quarters of cash flow</dt><dd>{modelUnits.format(forecastValue)}</dd></div>
-          <div><dt>Present value of cash flow after quarter 12</dt><dd>{modelUnits.format(discountedTerminal)}</dd></div>
+        <div className="relative mt-4 h-4 overflow-hidden rounded-full bg-[#b77b21]" aria-hidden="true">
+          <span className="demo-fill bg-accent-strong" style={{ transform: `scaleX(${forecastValue / equity})` }} />
+        </div>
+        <dl className="mt-3 grid gap-2 text-sm tabular-nums">
+          {([["First 12 quarters", forecastValue, "bg-accent-strong"], ["After quarter 12", discountedTerminal, "bg-[#b77b21]"]] as const).map(([label, value, color]) =>
+            <div key={label} className="flex flex-wrap justify-between gap-x-2">
+              <dt><span className={`mr-2 inline-block size-2.5 rounded-full ${color}`} />{label}</dt>
+              <dd>{modelUnits.format(value)} · {(value / equity * 100).toFixed(1)}%</dd>
+            </div>)}
         </dl>
         <details className="mt-3 text-sm"><summary>Inspect the 12 recorded cash flows</summary>
           <ol className="mt-2 grid grid-cols-2 gap-1">{sampleCashFlows.map((flow, i) => <li key={i}>Q{i + 1} · {modelUnits.format(flow)}</li>)}</ol>
@@ -234,7 +255,7 @@ const demos = {
 export function ProjectDemo({ slug }: { slug: ProjectDemoSlug }) {
   const { title, detail, View } = demos[slug];
   return (
-    <section id="demo" aria-labelledby="demo-heading" className="shell-card mt-8 scroll-mt-6 rounded-[2rem] p-5 sm:p-8">
+    <section id="demo" aria-labelledby="demo-heading" className="demo-interactive shell-card mt-8 scroll-mt-6 rounded-[2rem] p-4 sm:p-8">
       <p className="text-sm font-semibold text-accent-strong">{slug === "feedback-agents" ? "Scripted walkthrough" : "Interactive example"} · {slug === "finance-research-agent" ? "SEC filing snapshots" : "Sample data"}</p>
       <h2 id="demo-heading" className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h2>
       <p className="mb-5 mt-2 max-w-2xl text-sm leading-6 text-muted">{detail}</p>

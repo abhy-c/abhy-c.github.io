@@ -8,11 +8,13 @@ const muted = "text-sm leading-6 text-muted";
 const label = "text-xs font-bold uppercase tracking-[0.1em] text-accent-strong";
 const headline = "text-2xl font-semibold leading-tight tracking-tight";
 const action = "rounded-xl bg-accent-strong px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50";
-const choice = "rounded-xl border border-border px-3 py-2 text-sm font-semibold hover:border-accent-strong aria-pressed:bg-accent-soft aria-pressed:text-accent-strong aria-pressed:border-accent-strong";
+const choiceStyle = "min-h-11 rounded-xl border border-border py-2 font-semibold hover:border-accent-strong aria-pressed:bg-accent-soft aria-pressed:text-accent-strong aria-pressed:border-accent-strong";
+const choice = choiceStyle + " px-3 text-sm";
 const reset = "text-sm font-semibold underline underline-offset-4";
 
-function Workbench({title, result, children, onReset, resetLabel = "Reset"}: {
+function Workbench({title, result, children, onReset, resetLabel = "Reset", review = false}: {
   title: string; result: ReactNode; children: ReactNode; onReset: () => void; resetLabel?: string;
+  review?: boolean;
 }) {
   return <div className="grid overflow-hidden rounded-2xl border border-border bg-surface text-foreground md:grid-cols-[1.2fr_1fr]">
     <div className="min-w-0 space-y-3 p-4 sm:space-y-5 sm:p-7">
@@ -22,7 +24,7 @@ function Workbench({title, result, children, onReset, resetLabel = "Reset"}: {
       </div>
       {children}
     </div>
-    <div className="flex min-w-0 flex-col justify-center gap-3 bg-[#103e3e] p-4 text-white sm:gap-4 sm:p-7" aria-live="polite">
+    <div className={`flex min-w-0 flex-col justify-center gap-3 p-4 text-white transition-colors duration-200 sm:gap-4 sm:p-7 ${review ? "bg-[#603f1d]" : "bg-[#103e3e]"}`} aria-live="polite">
       {result}
     </div>
   </div>;
@@ -39,20 +41,29 @@ export function InvoiceDemo() {
   const [paid, setPaid] = useState(760);
   const invoice = { customer: "C-104", part: "P-7", issued: "2026-11-20", billed: 1000, paid };
   const { claim, rows, available, shortfall } = reconcileSampleInvoice(invoice, memos);
-  return <Workbench title="Customer C-104 · Part P-7" onReset={() => setPaid(760)} result={<>
-    <p className={captions}>{shortfall ? "Manual review" : claim ? "Covered in full" : "Paid in full"}</p>
-    <p className="text-3xl font-semibold tracking-tight tabular-nums">{shortfall ? "$" + shortfall + " short" : claim ? "$" + claim + " covered" : "No deduction"}</p>
-    <p className="leading-6">{shortfall ? "Hold the entire claim for a finance reviewer. No credit is allocated." : claim ? "Use the oldest eligible credit first. Finance can check this proposal before posting." : "Leave every credit balance untouched."}</p>
+  const decision = shortfall ? "Manual review" : claim ? "Covered in full" : "Paid in full";
+  return <Workbench title="Customer C-104 · Part P-7" review={shortfall > 0} onReset={() => setPaid(760)} result={<>
+    <div key={decision} className="demo-enter space-y-2">
+      <p className={shortfall ? "text-xs font-bold uppercase tracking-widest text-amber-200" : captions}>{decision}</p>
+      <p className="text-3xl font-semibold tracking-tight tabular-nums">{shortfall ? "$" + shortfall + " short" : claim ? "$" + claim + " covered" : "No deduction"}</p>
+      <p className="min-h-[3lh] leading-6">{shortfall ? "Hold the entire claim for a finance reviewer. No credit is allocated." : claim ? "Use the oldest eligible credit first. Finance can check this proposal before posting." : "Leave every credit balance untouched."}</p>
+    </div>
     <div className="space-y-2 border-t border-white/30 pt-4 text-sm tabular-nums">
-      <div className="flex justify-between text-[#a6e5dc]"><span>Eligible credit</span><span>Proposed</span></div>
-      {rows.map(row => <div key={row.id} className="flex justify-between gap-2"><span>{row.id} · ${row.remaining}</span><strong>${row.allocated}</strong></div>)}
+      <div className="flex justify-between text-white/80"><span>Eligible credit</span><span>Proposed</span></div>
+      {rows.map(row => <div key={row.id}>
+        <div className="mb-1 flex justify-between gap-2"><span>{row.id} · ${row.remaining}</span><strong>${row.allocated}</strong></div>
+        <div className="demo-track bg-white/20!" aria-hidden="true">
+          <span className="demo-fill bg-[#85e3ce]" style={{ transform: `scaleX(${row.allocated / row.remaining})` }} />
+        </div>
+      </div>)}
     </div>
   </>}>
     <div>
-      <label className={headline} htmlFor="paid">Payment of ${paid.toLocaleString("en-US")}</label>
+      <label className={headline + " tabular-nums"} htmlFor="paid">Payment of ${paid.toLocaleString("en-US")}</label>
       <p className={muted}>$1,000 billed · ${claim.toLocaleString("en-US")} deduction</p>
       <input id="paid" aria-valuetext={"$" + paid} className="mt-3 h-8 w-full cursor-pointer accent-accent-strong" type="range" min="0" max="1000" value={paid} onChange={e => setPaid(e.target.valueAsNumber)} />
-      <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">{[760,710,709,620].map(n => <button key={n} type="button" className={choice} aria-pressed={paid === n} onClick={() => setPaid(n)}>${n}</button>)}</div>
+      <div className="mb-3 flex justify-between text-xs tabular-nums text-muted"><span>$0</span><span className="font-semibold">Review below ${invoice.billed - available}</span><span>$1,000</span></div>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{[760,710,709,620].map(n => <button key={n} type="button" className={choice} aria-pressed={paid === n} onClick={() => setPaid(n)}>${n}</button>)}</div>
     </div>
     <p className={muted}><strong className="text-foreground">${available} in eligible credits.</strong> Excluded CM-20 ($250) because it applies to part P-9.</p>
   </Workbench>;
@@ -72,16 +83,30 @@ export function DraftReview({role, changeRole, reviews, update}: {
   const [,requirement,evidence,original,revision,reason] = reviewExamples[role];
   const status = reviews[role];
   return <Workbench title="Sample application" resetLabel="Reset role" onReset={() => update({...reviews, [role]: undefined})} result={<>
-    <p className={captions}>{status === "approved" ? "Approved for this draft" : status ? "Revised draft" : "Unverified sample draft"}</p>
-    <p className="text-xl font-medium leading-snug">“{status ? revision : original}”</p>
-    <p className="text-sm leading-6 text-[#cff1ed]">{status === "approved" ? "Saved for this role until you reset or reload. Nothing was submitted." : status ? "Compare the revision with the source before approving it." : reason}</p>
+    <div className="flex gap-1" aria-hidden="true">
+      {[true, !!status, status === "approved"].map((active, index) =>
+        <span key={index} className={`h-1 flex-1 rounded-full transition-colors duration-300 ${active ? "bg-[#85e3ce]" : "bg-white/20"}`} />)}
+    </div>
+    <div key={role + status} className="demo-enter space-y-3">
+      <p className={captions}>{status === "approved" ? <><span aria-hidden="true">✓ </span>Approved for this draft</> : status ? "Revised draft" : "Unverified sample draft"}</p>
+      <p className="text-xl font-medium leading-snug">“{status ? revision : original}”</p>
+      <p className="text-sm leading-6 text-[#cff1ed]">{status === "approved" ? "Saved for this role until you reset or reload. Nothing was submitted." : status ? "Compare the revision with the source before approving it." : reason}</p>
+    </div>
     <button className="self-start rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-accent-strong" type="button" onClick={() => update({...reviews,[role]:status === "approved" ? undefined : status ? "approved" : "revised"})}>
       {status === "approved" ? "Reopen original draft" : status ? "Approve wording" : "Replace unsupported claim"}
     </button>
   </>}>
-    <div className="flex flex-wrap gap-2">{(Object.keys(reviewExamples) as SampleRole[]).map(key => <button key={key} className={choice} type="button" aria-pressed={role === key} onClick={() => changeRole(key)}>{reviewExamples[key][0]}</button>)}</div>
-    <div><p className={muted}>Role requirement</p><p className={headline}>{requirement}</p></div>
-    <div><p className={label}>Candidate record</p><p className="mt-2 leading-6">{evidence}</p></div>
+    <div className="grid grid-cols-3 gap-1.5">
+      {(Object.keys(reviewExamples) as SampleRole[]).map(key => (
+        <button key={key} className={choiceStyle + " px-1 text-xs sm:text-sm"} type="button" aria-pressed={role === key} onClick={() => changeRole(key)}>
+          {reviewExamples[key][0]}
+        </button>
+      ))}
+    </div>
+    <div className="demo-enter space-y-4" key={role}>
+      <div><p className={muted}>Role requirement</p><p className={headline}>{requirement}</p></div>
+      <div><p className={label}>Candidate record</p><p className="mt-2 leading-6">{evidence}</p></div>
+    </div>
   </Workbench>;
 }
 

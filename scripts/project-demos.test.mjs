@@ -25,6 +25,18 @@ test("recorded DCF matches the Python export and responds to both assumptions", 
   assert.ok(valueSampleForecast(7.15, 4).equity > base.equity);
 });
 
+test("the valuation chart stays proportional at the limits of both sliders", () => {
+  for (const discount of [5, 7.15, 15]) {
+    for (const growth of [0, 3, 4]) {
+      const { forecastValue, discountedTerminal, equity } = valueSampleForecast(discount, growth);
+      const first = forecastValue / equity;
+      const later = discountedTerminal / equity;
+      assert.ok(first > 0 && later > 0);
+      assert.ok(Math.abs(first + later - 1) < 1e-12);
+    }
+  }
+});
+
 test("a covered claim uses the oldest eligible memo first", () => {
   const result = reconcileSampleInvoice(invoice, memos);
   assert.equal(result.available, 290);

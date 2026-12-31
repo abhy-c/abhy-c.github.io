@@ -11,19 +11,19 @@ export function AttemptBudgetChart({ balance, draftCredits, finalCredits, finalL
   const pct = (n: number) => `${n / scale * 100}%`;
   const shortfall = Math.max(0, total - balance);
   return (
-    <figure aria-label="Credit balance and planned spending" className="mt-5 space-y-2.5 text-sm">
+    <figure aria-label="Credit balance and planned spending" className="demo-budget mt-5 space-y-2.5 rounded-xl bg-surface-strong p-3 text-sm">
       <div className="flex justify-between gap-3"><span>Available balance</span><span className="tabular-nums">{fmt(balance)} credits</span></div>
-      <div aria-hidden="true" className="h-2.5 overflow-hidden rounded-sm bg-background"><div className="h-full bg-slate-600" style={{ width: pct(balance) }} /></div>
+      <div aria-hidden="true" className="h-2.5 overflow-hidden rounded-full bg-border/50"><div className="h-full bg-slate-600" style={{ width: pct(balance) }} /></div>
       <div className="flex justify-between gap-3"><span>Planned spending</span><span className="tabular-nums">{fmt(total)} credits</span></div>
-      <div aria-hidden="true" className="relative flex h-3 rounded-sm bg-background">
+      <div aria-hidden="true" className="relative flex h-3 overflow-hidden rounded-full bg-border/50">
         <div className="h-full bg-accent-secondary" style={{ width: pct(draftCredits) }} />
         <div className="h-full bg-accent-strong" style={{ width: pct(finalCredits) }} />
-        {balance > 0 && shortfall > 0 && <span className="absolute -inset-y-1 w-0 border-l-2 border-dashed border-foreground" style={{ left: pct(balance) }} />}
+        {balance > 0 && shortfall > 0 && <span className="absolute inset-y-0 right-0 border-l-2 border-dashed border-white bg-amber-800" style={{ left: pct(balance) }} />}
       </div>
       <figcaption className="flex flex-wrap gap-x-4 gap-y-1 text-muted">
-        <span><span aria-hidden="true" className="mr-1.5 inline-block size-2.5 bg-accent-secondary" />Drafts</span>
-        <span><span aria-hidden="true" className="mr-1.5 inline-block size-2.5 bg-accent-strong" />{finalLabel}</span>
-        {shortfall > 0 && <span>{balance > 0 ? "Dashed line: balance limit." : "No available credits."} {fmt(shortfall)} credits over budget.</span>}
+        {draftCredits > 0 && <span><span aria-hidden="true" className="mr-1.5 inline-block size-2.5 bg-accent-secondary" />Drafts · {fmt(draftCredits)}</span>}
+        <span><span aria-hidden="true" className="mr-1.5 inline-block size-2.5 bg-accent-strong" />{finalLabel} · {fmt(finalCredits)}</span>
+        {shortfall > 0 && <span className="demo-enter font-semibold text-amber-900">{fmt(shortfall)} credits over budget</span>}
       </figcaption>
     </figure>
   );
