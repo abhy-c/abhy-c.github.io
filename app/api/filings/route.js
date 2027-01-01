@@ -1,3 +1,4 @@
+import { closingQuote } from "@/lib/closing-quote";
 import { readCompany, Unsupported } from "@/lib/sec-filings";
 
 const headers = { "Access-Control-Allow-Origin": "https://abhy-c.github.io" };
@@ -38,7 +39,9 @@ export async function GET(request) {
       sec("https://data.sec.gov/api/xbrl/companyfacts/" + file),
       sec("https://data.sec.gov/submissions/" + file),
     ]);
-    return Response.json(readCompany(ticker, facts, submissions.filings.recent), {
+    const model = readCompany(ticker, facts, submissions.filings.recent);
+    const quote = await closingQuote(ticker, process.env.ALPHA_VANTAGE_API_KEY);
+    return Response.json({ ...model, quote }, {
       headers: {
         ...headers,
         "Cache-Control": "public, max-age=300, s-maxage=21600, stale-while-revalidate=3600",

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import snapshot from "@/lib/filing-valuation-snapshot.json";
 import { csvReport, download } from "@/lib/report";
+import type { ClosingQuote } from "@/lib/closing-quote";
 import type { Filing } from "@/lib/sec-filings";
 import {
   annualPrice,
@@ -99,6 +100,7 @@ type Model = {
   annual: Filing;
   quarterly?: Filing;
   omissions: string[];
+  quote?: ClosingQuote | null;
 };
 const adobe: Model = {
   ...snapshot,
@@ -216,13 +218,14 @@ export function FilingValuationDemo() {
 }
 
 function ModelView({ model }: { model: Model }) {
-  const [price, setPrice] = useState("");
-  const [date, setDate] = useState(model.as_of);
+  const [price, setPrice] = useState(model.quote?.price.toString() ?? "");
+  const [date, setDate] = useState(model.quote?.date ?? model.as_of);
   const [a, setA] = useState(model.assumptions);
   const [net, setNet] = useState(String(model.base.net_cash / 1e6));
   const base = { ...model.base, net_cash: Number(net) * 1e6 };
   const { annual, quarterly } = model;
   const entered = Number(price);
+  const usingClose = model.quote && entered === model.quote.price && date === model.quote.date;
   const validPrice = Number.isFinite(entered) && entered > 0 && !!date;
   const valid = a.wacc > a.tg && !!net.trim() && Number.isFinite(base.net_cash);
   const valuation = valid ? forecast(base, a) : null;
@@ -310,6 +313,12 @@ function ModelView({ model }: { model: Model }) {
                       ["10-K", annual.source.url],
                       ["Period end", annual.source.period_end],
                       ["Model value per share", perShare],
+                      ...(validPrice ? [
+                        ["Comparison price USD", entered],
+                        ["Price date", date],
+                        ["Price source", usingClose ? "Alpha Vantage close" : "Manual"],
+                        ["Model vs price (decimal)", perShare / entered - 1],
+                      ] : []),
                       ["Net cash USD", base.net_cash],
                       ["Diluted shares", base.shares],
                       ["Starting revenue", base.revenue],
@@ -371,7 +380,7 @@ function ModelView({ model }: { model: Model }) {
                 className="w-36 rounded-lg border border-border bg-surface p-2"
                 type="number"
                 min=".01"
-                step=".01"
+                step="any"
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
               />
@@ -386,12 +395,25 @@ function ModelView({ model }: { model: Model }) {
               />
             </label>
           </div>
+          {model.quote ? (
+            <p className="text-sm text-muted">
+              Alpha Vantage closing price · {money.format(model.quote.price)} on {model.quote.date}.
+              {!usingClose && (
+                <button className="reading-link ml-2" onClick={() => {
+                  setPrice(String(model.quote!.price));
+                  setDate(model.quote!.date);
+                }}>Use closing price</button>
+              )}
+            </p>
+          ) : model !== adobe && (
+            <p className="text-sm text-muted">Closing price unavailable. Enter a price and date above.</p>
+          )}
           <div className="rounded-xl border border-border bg-surface p-4" aria-live="polite">
             <div className="space-y-3 text-sm tabular-nums">
               {(
                 [
                   ["Base case", perShare],
-                  ["Your price", validPrice ? entered : 0],
+                  [usingClose ? "Closing price" : "Your price", validPrice ? entered : 0],
                 ] as const
               ).map(([label, value]) => (
                 <div key={label}>
@@ -412,6 +434,11 @@ function ModelView({ model }: { model: Model }) {
                 </div>
               ))}
             </div>
+            {validPrice && (
+              <p className="mt-3 text-sm font-semibold">
+                Model value is {percent(Math.abs(perShare / entered - 1))} {perShare >= entered ? "above" : "below"} the comparison price.
+              </p>
+            )}
             <h3 className="mt-3 font-semibold">Reverse DCF</h3>
             {implied ? (
               <>
