@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { readFile } from "node:fs/promises";
+import { FireflyPricing } from "@/components/firefly-pricing";
+import { AdobeMonetizationDemo } from "@/components/adobe-monetization-demo";
+import { ExperimentBrief } from "@/components/pm-experiment-brief";
 import Link from "next/link";
 import { ProjectDemo } from "@/components/project-demo";
 import { ProjectPreview } from "@/components/project-preview";
@@ -39,6 +43,39 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   const project = await getProject(slug);
   const demo = getProjectDemo(slug);
+
+  if (slug === "adobe-monetization" || slug === "pm-experiment-brief") {
+    const pricing = slug === "adobe-monetization";
+    return (
+      <article className={`mx-auto py-4 sm:py-7 ${pricing ? "max-w-5xl" : "max-w-3xl"}`}>
+        <Link href="/projects#independent-builds" className="reading-link text-sm">Back to projects</Link>
+        <header className="mt-6 max-w-3xl">
+          <div className="flex items-center gap-3">
+            <ProjectIcon slug={slug} />
+            <p className="eyebrow">{pricing ? "Independent pricing case study" : "Product management skill"}</p>
+          </div>
+          <h1 className="mt-4 text-4xl leading-[1.1] font-semibold tracking-tight sm:text-5xl">{project.title}</h1>
+          <p className="mt-4 text-lg leading-8 text-muted">{project.summary}</p>
+        </header>
+        {pricing ? (
+          <>
+            <p className="mt-3 max-w-3xl text-lg leading-8 text-muted">I’d test a one-time pack first. In my model, the upgrade earns more at the expected demand, but the pack costs less to launch and holds up better if fewer people buy.</p>
+            <FireflyPricing />
+          </>
+        ) : (
+          <ExperimentBrief instructions={await readFile("public/downloads/pm-experiment-brief.md", "utf8")} />
+        )}
+        <div className="article max-w-3xl">{project.content}</div>
+        {pricing && (
+          <details className="mt-8 border-t border-border pt-5">
+            <summary className="cursor-pointer text-lg font-semibold text-accent-strong">Explore the annual upgrade’s break-even point</summary>
+            <p className="my-4 max-w-3xl leading-7 text-muted">This separate calculator starts from the base case. Change the price, conversion rate or cost of serving each account to see when the upgrade covers its annual costs.</p>
+            <AdobeMonetizationDemo />
+          </details>
+        )}
+      </article>
+    );
+  }
 
   return (
     <article className="mx-auto max-w-5xl">
