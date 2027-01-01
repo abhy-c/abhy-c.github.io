@@ -25,7 +25,7 @@ The pipeline reads invoices, memos, and prior usage from CSVs. The verifier look
 
 ## Product decision and trade-off
 
-I used deterministic eligibility and oldest-first rules and sent uncovered claims to review. This makes the proposal traceable, but a shortfall still needs a person to resolve it. The example demonstrates sample cases; I would test repeated claims and concurrent use against a shared balance before connecting the tool to a ledger.
+You can run the example batch or load your own invoices, credit memos, and optional prior usage as CSV files. The files stay in your browser. Within a batch, the tool reserves proposed credits as it goes so two invoices can’t use the same balance. You can filter claims that need review and download the results and full audit trail.
 
 ## The output is a proposal a reviewer can check
 

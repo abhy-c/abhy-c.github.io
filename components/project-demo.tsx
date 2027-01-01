@@ -246,17 +246,17 @@ function ExtractionDemo() {
 const demos = {
   askdoc: { title: "Search a sample policy", detail: "Type your own question. This browser example matches keywords to sample passages.", View: AskDocDemo },
   "feedback-agents": { title: "Turn vague feedback into a usable record", detail: "Advance a scripted conversation and watch four example fields fill in.", View: FeedbackDemo },
-  "finance-research-agent": { title: "Explore a filing-backed valuation", detail: "Enter a dated Adobe share price and inspect the SEC filing evidence, reverse DCF, and sensitivity grids.", View: FinanceDemo },
+  "finance-research-agent": { title: "Explore a filing-backed valuation", detail: "Look up a US ticker, adjust the forecast and compare your valuation with a price you enter.", View: FinanceDemo },
   "pdfxtract-arena": { title: "Compare two extractions of the same invoice", detail: "Switch between prepared extraction results and check them against the source table.", View: ExtractionDemo },
   autopocock: { title: "Should this export ship?", detail: "Run both checks, simulate the fix, then repeat the checks to see what changed.", View: DeliveryDemo },
-  "invoice-reconciliation": { title: "Reconcile a short-paid invoice", detail: "Try $710, then $709. A one-dollar change sends the full claim to finance for review.", View: InvoiceDemo },
+  "invoice-reconciliation": { title: "Reconcile invoice deductions", detail: "Match payments to credit memos, inspect exceptions and export the proposed allocations.", View: InvoiceDemo },
 } satisfies Record<ProjectDemoSlug, { title: string; detail: string; View: () => ReactNode }>;
 
 export function ProjectDemo({ slug }: { slug: ProjectDemoSlug }) {
   const { title, detail, View } = demos[slug];
   return (
     <section id="demo" aria-labelledby="demo-heading" className="demo-interactive shell-card mt-8 scroll-mt-6 rounded-[2rem] p-4 sm:p-8">
-      <p className="text-sm font-semibold text-accent-strong">{slug === "feedback-agents" ? "Scripted walkthrough" : "Interactive example"} · {slug === "finance-research-agent" ? "SEC filing snapshots" : "Sample data"}</p>
+      <p className="text-sm font-semibold text-accent-strong">{slug === "feedback-agents" ? "Scripted walkthrough" : "Interactive example"} · {slug === "finance-research-agent" ? "SEC filings" : slug === "invoice-reconciliation" ? "Local CSV processing" : "Sample data"}</p>
       <h2 id="demo-heading" className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h2>
       <p className="mb-5 mt-2 max-w-2xl text-sm leading-6 text-muted">{detail}</p>
       <View />

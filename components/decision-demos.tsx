@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { checkSampleExport, deliveryStages } from "@/lib/delivery-stages";
+import { InvoiceBatch } from "@/components/invoice-batch";
 import { reconcileSampleInvoice } from "@/lib/project-demo";
 
 const muted = "text-sm leading-6 text-muted";
@@ -38,6 +39,18 @@ const memos = [
 const captions = "text-xs font-bold uppercase tracking-[0.12em] text-[#a6e5dc]";
 
 export function InvoiceDemo() {
+  const [batch, setBatch] = useState(true);
+  return <div className="space-y-4">
+    <div className="flex flex-wrap gap-2">
+      <button className={choice} aria-pressed={batch} onClick={()=>setBatch(true)}>CSV batch</button>
+      <button className={choice} aria-pressed={!batch} onClick={()=>setBatch(false)}>Try one invoice</button>
+    </div>
+    <div hidden={!batch}><InvoiceBatch /></div>
+    <div hidden={batch}><p className={muted + " mb-3"}>Try $710, then $709. A one-dollar change sends the full claim to finance for review.</p><SampleInvoice /></div>
+  </div>;
+}
+
+function SampleInvoice() {
   const [paid, setPaid] = useState(760);
   const invoice = { customer: "C-104", part: "P-7", issued: "2026-11-20", billed: 1000, paid };
   const { claim, rows, available, shortfall } = reconcileSampleInvoice(invoice, memos);
