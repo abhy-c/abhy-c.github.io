@@ -94,3 +94,52 @@ test("constant-growth DCF matches a direct perpetuity including working capital 
     assert.ok(Math.abs(implied[key]-expected)<1e-8);
   assert.throws(()=>forecast(base,{...a,tg:0.11}));
 });
+
+function annualFixture(form, accession, end, start, cik, amounts) {
+  const recent = {
+    form: [form], accessionNumber: [accession], reportDate: [end],
+    filingDate: [end], primaryDocument: ["report.htm"],
+  };
+  const gaap = {};
+  for (const [tag, value] of Object.entries(amounts)) {
+    const unit = tag.includes("Shares") ? "shares" : "USD";
+    const instant = /^(Cash|LongTermDebt)/.test(tag);
+    const fact = { accn: accession, end, start: instant ? undefined : start, val: value };
+    gaap[tag] = { units: { [unit]: [fact] } };
+  }
+  return { company: { cik, entityName: "Fixture", facts: { "us-gaap": gaap } }, recent };
+}
+
+test("NVIDIA productive assets fallback and accession-specific marketable securities", () => {
+  const amounts = {
+    Revenues: 215938e6, OperatingIncomeLoss: 130387e6, DepreciationDepletionAndAmortization: 2843e6,
+    PaymentsToAcquireProductiveAssets: 6042e6, WeightedAverageNumberOfDilutedSharesOutstanding: 24514e6,
+    CashAndCashEquivalentsAtCarryingValue: 10605e6, LongTermDebt: 8468e6,
+  };
+  const model = (accession) => {
+    const {company, recent} = annualFixture("10-K", accession, "2026-01-25", "2025-01-27", 1045810, amounts);
+    return readCompany("NVDA", company, recent);
+  };
+  const nvda = model("0001045810-26-000021");
+  assert.equal(nvda.base.net_cash, 54088e6);
+  assert.equal(nvda.annual.facts.capex.value, 6042e6);
+  assert.ok(model("another").omissions.includes("short_term_investments"));
+  amounts.PaymentsToAcquirePropertyPlantAndEquipment = 5000e6;
+  assert.equal(model("another").annual.facts.capex.value, 5000e6);
+});
+
+test("Nebius 20-F keeps the full year and includes current debt once", () => {
+  const {company, recent} = annualFixture("20-F", "0001104659-26-052948", "2025-12-31", "2025-01-01", 1513845, {
+    Revenues: 529.8e6, OperatingIncomeLoss: -611.7e6, DepreciationAndAmortization: 417.9e6,
+    PaymentsToAcquirePropertyPlantAndEquipment: 4066e6, WeightedAverageNumberOfDilutedSharesOutstanding: 247679946,
+    CashAndCashEquivalentsAtCarryingValue: 3678.1e6, LongTermDebt: 4103.2e6,
+    LongTermDebtNoncurrent: 4103.2e6, LongTermDebtCurrent: 24.5e6,
+  });
+  recent.form.push("10-K");
+  const m = readCompany("NBIS", company, recent);
+  assert.equal(m.annual.source.form, "20-F");
+  assert.equal(m.base.net_cash, -449.6e6);
+  assert.ok(forecast(m.base, m.assumptions).terminal < 0);
+  delete company.facts["us-gaap"].PaymentsToAcquirePropertyPlantAndEquipment;
+  assert.throws(() => readCompany("NBIS", company, recent), /20-F.*capex/);
+});

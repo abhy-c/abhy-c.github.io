@@ -6,7 +6,6 @@ import { csvReport, download } from "@/lib/report";
 import type { ClosingQuote } from "@/lib/closing-quote";
 import type { Filing } from "@/lib/sec-filings";
 import {
-  annualPrice,
   forecast,
   impliedAssumptions,
   type AnnualBase,
@@ -198,7 +197,7 @@ export function FilingValuationDemo() {
           {model.name} · {model.ticker}
         </h3>
         <p className="text-sm">
-          10-K ending {model.annual.source.period_end} · Filed {model.annual.source.filed}
+          {model.annual.source.form} ending {model.annual.source.period_end} · Filed {model.annual.source.filed}
         </p>
       </div>
       <p className="text-sm text-muted">
@@ -206,6 +205,11 @@ export function FilingValuationDemo() {
         Figures may be cached for several hours. Starting rates are illustrative. Review the inputs before relying
         on any result.
       </p>
+      {model.annual.facts.capex?.tag === "us-gaap:PaymentsToAcquireProductiveAssets" && (
+        <p className="text-sm text-muted">
+          Capex uses purchases of productive assets, which can include intangible assets as well as equipment.
+        </p>
+      )}
       {!!model.omissions.length && (
         <p className="rounded-lg bg-accent-secondary-soft p-3 text-sm">
           Assumed zero where tags were missing: {model.omissions.map((k) => k.replaceAll("_", " ")).join(", ")}.
@@ -230,7 +234,7 @@ function ModelView({ model }: { model: Model }) {
   const valid = a.wacc > a.tg && !!net.trim() && Number.isFinite(base.net_cash);
   const valuation = valid ? forecast(base, a) : null;
   const perShare = valuation?.perShare ?? 0;
-  const implied = valid && validPrice ? impliedAssumptions(base, a, entered) : null;
+  const implied = valuation && valuation.terminal > 0 && validPrice ? impliedAssumptions(base, a, entered) : null;
   const steps = [-2, -1, 0, 1, 2];
   function grid(r: number[], c: number[], change: (x: number, y: number) => AnnualAssumptions) {
     return {
@@ -239,7 +243,9 @@ function ModelView({ model }: { model: Model }) {
       values: r.map((x) =>
         c.map((y) => {
           const test = change(x, y);
-          return test.wacc - test.tg > 1e-8 ? annualPrice(base, test) : null;
+          if (test.wacc - test.tg <= 1e-8) return null;
+          const scenario = forecast(base, test);
+          return scenario.terminal > 0 ? scenario.perShare : null;
         }),
       ),
     };
@@ -289,10 +295,24 @@ function ModelView({ model }: { model: Model }) {
           onChange={(e) => setNet(e.target.value)}
         />
       </label>
+      {model.assumptions.capexPct > 1 && (
+        <p className="rounded-lg bg-accent-secondary-soft p-3 text-sm">
+          Reported capex was {percent(model.assumptions.capexPct)} of annual revenue. This model holds
+          capex and depreciation ratios constant for ten years. Review both ratios and the year 10 margin
+          before using this model for a company expanding rapidly.
+        </p>
+      )}
       {!valuation ? (
         <p role="alert" className="text-red-800">
           Enter net cash and keep the discount rate above terminal growth.
         </p>
+      ) : valuation.terminal <= 0 ? (
+        <div className="space-y-2 text-sm" role="status">
+          {model.quote && <p>Alpha Vantage closing price · {money.format(model.quote.price)} on {model.quote.date}.</p>}
+          <p>Year 10 free cash flow is {money.format(valuation.years[9].cashFlow / 1e6)}M.
+            A growing perpetuity needs positive cash flow. Adjust the margin and reinvestment assumptions
+            above to explore a scenario with positive cash flow.</p>
+        </div>
       ) : (
         <>
           <div className="rounded-xl border border-border bg-surface-strong p-4">
@@ -310,7 +330,7 @@ function ModelView({ model }: { model: Model }) {
                     model.ticker + "-dcf.csv",
                     csvReport([
                       ["Ticker", model.ticker],
-                      ["10-K", annual.source.url],
+                      [annual.source.form, annual.source.url],
                       ["Period end", annual.source.period_end],
                       ["Model value per share", perShare],
                       ...(validPrice ? [
@@ -504,7 +524,8 @@ function ModelView({ model }: { model: Model }) {
             <dl className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
               {Object.entries(filing.facts).map(([key, fact]) => (
                 <div key={key} className="rounded-lg border border-border p-2 text-sm">
-                  <dt>{fields[key as keyof typeof fields]}</dt>
+                  <dt>{key === "total_debt" && filing.facts.debt_current && filing.facts.debt_noncurrent
+                    ? "Debt note (excluded from calculation)" : fields[key as keyof typeof fields]}</dt>
                   <dd className="font-semibold">
                     {fact.unit === "USD"
                       ? money.format(fact.value / 1e6) + "M"

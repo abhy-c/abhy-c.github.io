@@ -16,7 +16,7 @@ const tags = {
   operating_income: ["OperatingIncomeLoss"],
   operating_cash_flow: ["NetCashProvidedByUsedInOperatingActivities"],
   depreciation: ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization", "Depreciation"],
-  capex: ["PaymentsToAcquirePropertyPlantAndEquipment"],
+  capex: ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"],
   diluted_shares: ["WeightedAverageNumberOfDilutedSharesOutstanding"],
   cash: ["CashAndCashEquivalentsAtCarryingValue"],
   short_term_investments: [
@@ -41,7 +41,7 @@ export class Unsupported extends Error {}
 
 export function readCompany(ticker: string, company: Company, recent: Recent) {
   const gaap = company.facts["us-gaap"];
-  if (!gaap) throw new Unsupported("Only US GAAP filers with annual 10-K statements are supported.");
+  if (!gaap) throw new Unsupported("Only US GAAP filers with annual 10-K or 20-F statements are supported.");
   function extract(form: string): Filing | undefined {
     const index = recent.form.indexOf(form);
     if (index < 0) return;
@@ -76,7 +76,7 @@ export function readCompany(ticker: string, company: Company, recent: Recent) {
           if (f.accn !== accession || f.end !== end || !Number.isFinite(f.val)) return false;
           if (!flow) return !f.start;
           const days = (Date.parse(end) - Date.parse(f.start ?? "")) / 86400000;
-          return form === "10-K" ? days >= 350 && days <= 380 : days >= 75 && days <= 105;
+          return form !== "10-Q" ? days >= 350 && days <= 380 : days >= 75 && days <= 105;
         });
         if (fact) {
           facts[name] = { tag: "us-gaap:" + tag, unit, value: fact.val, period_start: fact.start, source };
@@ -86,21 +86,34 @@ export function readCompany(ticker: string, company: Company, recent: Recent) {
     }
     return { source, facts };
   }
-  const annual = extract("10-K");
-  if (!annual) throw new Unsupported("No recent 10-K found for this ticker.");
+  const form = recent.form.find((name) => name === "10-K" || name === "20-F");
+  const annual = form && extract(form);
+  if (!annual) throw new Unsupported("No recent 10-K or 20-F found for this ticker.");
   const f = annual.facts;
+  // SEC Company Facts excludes issuer extensions. This single verified
+  // balance-sheet fact (context c-11) belongs only to this exact filing.
+  if (Number(company.cik) === 1045810 && annual.source.accession === "0001045810-26-000021" &&
+      annual.source.period_end === "2026-01-25" && !f.short_term_investments) {
+    f.short_term_investments = {
+      tag: "nvda:MarketableSecuritiesAndEquitySecuritiesFVNI",
+      unit: "USD", value: 51_951_000_000, source: annual.source,
+    };
+  }
   const missing = ["revenue", "operating_income", "depreciation", "capex", "cash", "diluted_shares"].filter(
     (k) => !f[k],
   );
   if (missing.length)
     throw new Unsupported(
-      "Cannot model this 10-K. Missing supported tags for " + missing.join(", ").replaceAll("_", " ") + ".",
+      `Cannot model this ${form}. Missing supported tags for ` + missing.join(", ").replaceAll("_", " ") + ".",
     );
   const revenue = f.revenue.value,
     shares = f.diluted_shares.value;
   if (revenue <= 0 || shares <= 0) throw new Unsupported("Revenue and share count must be positive.");
   const margin = f.operating_income.value / revenue;
-  const debt = f.total_debt?.value ?? (f.debt_current?.value ?? 0) + (f.debt_noncurrent?.value ?? 0);
+  // Prefer the two balance-sheet lines. A debt note may cover only
+  // noncurrent borrowings even when tagged LongTermDebt (e.g. NBIS).
+  const splitDebt = (f.debt_current?.value ?? 0) + (f.debt_noncurrent?.value ?? 0);
+  const debt = f.debt_current && f.debt_noncurrent ? splitDebt : f.total_debt?.value ?? splitDebt;
   const net_cash =
     f.cash.value + (f.short_term_investments?.value ?? 0) - debt - (f.short_term_borrowings?.value ?? 0);
   const omissions = [
@@ -126,6 +139,6 @@ export function readCompany(ticker: string, company: Company, recent: Recent) {
       tg: 0.03,
     },
     annual,
-    quarterly: extract("10-Q"),
+    quarterly: form === "10-K" ? extract("10-Q") : undefined,
   };
 }
